@@ -1,3 +1,30 @@
+# نت‌هک فارسی برای اندروید (NetHack-FA-Android)
+
+پورت اندروید [NetHack-FA](https://github.com/Ahuracode/NetHack-FA): نت‌هک ۵.۰.۰ با ترجمهٔ کامل فارسی، متن راست‌به‌چپ و فونت وزیرمتن.
+
+## نصب
+آخرین APK را از بخش Actions (آرتیفکت `NetHack-FA-Android-apk`) دانلود و نصب کنید. حداقل اندروید ۷ (API 24).
+
+## ساخت
+```
+cd android
+./gradlew :core:test          # تست بی‌سر بازی (هاست + JNI)
+./gradlew :app:assembleRelease
+```
+نیاز: JDK 17، Android SDK 35، NDK r27c، CMake. برای امضا با کلید خودتان، secretهای `NHA_KEYSTORE_BASE64`، `NHA_KEYSTORE_PASSWORD`، `NHA_KEY_ALIAS` و `NHA_KEY_PASSWORD` را در مخزن تنظیم کنید؛ وگرنه APK با کلید debug امضا می‌شود.
+
+## ساختار
+- `win/android/`: پورت پنجره‌ای اندروید (C، پل JNI)
+- `sys/android/`: ساخت NDK و تست‌ها
+- `android/`: پروژهٔ Gradle (Kotlin)؛ نقشه چپ‌به‌راست، پیام‌ها، منوها و وضعیت با شکل‌دهی و bidi خود اندروید
+
+## English
+Android port of NetHack-FA (Persian NetHack 5.0.0). The game core, Lua and an Android window port build into `libnethackfa.so` (arm64-v8a, armeabi-v7a, x86_64) with `NH_L10N` on; the Kotlin UI renders Persian text RTL with Vazirmatn. CI (`.github/workflows/android.yml`) runs a headless game test and builds the release APK as an artifact.
+
+Known gaps: UI not yet tested on a real device; quest/intro texts still English upstream (`src/questpgr.c` does not look up `quests.po`); worn engravings corrupt Persian letters; pinch zoom untested.
+
+---
+
 # NetHack-FA — نت‌هک فارسی
 
 [فارسی](#فارسی) · [English](#english)

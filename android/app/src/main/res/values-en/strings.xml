@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetHack Persian</string>
+    <string name="preparing">Preparing game data…</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="all">All</string>
+    <string name="none">None</string>
+    <string name="more">More ▸</string>
+    <string name="esc">Esc</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="quit_choice">Quit</string>
+    <string name="keyboard">Keyboard</string>
+    <string name="dpad">Directions</string>
+    <string name="direction_prompt">Choose a direction</string>
+    <string name="tap_position">Tap a map position</string>
+    <string name="game_over_title">Game over</string>
+    <string name="game_saved_title">Game saved</string>
+    <string name="game_saved_msg">Your game is saved. You will continue from here next time.</string>
+    <string name="new_game">New game</string>
+    <string name="continue_game">Continue</string>
+    <string name="exit">Exit</string>
+    <string name="data_error">Could not install the game data: %1$s</string>
+    <string name="native_error">Could not load the game library: %1$s</string>
+    <string name="message_history">Message history</string>
+    <string name="enter_text">Enter text</string>
+    <string name="help_hint">Long-press a button to see what it does.</string>
+</resources>

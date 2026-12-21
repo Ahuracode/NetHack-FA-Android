@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- a hero "@" in a dungeon room -->
+    <path android:fillColor="#00000000" android:strokeColor="#FF9E9E9E" android:strokeWidth="3"
+        android:pathData="M30,34 H78 V74 H30 Z" />
+    <path android:fillColor="#FFFFB300"
+        android:pathData="M54,40 C44,40 38,47 38,55 C38,63 44,69 53,69 L60,69 L60,65 L53,65 C47,65 42,61 42,55 C42,49 47,44 54,44 C61,44 66,48 66,54 C66,58 64,61 62,61 C60,61 60,59 60,57 L60,47 L56,47 L56,49 C55,48 53,47 51,47 C47,47 44,51 44,55 C44,59 47,63 51,63 C54,63 56,62 57,60 C58,63 60,65 62,65 C67,65 70,60 70,54 C70,46 63,40 54,40 Z M52,51 C54.5,51 56,53 56,55 C56,57.5 54.5,59 52,59 C49.5,59 48,57.5 48,55 C48,53 49.5,51 52,51 Z" />
+</vector>
