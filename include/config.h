@@ -147,6 +147,12 @@
 #endif
 #endif
 
+#ifdef ANDROID_GRAPHICS /* NetHack-FA Android port (win/android) */
+#ifndef DEFAULT_WINDOW_SYS
+#define DEFAULT_WINDOW_SYS "android"
+#endif
+#endif
+
 #ifdef X11_GRAPHICS
 /*
  * There are two ways that X11 tiles may be defined:

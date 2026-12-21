@@ -1,0 +1,23 @@
+# NetHack-FA for Android: system configuration (sysconf)
+# Installed into the app's private data directory on first run.
+
+# Wizard (debug) mode is only for the device user name "wizard";
+# explore mode is open to everybody.
+WIZARDS=wizard
+EXPLORERS=*
+
+# The app always passes a character name or asks for one.
+GENERICUSERS=play player game games nethack nethacker
+
+# Locks are per character name (lets a crashed game be recovered).
+MAXPLAYERS=0
+
+
+# Scoreboard
+PERSMAX=10
+PERS_IS_UID=0
+ENTRYMAX=100
+POINTSMIN=1
+
+PANICTRACE_GDB=0
+PANICTRACE_LIBC=0

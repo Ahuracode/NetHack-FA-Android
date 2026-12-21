@@ -1,0 +1,7 @@
+# NetHack-FA for Android: default options.  Written to the app's data
+# directory on first run; later edits by the player are kept.
+OPTIONS=color,hilite_pet,hilite_pile,showexp,time,lit_corridor
+OPTIONS=!autopickup,pickup_types:$?!/="+
+OPTIONS=number_pad:0,mention_walls
+OPTIONS=checkpoint,!rest_on_space,!sparkle
+OPTIONS=menustyle:full,selectsaved

@@ -46,6 +46,9 @@ extern struct window_procs mswin_procs;
 #ifdef SHIM_GRAPHICS
 extern struct window_procs shim_procs;
 #endif
+#ifdef ANDROID_GRAPHICS /* NetHack-FA Android port, win/android */
+extern struct window_procs android_procs;
+#endif
 #ifdef WINCHAIN
 extern struct window_procs chainin_procs;
 extern void chainin_procs_init(int);
@@ -132,6 +135,9 @@ static struct win_choices {
 #endif
 #ifdef SHIM_GRAPHICS
     { &shim_procs, 0 CHAINR(0) },
+#endif
+#ifdef ANDROID_GRAPHICS
+    { &android_procs, 0 CHAINR(0) },
 #endif
 #ifdef WINCHAIN
     { &chainin_procs, chainin_procs_init, chainin_procs_chain },
