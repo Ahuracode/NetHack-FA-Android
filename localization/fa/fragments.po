@@ -33088,27 +33088,27 @@ msgstr "درودها"
 #. expression: <expr>()
 #: src/role.c:2126
 msgid "Irasshaimase"
-msgstr ""
+msgstr "ایراشای‌ماسه"
 
 #. expression: <expr>()
 #: src/role.c:2127
 msgid "Konnichi wa"
-msgstr ""
+msgstr "کونیچیوا"
 
 #. expression: <expr>()
 #: src/role.c:2129 src/role.c:2150
 msgid "Aloha"
-msgstr ""
+msgstr "آلوها"
 
 #. expression: <expr>()
 #: src/role.c:2133
 msgid "Hallo"
-msgstr ""
+msgstr "هالو"
 
 #. expression: <expr>()
 #: src/role.c:2135
 msgid "Velkommen"
-msgstr ""
+msgstr "ولکومن"
 
 #. expression: <expr>()
 #: src/role.c:2137
@@ -33123,12 +33123,12 @@ msgstr "بدرود"
 #. expression: <expr>()
 #: src/role.c:2148
 msgid "Sayonara"
-msgstr ""
+msgstr "سایونارا"
 
 #. expression: <expr>()
 #: src/role.c:2152
 msgid "Farvel"
-msgstr ""
+msgstr "فاروِل"
 
 #. expression: <expr>()
 #: src/role.c:2154

@@ -1978,11 +1978,20 @@ role_menu_extra(int which, winid where, boolean preselect)
     if (constrainer) {
         any.a_int = 0;
         /* use four spaces of padding to fake a grayed out menu choice */
-        Sprintf(buf, "%4s%s forces %s", "", constrainer, forcedvalue);
+        if (ROLE_L10N())
+            Snprintf(buf, sizeof buf, nhl10n_fmt("%4s%s forces %s"), "",
+                     L_(constrainer), L_(forcedvalue));
+        else
+            Sprintf(buf, "%4s%s forces %s", "", constrainer, forcedvalue);
         add_menu_str(where, buf);
     } else if (what) {
         any.a_int = RS_menu_arg(which);
-        Sprintf(buf,(f >= 0) ? "Pick another %s first" : "Pick %s first", what);
+        if (ROLE_L10N())
+            Snprintf(buf, sizeof buf,
+                     nhl10n_fmt((f >= 0) ? "Pick another %s first"
+                                         : "Pick %s first"), L_(what));
+        else
+            Sprintf(buf,(f >= 0) ? "Pick another %s first" : "Pick %s first", what);
         add_menu(where, &nul_glyphinfo, &any, RS_menu_let[which], 0,
                  ATR_NONE, clr, buf, MENU_ITEMFLAGS_NONE);
     } else if (which == RS_filter) {
@@ -2949,22 +2958,28 @@ setup_rolemenu(
         thisch = lowc(*roles[i].name.m);
         if (thisch == lastch)
             thisch = highc(thisch);
-        Strcpy(rolenamebuf, roles[i].name.m);
+        Strcpy(rolenamebuf, ROLE_L10N() ? L_(roles[i].name.m)
+                                        : roles[i].name.m);
         if (roles[i].name.f) {
             /* role has distinct name for female (C,P) */
+            const char *fn = ROLE_L10N() ? L_(roles[i].name.f)
+                                         : roles[i].name.f;
+
             if (gend == 1) {
                 /* female already chosen; replace male name */
-                Strcpy(rolenamebuf, roles[i].name.f);
-            } else if (gend < 0) {
+                Strcpy(rolenamebuf, fn);
+            } else if (gend < 0 && strcmp(fn, rolenamebuf)) {
                 /* not chosen yet; append slash+female name */
                 Strcat(rolenamebuf, "/");
-                Strcat(rolenamebuf, roles[i].name.f);
+                Strcat(rolenamebuf, fn);
             }
         }
         /* !filtering implies reset_role_filtering() where we want to
            mark this role as preselected if current filter excludes it */
         add_menu(win, &nul_glyphinfo, &any, thisch, 0,
-                 ATR_NONE, clr, an(rolenamebuf),
+                 ATR_NONE, clr,
+                 /* NetHack-FA: Persian needs no article in a menu */
+                 ROLE_L10N() ? rolenamebuf : an(rolenamebuf),
                  (!filtering && !role_ok)
                     ? MENU_ITEMFLAGS_SELECTED : MENU_ITEMFLAGS_NONE);
         lastch = thisch;

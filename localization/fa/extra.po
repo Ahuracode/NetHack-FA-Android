@@ -794,7 +794,7 @@ msgstr "تو داری به سنگ تبدیل می‌شوی."
 
 #. NetHack-FA: whole format added for composed text
 msgid "Autopickup is off."
-msgstr "Autopickup خاموش است."
+msgstr "برداشتن خودکار خاموش است."
 
 #. NetHack-FA: whole format added for composed text
 msgid "Bad luck did not time out for you."
@@ -2073,3 +2073,537 @@ msgstr "این خوب است؟ [ynaq]"
 #. NetHack-FA: whole format added for composed text
 msgid "Is this ok? [ynq]"
 msgstr "این خوب است؟ [ynq]"
+
+#. NetHack-FA: role menu, restore prompt, tutorial engravings (tut-1.lua, looked up as templates)
+#, c-format
+msgid "Pick %s first"
+msgstr "اول %s را انتخاب کن"
+
+#, c-format
+msgid "Pick another %s first"
+msgstr "اول %s دیگری انتخاب کن"
+
+#, c-format
+msgid "%4s%s forces %s"
+msgstr "%4s%s، %s را اجباری می‌کند"
+
+msgid "Old game in progress. Destroy [y], Recover [r], or Cancel [n]?"
+msgstr "یک بازی قدیمی نیمه‌کاره است. از بین ببرم [y]، بازیابی کنم [r] یا لغو [n]؟"
+
+msgid "Put \"OPTIONS=!tutorial\" in nethackrc to skip this query."
+msgstr "برای رد کردن این پرسش، \"OPTIONS=!tutorial\" را در nethackrc بگذار."
+
+msgid "The Lady"
+msgstr "بانو"
+
+#, c-format
+msgid "Note: Outside the tutorial, Ctrl-key combinations are shown prefixed with a caret, like '%s'"
+msgstr "نکته: بیرون از آموزش، ترکیب‌های کلید Ctrl با یک ^ در آغازشان نشان داده می‌شوند، مثل '%s'"
+
+#, c-format
+msgid "Move around with %s"
+msgstr "با %s حرکت کن"
+
+#, c-format
+msgid "Move diagonally with %s"
+msgstr "با %s اریب حرکت کن"
+
+#, c-format
+msgid "Knights can jump with '%s'"
+msgstr "شوالیه‌ها می‌توانند با '%s' بپرند"
+
+msgid "Some actions may require multiple tries before succeeding"
+msgstr "بعضی کارها ممکن است پیش از موفقیت چند بار تلاش لازم داشته باشند"
+
+msgid "Open the door by moving into it"
+msgstr "با حرکت به سمت در، آن را باز کن"
+
+#, c-format
+msgid "Close the door with '%s'"
+msgstr "در را با '%s' ببند"
+
+msgid "You can leave the tutorial via the magic portal."
+msgstr "می‌توانی از راه دروازهٔ جادویی از آموزش بیرون بروی."
+
+#, c-format
+msgid "This door is locked. Kick it with '%s'"
+msgstr "این در قفل است. با '%s' به آن لگد بزن"
+
+#, c-format
+msgid "Look around the map with '%s', press ESC when you're done"
+msgstr "با '%s' نقشه را نگاه کن و وقتی تمام شد ESC را بزن"
+
+#, c-format
+msgid "Use '%s' to search for secret doors"
+msgstr "برای جست‌وجوی درهای مخفی از '%s' استفاده کن"
+
+msgid "Wrong secret"
+msgstr "راز اشتباه"
+
+msgid "Behind this door is a dark corridor"
+msgstr "پشت این در یک راهروی تاریک است"
+
+msgid "There are four traps next to you! Search for them."
+msgstr "چهار تله کنارت هست! دنبالشان بگرد."
+
+#, c-format
+msgid "Some traps can be disabled with '%s'"
+msgstr "بعضی تله‌ها را می‌شود با '%s' از کار انداخت"
+
+#, c-format
+msgid "Pick up items with '%s'"
+msgstr "چیزها را با '%s' بردار"
+
+#, c-format
+msgid "Wear armor with '%s'"
+msgstr "زره را با '%s' بپوش"
+
+#, c-format
+msgid "Wield weapons with '%s'"
+msgstr "سلاح را با '%s' به دست بگیر"
+
+msgid "Hit monsters by walking into them."
+msgstr "با رفتن به سمت هیولاها به آن‌ها ضربه بزن."
+
+msgid "Now you know the very basics. You can leave the tutorial via the magic portal."
+msgstr "حالا پایه‌ای‌ترین چیزها را بلدی. می‌توانی از راه دروازهٔ جادویی از آموزش بیرون بروی."
+
+msgid "Step into this portal to leave the tutorial"
+msgstr "برای بیرون رفتن از آموزش وارد این دروازه شو"
+
+msgid "Push boulders by moving into them"
+msgstr "با رفتن به سمت تخته‌سنگ‌ها آن‌ها را هل بده"
+
+#, c-format
+msgid "Take off armor with '%s'"
+msgstr "زره را با '%s' دربیاور"
+
+msgid "Some items have shuffled descriptions, different each game"
+msgstr "ظاهر بعضی چیزها در هر بازی جابه‌جا می‌شود و فرق می‌کند"
+
+#, c-format
+msgid "Pick up this scroll, read it with '%s', and try to remove the armor again"
+msgstr "این طومار را بردار، با '%s' بخوانش و دوباره زره را دربیاور"
+
+msgid "Another magic portal, a way to leave this tutorial"
+msgstr "یک دروازهٔ جادویی دیگر، راهی برای بیرون رفتن از این آموزش"
+
+msgid "Avoid being burdened, it slows you down"
+msgstr "نگذار بارت سنگین شود؛ کُندت می‌کند"
+
+#, c-format
+msgid "Drop items with '%s'"
+msgstr "چیزها را با '%s' زمین بگذار"
+
+msgid "You can drop partial stacks by prefixing the item slot letter with a number"
+msgstr "می‌توانی با نوشتن یک عدد پیش از حرف جایگاه، فقط بخشی از یک دسته را زمین بگذاری"
+
+#, c-format
+msgid "Throw items with '%s'"
+msgstr "چیزها را با '%s' پرتاب کن"
+
+msgid "Missiles, such as rocks, work better when fired from appropriate launcher"
+msgstr "پرتابه‌هایی مثل سنگ، وقتی با پرتابگر مناسب شلیک شوند بهتر کار می‌کنند"
+
+msgid "Wield the sling"
+msgstr "فلاخن را به دست بگیر"
+
+#, c-format
+msgid "Use '%s' to fire missiles with the wielded launcher"
+msgstr "برای شلیک پرتابه با پرتابگری که در دست داری از '%s' استفاده کن"
+
+#, c-format
+msgid "Firing launches items from your quiver; Use '%s' to put items in it"
+msgstr "شلیک، چیزها را از تیردانت پرتاب می‌کند؛ برای گذاشتن چیزها در آن از '%s' استفاده کن"
+
+#, c-format
+msgid "You can wait a turn with '%s'"
+msgstr "می‌توانی با '%s' یک نوبت صبر کنی"
+
+#, c-format
+msgid "You loot containers with '%s'"
+msgstr "محتوای ظرف‌ها را با '%s' برمی‌داری"
+
+#, c-format
+msgid "Containers can also be emptied with '%s'"
+msgstr "ظرف‌ها را می‌شود با '%s' خالی هم کرد"
+
+#, c-format
+msgid "Magic wands are used with '%s'"
+msgstr "چوبدستی‌های جادویی را با '%s' به کار می‌اندازی"
+
+#, c-format
+msgid "You can run by prefixing a movement key with '%s'"
+msgstr "می‌توانی با زدن '%s' پیش از کلید حرکت، بدوی"
+
+#, c-format
+msgid "Travel across the level with '%s'"
+msgstr "با '%s' در طبقه سفر کن"
+
+#, c-format
+msgid "Use '%s' to eat edible things"
+msgstr "برای خوردن چیزهای خوردنی از '%s' استفاده کن"
+
+#, c-format
+msgid "Use '%s' to use two weapons at once"
+msgstr "برای استفادهٔ هم‌زمان از دو سلاح از '%s' استفاده کن"
+
+#, c-format
+msgid "Swap weapons quickly with '%s'"
+msgstr "سلاح‌ها را با '%s' سریع عوض کن"
+
+#, c-format
+msgid "Put on accessories with '%s'"
+msgstr "زیورها را با '%s' بپوش"
+
+#, c-format
+msgid "Remove accessories with '%s'"
+msgstr "زیورها را با '%s' دربیاور"
+
+#, c-format
+msgid "Use '%s' to go down the stairs"
+msgstr "برای پایین رفتن از پله‌ها از '%s' استفاده کن"
+
+msgid "UNDER CONSTRUCTION"
+msgstr "در دست ساخت"
+
+msgid "Can't get through?  You're carrying too much."
+msgstr "نمی‌توانی رد شوی؟ بارت خیلی زیاد است."
+
+msgid "Spellcasting"
+msgstr "افسون‌خوانی"
+
+msgid "Unfortunately you don't have enough energy to cast spells."
+msgstr "متأسفانه توان کافی برای خواندن افسون نداری."
+
+#, c-format
+msgid "Pick up the spellbook with '%s'"
+msgstr "کتاب افسون را با '%s' بردار"
+
+#, c-format
+msgid "Read the spellbook with '%s'"
+msgstr "کتاب افسون را با '%s' بخوان"
+
+#, c-format
+msgid "Use '%s' to cast a spell"
+msgstr "برای خواندن افسون از '%s' استفاده کن"
+
+#, c-format
+msgid "You \"quaff\" potions with '%s'"
+msgstr "معجون‌ها را با '%s' «سر می‌کشی»"
+
+#. NetHack-FA: deity names missing from the catalog
+msgid "Amaterasu Omikami"
+msgstr "آماتراسو اومیکامی"
+
+msgid "Anu"
+msgstr "آنو"
+
+msgid "Athena"
+msgstr "آتنا"
+
+msgid "Brigit"
+msgstr "بریجیت"
+
+msgid "Ishtar"
+msgstr "ایشتار"
+
+msgid "Kos"
+msgstr "کوس"
+
+msgid "Mog"
+msgstr "موگ"
+
+msgid "Set"
+msgstr "ست"
+
+msgid "Tyr"
+msgstr "تیر"
+
+msgid "Venus"
+msgstr "ونوس"
+
+#. NetHack-FA: enlightenment (^X) lines; past tense is the end-of-game form
+#, c-format
+msgid "You have %s."
+msgstr "%s داری."
+
+#, c-format
+msgid "You had %s."
+msgstr "%s داشتی."
+
+#, c-format
+msgid "You were %s."
+msgstr "تو %s بودی."
+
+#, c-format
+msgid "%s skill with %s"
+msgstr "مهارت %s در %s"
+
+#, c-format
+msgid "%s in %s"
+msgstr "%s در %s"
+
+msgctxt "skill level"
+msgid "no"
+msgstr "هیچ"
+
+msgctxt "skill level"
+msgid "unskilled"
+msgstr "ناوارد"
+
+msgctxt "skill level"
+msgid "basic"
+msgstr "پایه"
+
+msgctxt "skill level"
+msgid "skilled"
+msgstr "ماهر"
+
+msgctxt "skill level"
+msgid "expert"
+msgstr "خبره"
+
+msgctxt "skill level"
+msgid "master"
+msgstr "استاد"
+
+msgctxt "skill level"
+msgid "grand master"
+msgstr "استاد بزرگ"
+
+msgctxt "skill name"
+msgid "bare handed combat"
+msgstr "نبرد با دست خالی"
+
+msgctxt "skill name"
+msgid "martial arts"
+msgstr "هنرهای رزمی"
+
+msgctxt "skill name"
+msgid "two weapon combat"
+msgstr "نبرد با دو سلاح"
+
+msgctxt "skill name"
+msgid "riding"
+msgstr "سوارکاری"
+
+#, c-format
+msgid "You entered the dungeon %d turns ago."
+msgstr "%d نوبت پیش وارد سیاه‌چال شدی."
+
+#, c-format
+msgid "You entered the dungeon %d turn ago."
+msgstr "%d نوبت پیش وارد سیاه‌چال شدی."
+
+msgid "There is a full moon in effect."
+msgstr "امشب ماه کامل است."
+
+msgid "There was a full moon in effect."
+msgstr "آن شب ماه کامل بود."
+
+msgid "There is a new moon in effect."
+msgstr "امشب ماه نو است."
+
+msgid "There was a new moon in effect."
+msgstr "آن شب ماه نو بود."
+
+#, c-format
+msgid "You have %d experience points."
+msgstr "%d امتیاز تجربه داری."
+
+#, c-format
+msgid "You have %d experience point."
+msgstr "%d امتیاز تجربه داری."
+
+#, c-format
+msgid "You had %d experience points."
+msgstr "%d امتیاز تجربه داشتی."
+
+#, c-format
+msgid "You had %d experience point."
+msgstr "%d امتیاز تجربه داشتی."
+
+#, c-format
+msgid "You have %d experience points, %d more needed to attain level %d."
+msgstr "%1$d امتیاز تجربه داری؛ برای رسیدن به سطح %3$d، %2$d امتیاز دیگر لازم است."
+
+#, c-format
+msgid "You had %d experience points, %d were needed to attain level %d."
+msgstr "%1$d امتیاز تجربه داشتی؛ برای رسیدن به سطح %3$d، %2$d امتیاز لازم بود."
+
+#, c-format
+msgid "You had %d experience points, %d more were needed to attain level %d."
+msgstr "%1$d امتیاز تجربه داشتی؛ برای رسیدن به سطح %3$d، %2$d امتیاز دیگر لازم بود."
+
+msgid "Autopickup was off."
+msgstr "برداشتن خودکار خاموش بود."
+
+msgid "Autopickup is on."
+msgstr "برداشتن خودکار روشن است."
+
+msgid "Autopickup was on."
+msgstr "برداشتن خودکار روشن بود."
+
+msgid "You aren't hungry."
+msgstr "گرسنه نیستی."
+
+msgid "You weren't hungry."
+msgstr "گرسنه نبودی."
+
+msgid "You are unencumbered."
+msgstr "بارت سبک است."
+
+msgid "You were unencumbered."
+msgstr "بارت سبک بود."
+
+msgid "Total elapsed playing time is none."
+msgstr "زمان سپری‌شدهٔ بازی: هیچ."
+
+msgid "Total elapsed playing time was none."
+msgstr "زمان سپری‌شدهٔ بازی: هیچ."
+
+msgid "You were normally right-handed."
+msgstr "تو به طور معمول راست‌دست بودی."
+
+msgid "You were normally left-handed."
+msgstr "تو به طور معمول چپ‌دست بودی."
+
+#, c-format
+msgid "You were in the Tutorial, on level %d."
+msgstr "تو در آموزش، در طبقهٔ %d بودی."
+
+#, c-format
+msgid "You are in the Tutorial, on level %d."
+msgstr "تو در آموزش، در طبقهٔ %d هستی."
+
+#, c-format
+msgid "You were in the Dungeons of Doom, on level %d."
+msgstr "تو در سیاه‌چال‌های تباهی، در طبقهٔ %d بودی."
+
+#, c-format
+msgid "You had %d out of %d hit points."
+msgstr "%d از %d میزان جان را داشتی."
+
+#, c-format
+msgid "You have %d out of %d hit points."
+msgstr "%d از %d میزان جان را داری."
+
+#, c-format
+msgid "You had all %d hit points."
+msgstr "تمام %d میزان جان را داشتی."
+
+#, c-format
+msgid "You had all %d energy points (spell power)."
+msgstr "تمام %d امتیاز انرژی (توان افسون) را داشتی."
+
+#, c-format
+msgid "You had %d out of %d energy points (spell power)."
+msgstr "%d از %d امتیاز انرژی (توان افسون) را داشتی."
+
+#, c-format
+msgid "You have %d out of %d energy points (spell power)."
+msgstr "%d از %d امتیاز انرژی (توان افسون) را داری."
+
+#, c-format
+msgid "Your armor class was %d."
+msgstr "ردهٔ زره تو %d بود."
+
+msgid "Your wallet was empty."
+msgstr "کیف پول تو خالی بود."
+
+#, c-format
+msgid "Your wallet contained %d zorkmids."
+msgstr "کیف پول تو %d زورکمید داشت."
+
+#. NetHack-FA: past-tense (end of game) forms of enlightenment lines
+msgid "You were nominally aligned."
+msgstr "تو به طور صوری دارای جهت‌گیری بودی."
+
+msgid "You were poison resistant innately."
+msgstr "تو به طور ذاتی در برابر سم مقاوم بودی."
+
+msgid "You were sleep resistant innately."
+msgstr "تو به طور ذاتی در برابر خواب مقاوم بودی."
+
+msgid "You were stealthy innately."
+msgstr "تو به طور ذاتی پنهان‌کار بودی."
+
+msgid "You were bare handed."
+msgstr "تو دست‌خالی بودی."
+
+msgid "You were cold resistant innately."
+msgstr "تو به‌طور ذاتی در برابر سرما مقاوم بودی."
+
+msgid "You were exploring without being able to see."
+msgstr "تو بدون این‌که بتوانی ببینی در حال کاوش بودی."
+
+msgid "You were fast innately."
+msgstr "تو به‌طور ذاتی سریع بودی."
+
+msgid "You were fervently aligned."
+msgstr "تو به‌شدت هم‌سو بودی."
+
+msgid "You were warded."
+msgstr "تو حفاظت‌شده بودی."
+
+#, c-format
+msgid "Your alignment was %d."
+msgstr "گرایش تو %d بود."
+
+#, c-format
+msgid "Your charisma was %d (current; limit:%d)."
+msgstr "جذابیت تو %d بود (کنونی؛ حد:%d)."
+
+#, c-format
+msgid "Your charisma was %d."
+msgstr "جذابیت تو %d بود."
+
+#, c-format
+msgid "Your constitution was %d (current; limit:%d)."
+msgstr "بنیهٔ تو %d بود (کنونی؛ حد:%d)."
+
+#, c-format
+msgid "Your constitution was %d."
+msgstr "بنیهٔ تو %d بود."
+
+#, c-format
+msgid "Your dexterity was %d."
+msgstr "چابکی تو %d بود."
+
+#, c-format
+msgid "Your intelligence was %d (current; limit:%d)."
+msgstr "هوش تو %d بود (فعلی؛ حد: %d)."
+
+#, c-format
+msgid "Your intelligence was %d."
+msgstr "هوش تو %d بود."
+
+#, c-format
+msgid "Your strength was %d (current; limit:%d)."
+msgstr "قدرت تو %d بود (فعلی؛ حد: %d)."
+
+#, c-format
+msgid "Your strength was %d (current; limit:%d/%d)."
+msgstr "قدرت تو %d بود (فعلی؛ حد: %d/%d)."
+
+#, c-format
+msgid "Your strength was %d."
+msgstr "قدرت تو %d بود."
+
+#, c-format
+msgid "Your strength was %d/%d (current; limit:%d/%d)."
+msgstr "قدرت تو %d/%d بود (فعلی؛ حد: %d/%d)."
+
+#, c-format
+msgid "Your strength was %d/%d."
+msgstr "قدرت تو %d/%d بود."
+
+#, c-format
+msgid "Your wisdom was %d (current; limit:%d)."
+msgstr "خرد تو %d بود (فعلی؛ حد: %d)."
+
+#, c-format
+msgid "Your wisdom was %d."
+msgstr "خرد تو %d بود."
+

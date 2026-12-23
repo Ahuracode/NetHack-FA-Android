@@ -12,6 +12,7 @@
  * unit test in tools/l10n/test_nhl10n.c.
  */
 
+#include <stdarg.h>
 #ifdef NHL10N_STANDALONE
 #ifndef NH_L10N
 #define NH_L10N
@@ -245,6 +246,247 @@ nhl10n_formats_compatible(const char *orig, const char *trans)
     if (n1 < 0 || n2 < 0 || n1 != n2)
         return 0;
     return !memcmp(s1, s2, (size_t) n1);
+}
+
+/*
+ * NetHack-FA: a text built from a fixed sentence and a key or a few keys
+ * (the tutorial's engravings: "Close the door with 'c'", "Move around
+ * with h j k l") is looked up as its template, with the variable part
+ * as %s: first the part between the first pair of single quotes, then
+ * everything after the last " with ".  Returns the filled translation in
+ * buf, or NULL.
+ */
+const char *
+nhl10n_lookup_tmpl(const char *s, char *buf, size_t bufsz)
+{
+    char key[512], var[128];
+    const char *q1, *q2, *t, *pct;
+    size_t pl;
+
+    if (!s || !buf || bufsz < 2 || strlen(s) >= sizeof key - 4)
+        return 0;
+    var[0] = '\0';
+    t = 0;
+    if ((q1 = strchr(s, '\'')) != 0 && (q2 = strchr(q1 + 1, '\'')) != 0
+        && q2 - q1 - 1 > 0 && (size_t) (q2 - q1 - 1) < sizeof var) {
+        pl = (size_t) (q1 - s) + 1;
+        (void) memcpy(key, s, pl);
+        (void) strcpy(key + pl, "%s");
+        (void) strcat(key, q2);
+        (void) memcpy(var, q1 + 1, (size_t) (q2 - q1 - 1));
+        var[q2 - q1 - 1] = '\0';
+        t = nhl10n_lookup(key);
+    }
+    if (!t) {
+        const char *w = 0, *p = s;
+
+        while ((p = strstr(p, " with ")) != 0)
+            w = p, p++;
+        if (w && strlen(w + 6) < sizeof var && w[6]) {
+            pl = (size_t) (w - s) + 6;
+            (void) memcpy(key, s, pl);
+            (void) strcpy(key + pl, "%s");
+            (void) strcpy(var, w + 6);
+            t = nhl10n_lookup(key);
+        }
+    }
+    if (!t || !*t || !(pct = strstr(t, "%s")) || strstr(pct + 2, "%"))
+        return 0;
+    (void) snprintf(buf, bufsz, "%.*s%s%s", (int) (pct - t), t, var,
+                    pct + 2);
+    return buf;
+}
+
+/*
+ * NetHack-FA: printf with a translated format whose plain-English string
+ * arguments are translated too.  Messages such as "It's %s." get literal
+ * English pieces ("a wall", "solid stone", "floor") as arguments; each
+ * %s argument that is pure ASCII and has a catalog entry of its own is
+ * replaced by its translation.  'orig' is the English format, 'trans'
+ * the translation (already checked with nhl10n_formats_compatible).
+ * Returns the length written, or -1 (then the caller formats as usual).
+ */
+union nhl_arg {
+    int i;
+    long l;
+    long long ll;
+    size_t z;
+    double d;
+    long double ld;
+    const char *s;
+    void *p;
+};
+
+static int
+nhl_ascii_word(const char *s)
+{
+    int letters = 0;
+
+    if (!s || !*s || strlen(s) > 200)
+        return 0;
+    for (; *s; s++) {
+        if ((unsigned char) *s >= 0x80)
+            return 0;
+        if ((*s >= 'a' && *s <= 'z') || (*s >= 'A' && *s <= 'Z'))
+            letters++;
+    }
+    return letters >= 2;
+}
+
+/* one conversion spec starting at f (just after '%'); copies it (without
+   any "N$") into spec, sets *pos (0 if none) and *conv/*lenmod;
+   returns pointer just past it, or NULL */
+static const char *
+nhl_spec(const char *f, char *spec, size_t specsz, int *pos, char *lenmod,
+         char *conv)
+{
+    const char *q = f, *start;
+    size_t k = 1;
+    int v = 0;
+
+    *pos = 0, *lenmod = 0;
+    while (*q >= '0' && *q <= '9')
+        v = v * 10 + (*q++ - '0');
+    if (*q == '$' && v > 0)
+        *pos = v, f = q + 1;
+    start = f;
+    while (*f && strchr("-+ #0'", *f))
+        f++;
+    if (*f == '*')
+        return 0;
+    while (*f >= '0' && *f <= '9')
+        f++;
+    if (*f == '.') {
+        f++;
+        if (*f == '*')
+            return 0;
+        while (*f >= '0' && *f <= '9')
+            f++;
+    }
+    if (*f == 'h') {
+        *lenmod = 'h', f++;
+        if (*f == 'h')
+            f++;
+    } else if (*f == 'l') {
+        *lenmod = 'l', f++;
+        if (*f == 'l')
+            *lenmod = 'L', f++;
+    } else if (*f == 'L' || *f == 'z' || *f == 'j' || *f == 't') {
+        *lenmod = (*f == 'L') ? 'D' : *f;
+        f++;
+    }
+    if (!*f || !strchr("diouxXceEfFgGaAsp", *f))
+        return 0;
+    *conv = *f++;
+    spec[0] = '%';
+    while (start < f && k + 1 < specsz)
+        spec[k++] = *start++;
+    spec[k] = '\0';
+    return f;
+}
+
+int
+nhl10n_vformat_tr(char *out, size_t outsz, const char *orig,
+                  const char *trans, va_list ap)
+{
+    union nhl_arg args[NHL_MAX_ARGS];
+    char kinds[NHL_MAX_ARGS], spec[32], lm, cv;
+    static char tbuf[4][512];
+    const char *f;
+    int n = 0, pos, i;
+    size_t o = 0;
+
+    if (!out || outsz < 2)
+        return -1;
+    /* collect the arguments in the English order */
+    for (f = orig; *f; ) {
+        if (*f++ != '%')
+            continue;
+        if (*f == '%') {
+            f++;
+            continue;
+        }
+        if (!(f = nhl_spec(f, spec, sizeof spec, &pos, &lm, &cv)) || pos
+            || n >= NHL_MAX_ARGS)
+            return -1;
+        switch (cv) {
+        case 's':
+            args[n].s = va_arg(ap, const char *);
+            kinds[n] = 's';
+            if (nhl_ascii_word(args[n].s)) {
+                const char *t = nhl10n_lookup(args[n].s);
+
+                if (t && *t)
+                    args[n].s = t;
+                else if ((t = nhl10n_lookup_tmpl(args[n].s,
+                                                 tbuf[n & 3],
+                                                 sizeof tbuf[0])) != 0)
+                    args[n].s = t;
+            }
+            break;
+        case 'p':
+            args[n].p = va_arg(ap, void *), kinds[n] = 'p';
+            break;
+        case 'e': case 'E': case 'f': case 'F': case 'g': case 'G':
+        case 'a': case 'A':
+            if (lm == 'D')
+                args[n].ld = va_arg(ap, long double), kinds[n] = 'D';
+            else
+                args[n].d = va_arg(ap, double), kinds[n] = 'd';
+            break;
+        default:
+            if (lm == 'l')
+                args[n].l = va_arg(ap, long), kinds[n] = 'l';
+            else if (lm == 'L' || lm == 'j')
+                args[n].ll = va_arg(ap, long long), kinds[n] = 'L';
+            else if (lm == 'z' || lm == 't')
+                args[n].z = va_arg(ap, size_t), kinds[n] = 'z';
+            else
+                args[n].i = va_arg(ap, int), kinds[n] = 'i';
+            break;
+        }
+        n++;
+    }
+    /* write the translation */
+    i = 0;
+    for (f = trans; *f && o + 1 < outsz; ) {
+        int w;
+
+        if (*f != '%') {
+            out[o++] = *f++;
+            continue;
+        }
+        f++;
+        if (*f == '%') {
+            out[o++] = '%', f++;
+            continue;
+        }
+        if (!(f = nhl_spec(f, spec, sizeof spec, &pos, &lm, &cv)))
+            return -1;
+        {
+            int a = pos ? pos - 1 : i++;
+
+            if (a < 0 || a >= n)
+                return -1;
+            switch (kinds[a]) {
+            case 's': w = snprintf(out + o, outsz - o, spec, args[a].s); break;
+            case 'p': w = snprintf(out + o, outsz - o, spec, args[a].p); break;
+            case 'd': w = snprintf(out + o, outsz - o, spec, args[a].d); break;
+            case 'D': w = snprintf(out + o, outsz - o, spec, args[a].ld); break;
+            case 'l': w = snprintf(out + o, outsz - o, spec, args[a].l); break;
+            case 'L': w = snprintf(out + o, outsz - o, spec, args[a].ll); break;
+            case 'z': w = snprintf(out + o, outsz - o, spec, args[a].z); break;
+            default: w = snprintf(out + o, outsz - o, spec, args[a].i); break;
+            }
+        }
+        if (w < 0)
+            return -1;
+        o += (size_t) w;
+        if (o >= outsz)
+            o = outsz - 1;
+    }
+    out[o] = '\0';
+    return (int) o;
 }
 
 void

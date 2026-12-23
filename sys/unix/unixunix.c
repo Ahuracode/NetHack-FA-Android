@@ -6,6 +6,7 @@
 /* This file collects some Unix dependencies */
 
 #include "hack.h" /* mainly for strchr() which depends on BSD */
+#include "nhl10n.h"
 
 #include <errno.h>
 #include <sys/stat.h>
@@ -183,8 +184,14 @@ getlock(void)
         if (iflags.window_inited) {
 #ifdef SELF_RECOVER
             c = yn_function(
-             "Old game in progress. Destroy [y], Recover [r], or Cancel [n]?",
-                            "ynr", 'n', FALSE);
+#ifdef NH_L10N
+             nhl10n_gettext(
+#endif
+             "Old game in progress. Destroy [y], Recover [r], or Cancel [n]?"
+#ifdef NH_L10N
+             )
+#endif
+                            , "ynr", 'n', FALSE);
 #else
             /* this is a candidate for paranoid_confirmation */
             c = y_n(destroy_old_game_prompt);

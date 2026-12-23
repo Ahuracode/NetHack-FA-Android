@@ -161,6 +161,7 @@ vpline(const char *line, va_list the_args)
     coord a11y_mesgxy;
 #ifdef NH_L10N
     boolean l10n_fmt_hit = FALSE;
+    const char *l10n_orig = line;
 #endif
 
     a11y_mesgxy = a11y.msg_loc; /* save a11y.msg_loc before reseting it */
@@ -219,6 +220,21 @@ vpline(const char *line, va_list the_args)
 #endif
         ln = (int) strlen(line);
     } else {
+#ifdef NH_L10N
+        /* NetHack-FA: translated format; English string arguments with a
+           catalog entry of their own ("a wall") are translated too */
+        if (l10n_fmt_hit) {
+            va_list cp;
+
+            va_copy(cp, the_args);
+            ln = nhl10n_vformat_tr(pbuf, sizeof pbuf, l10n_orig, line, cp);
+            va_end(cp);
+            if (ln >= 0) {
+                line = pbuf;
+                goto l10n_formatted;
+            }
+        }
+#endif
         /* perform printf() formatting */
         ln = vsnprintf(pbuf, sizeof pbuf, line, the_args);
         line = pbuf;
@@ -226,6 +242,9 @@ vpline(const char *line, va_list the_args)
            strlen(line); that matters for the overflow check; if we avoid
            the extremely-too-long panic then 'ln' will be actual length */
     }
+#ifdef NH_L10N
+ l10n_formatted:
+#endif
     if (ln > (int) sizeof pbuf - 1) /* extremely too long */
         panic("pline attempting to print %d characters!", ln);
 

@@ -33,6 +33,9 @@
 
 #ifdef NH_L10N
 
+#include <stdarg.h>
+#include <stddef.h>
+
 extern const char *nhl10n_gettext(const char *msgid);
 extern const char *nhl10n_pgettext(const char *ctx, const char *msgid);
 extern const char *nhl10n_fmt(const char *fmt);
@@ -56,6 +59,10 @@ extern void nhl10n_stats(long *loaded, long *rejected_utf8,
                          long *rejected_format);
 extern int nhl10n_formats_compatible(const char *orig, const char *trans);
 extern int nhl10n_utf8_valid(const char *s, unsigned long len);
+extern const char *nhl10n_lookup_tmpl(const char *s, char *buf,
+                                      size_t bufsz);
+extern int nhl10n_vformat_tr(char *out, size_t outsz, const char *orig,
+                             const char *trans, va_list ap);
 
 /* UTF-8 / right-to-left helpers (see nhl10n.c) */
 #define NHL_ISO_LTR 0  /* LRI ... PDI: keys, commands, paths, coords */

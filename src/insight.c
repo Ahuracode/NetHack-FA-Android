@@ -120,6 +120,19 @@ static struct ll_achieve_msg achieve_msg [] = {
     enl_msg(You_, have, (const char *) "", (something), "")
 
 #ifdef NH_L10N
+/* NetHack-FA: deity names in the attributes display */
+staticfn const char *enl_god(const char *);
+staticfn const char *
+enl_god(const char *g)
+{
+    const char *t = strcmp(nhl10n_lang(), "en") ? nhl10n_lookup(g) : 0;
+
+    return (t && *t) ? t : g;
+}
+#define align_gname(a) enl_god(align_gname(a))
+#define u_gname() enl_god(u_gname())
+#endif
+#ifdef NH_L10N
 static boolean enl_translated = FALSE; /* set by enlght_line() */
 /* NetHack-FA: translated whole-line output for lines built from pieces */
 #define enl_l10n() strcmp(nhl10n_lang(), "en")
@@ -238,10 +251,52 @@ enlght_line(
                 t = tbuf;
             }
         }
+        /* "You have <attr>." with the attribute as %s; the attribute is
+           a catalog entry itself, has numbers, or is "<level> skill with
+           <weapon>" / "<level> in <weapon>" */
+        if (!t && !*ps && *end && !strchr(start, '%')
+            && !strchr(middle, '%')) {
+            char abuf[BUFSZ];
+            const char *a = nhl10n_lookup(end), *sk;
+
+            if (!a)
+                a = nhl10n_numtr(end, abuf, sizeof abuf);
+            if (!a && ((sk = strstr(end, " skill with ")) != 0
+                       || (sk = strstr(end, " in ")) != 0)) {
+                char lvl[64];
+                const char *w = sk + ((sk[1] == 's') ? 12 : 4), *tl, *tw;
+                size_t ll = (size_t) (sk - end);
+
+                if (ll < sizeof lvl && !strstr(w, " and ")) {
+                    (void) memcpy(lvl, end, ll);
+                    lvl[ll] = '\0';
+                    tl = nhl10n_pgettext_opt("skill level", lvl);
+                    if (!(tw = nhl10n_pgettext_opt("skill name", w)))
+                        tw = nhl10n_pgettext_opt("object name", w);
+                    if (tl && tw) {
+                        Snprintf(abuf, sizeof abuf,
+                                 nhl10n_fmt((sk[1] == 's') ? "%s skill with %s"
+                                                           : "%s in %s"),
+                                 tl, tw);
+                        a = abuf;
+                    }
+                }
+            }
+            if (a) {
+                Snprintf(key, sizeof key, " %s%s%%s.", start, middle);
+                if ((f = nhl10n_lookup(key + 1)) != 0
+                    && nhl10n_formats_compatible(key + 1, f)) {
+                    Snprintf(tbuf, sizeof tbuf, f, a);
+                    t = tbuf;
+                }
+            }
+        }
         if (t) {
             Snprintf(buf, sizeof buf, " %s", t);
             (void) nhl10n_utf8_trim_partial(buf);
             enl_translated = TRUE;
+        } else {
+            nhl10n_misslog("enl", buf + 1);
         }
     }
 #endif

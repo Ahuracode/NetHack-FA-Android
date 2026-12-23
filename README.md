@@ -21,7 +21,7 @@ cd android
 ## English
 Android port of NetHack-FA (Persian NetHack 5.0.0). The game core, Lua and an Android window port build into `libnethackfa.so` (arm64-v8a, armeabi-v7a, x86_64) with `NH_L10N` on; the Kotlin UI renders Persian text RTL with Vazirmatn. CI (`.github/workflows/android.yml`) runs a headless game test and builds the release APK as an artifact.
 
-Known gaps: UI not yet tested on a real device; quest/intro texts still English upstream (`src/questpgr.c` does not look up `quests.po`); worn engravings corrupt Persian letters; pinch zoom untested.
+Known gaps: UI not yet tested on a real device; worn engravings corrupt Persian letters; pinch zoom untested.
 
 ---
 

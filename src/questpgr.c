@@ -11,6 +11,7 @@
 
 #ifdef TTY_GRAPHICS
 #include "wintty.h"
+#include "nhl10n.h"
 #endif
 
 staticfn const char *intermed(void);
@@ -321,6 +322,17 @@ convert_arg(char c)
         str = "";
         break;
     }
+#ifdef NH_L10N
+    /* NetHack-FA: names and words put into a translated quest text */
+    if (strcmp(nhl10n_lang(), "en")) {
+        const char *t = nhl10n_lookup(str);
+
+        if (!t && !strncmpi(str, "the ", 4))
+            t = nhl10n_lookup(str + 4);
+        if (t && *t)
+            str = t;
+    }
+#endif
     Strcpy(gc.cvt_buf, str);
 }
 
@@ -341,6 +353,17 @@ convert_line(char *in_line, char *out_line)
         case '%':
             if (*(c + 1)) {
                 convert_arg(*(++c));
+#ifdef NH_L10N
+                /* NetHack-FA: a/an, capitals, plural and 's do not apply
+                   to a Persian word; insert it as it is */
+                if ((unsigned char) gc.cvt_buf[0] >= 0x80
+                    && c[1] && strchr("AaCPpSst", c[1])) {
+                    ++c;
+                    Strcat(cc, gc.cvt_buf);
+                    cc += strlen(cc);
+                    continue; /* for */
+                }
+#endif
                 switch (*(++c)) {
                 /* insert "a"/"an" prefix */
                 case 'A':
@@ -569,6 +592,23 @@ com_pager_core(
         text = dupstr(luaL_checkstring(L, -1));
     }
 
+#ifdef NH_L10N
+    /* NetHack-FA: the whole text (with its %-codes) as one catalog entry */
+    if (strcmp(nhl10n_lang(), "en")) {
+        const char *t = nhl10n_lookup(text);
+
+        if (t && *t) {
+            free((genericptr_t) text);
+            text = dupstr(t);
+        } else {
+            nhl10n_misslog("quest", text);
+        }
+        if (synopsis && (t = nhl10n_lookup(synopsis)) != 0 && *t) {
+            free((genericptr_t) synopsis);
+            synopsis = dupstr(t);
+        }
+    }
+#endif
     /* switch from by_pline to by_window if line has multiple segments or
        is unreasonably long (the latter ought to checked after formatting
        conversions rather than before...) */
