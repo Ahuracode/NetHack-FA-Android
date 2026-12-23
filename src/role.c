@@ -4,13 +4,16 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
-#ifdef NH_L10N
 #include "nhl10n.h"
+#ifdef NH_L10N
 /* NetHack-FA: role selection prompts are built from pieces; with a
    translation they are built as whole Persian sentences instead */
 #define ROLE_L10N() strcmp(nhl10n_lang(), "en")
 #define L_(s) nhl10n_gettext(s)
 DISABLE_WARNING_FORMAT_NONLITERAL
+#else
+#define ROLE_L10N() 0
+#define L_(s) (s)
 #endif
 
 /*** Table of all roles ***/
@@ -1979,7 +1982,7 @@ role_menu_extra(int which, winid where, boolean preselect)
         any.a_int = 0;
         /* use four spaces of padding to fake a grayed out menu choice */
         if (ROLE_L10N())
-            Snprintf(buf, sizeof buf, nhl10n_fmt("%4s%s forces %s"), "",
+            Snprintf(buf, sizeof buf, NHL_FMT("%4s%s forces %s"), "",
                      L_(constrainer), L_(forcedvalue));
         else
             Sprintf(buf, "%4s%s forces %s", "", constrainer, forcedvalue);
@@ -1988,8 +1991,8 @@ role_menu_extra(int which, winid where, boolean preselect)
         any.a_int = RS_menu_arg(which);
         if (ROLE_L10N())
             Snprintf(buf, sizeof buf,
-                     nhl10n_fmt((f >= 0) ? "Pick another %s first"
-                                         : "Pick %s first"), L_(what));
+                     NHL_FMT((f >= 0) ? "Pick another %s first"
+                                      : "Pick %s first"), L_(what));
         else
             Sprintf(buf,(f >= 0) ? "Pick another %s first" : "Pick %s first", what);
         add_menu(where, &nul_glyphinfo, &any, RS_menu_let[which], 0,
