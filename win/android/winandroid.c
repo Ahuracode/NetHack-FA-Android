@@ -827,9 +827,16 @@ android_yn_function(const char *query, const char *resp, char def)
     char qbuf[BUFSZ];
 
     if (autosaving) {
-        /* the only question asked while saving for the app is
-           "Really save?" */
-        return 'y';
+        /* saving for the app: confirm "Really save?" only; any other
+           question asked on the way gets its default answer (or no) */
+        const char *rs = nhl10n_gettext("Really save?");
+
+        if (query && (strstr(query, "Really save?")
+                      || (rs && *rs && strstr(query, rs))))
+            return 'y';
+        if (def)
+            return def;
+        return (resp && strchr(resp, 'n')) ? 'n' : '\033';
     }
     if (program_state.done_hup)
         return '\033';
@@ -858,6 +865,7 @@ android_yn_function(const char *query, const char *resp, char def)
                 c = def;
                 break;
             }
+            android_nhbell(); /* no default: tell the player, ask again */
             continue;
         }
         if (c > 0 && c < 0x100 && strchr(resp, c))
@@ -903,8 +911,42 @@ android_getlin(const char *prompt, char *outbuf)
 static int
 android_get_ext_cmd(void)
 {
-    /* the generic menu of extended commands (translated by the core) */
-    return extcmd_via_menu();
+    /* NetHack-FA: one menu of every extended command, each shown by its
+       Persian description with its #name; the generic extcmd_via_menu()
+       picks by the English first letters, which a Persian player cannot
+       use */
+    winid win;
+    anything any;
+    menu_item *pick = (menu_item *) 0;
+    const struct ext_func_tab *efp;
+    char buf[BUFSZ];
+    int n, ret = -1;
+
+    win = create_nhwindow(NHW_MENU);
+    start_menu(win, MENU_BEHAVE_STANDARD);
+    for (efp = extcmdlist; efp->ef_txt; efp++) {
+        if ((efp->flags & (CMD_NOT_AVAILABLE | INTERNALCMD))
+            || !(efp->flags & AUTOCOMPLETE)
+            || (!wizard && (efp->flags & WIZMODECMD)))
+            continue;
+        if (!strcmp(efp->ef_txt, "?"))
+            continue; /* the menu itself lists them all */
+        Snprintf(buf, sizeof buf, "%s  \xe2\x81\xa6#%s\xe2\x81\xa9",
+                 nhl10n_gettext(efp->ef_desc), efp->ef_txt);
+        (void) nhl10n_utf8_trim_partial(buf);
+        any = cg.zeroany;
+        any.a_int = (int) (efp - extcmdlist) + 1;
+        add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, buf,
+                 MENU_ITEMFLAGS_NONE);
+    }
+    end_menu(win, nhl10n_gettext("More commands"));
+    n = select_menu(win, PICK_ONE, &pick);
+    destroy_nhwindow(win);
+    if (n > 0 && pick) {
+        ret = pick[0].item.a_int - 1;
+        free((genericptr_t) pick);
+    }
+    return ret;
 }
 
 static void

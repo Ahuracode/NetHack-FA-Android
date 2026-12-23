@@ -2626,3 +2626,10 @@ msgstr "می‌خواهی کارنامهٔ رفتارت را ببینی؟ [ynq]"
 msgid "You made the top ten list!"
 msgstr "به فهرست ده نفر برتر راه یافتی!"
 
+msgid "More commands"
+msgstr "فرمان‌های بیشتر"
+
+#, c-format
+msgid "Do you want to see your conduct%s?"
+msgstr "می‌خواهی کارنامهٔ رفتارت%s را ببینی؟"
+

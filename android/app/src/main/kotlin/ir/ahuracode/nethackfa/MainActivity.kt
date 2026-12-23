@@ -430,11 +430,15 @@ class MainActivity : Activity(), GameSession.Listener {
         val lines = GameSession.status
         val sb = SpannableStringBuilder()
         val hp = GameSession.hpPercent
+        // the line with the hit points: found by its label, not by its
+        // position (blank status lines are dropped)
+        val hpLine = lines.indexOfFirst { it.contains("جان:") || it.contains("HP:") }
+            .let { if (it >= 0) it else minOf(1, lines.size - 1) }
         lines.forEachIndexed { i, l ->
             if (i > 0) sb.append('\n')
             val start = sb.length
             sb.append(l)
-            if (i == 1 && hp in 0..100) {
+            if (i == hpLine && hp in 0..100) {
                 val col = when { hp < 25 -> 0xFFFF5252; hp < 50 -> 0xFFFFB300; else -> 0xFFB9F6CA }.toInt()
                 sb.setSpan(ForegroundColorSpan(col), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
