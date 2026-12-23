@@ -4,4 +4,4 @@ OPTIONS=color,hilite_pet,hilite_pile,showexp,time,lit_corridor
 OPTIONS=!autopickup,pickup_types:$?!/="+
 OPTIONS=number_pad:0,mention_walls
 OPTIONS=checkpoint,!rest_on_space,!sparkle
-OPTIONS=menustyle:full,selectsaved
+OPTIONS=menustyle:full,selectsaved,force_invmenu

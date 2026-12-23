@@ -37,4 +37,11 @@ class KeyMapTest {
         assertEquals(12, v and 0xFF); assertEquals(5, (v shr 8) and 0xFF); assertEquals(2, v shr 16)
         assertTrue(Utf8.hasPersian("سلام @"))
     }
+
+    @Test
+    fun choicesFromPersianPrompt() {
+        assertEquals("bcdef", YnChoices.fromPrompt("چه چیزی را برای خوردن انتخاب می‌کنی؟ [b-f یا ?*]"))
+        assertEquals("ynq", YnChoices.fromPrompt("بخوری‌اش؟ [ynq] (n)"))
+        assertEquals("abcdghklmnpqrstuvw", YnChoices.fromPrompt("x? [a-dghk-np-tuvw or ?*]"))
+    }
 }

@@ -2607,3 +2607,22 @@ msgstr "خرد تو %d بود (فعلی؛ حد: %d)."
 msgid "Your wisdom was %d."
 msgstr "خرد تو %d بود."
 
+#. NetHack-FA: prompts seen on Android
+msgid "cmdassist: Invalid direction key!"
+msgstr "cmdassist: کلید جهت نامعتبر است!"
+
+msgid "Valid direction keys are:"
+msgstr "کلیدهای جهت معتبر:"
+
+msgid "direct at yourself"
+msgstr "به سمت خودت"
+
+msgid "You feel slightly confused."
+msgstr "کمی گیج می‌شوی."
+
+msgid "Do you want to see your conduct? [ynq]"
+msgstr "می‌خواهی کارنامهٔ رفتارت را ببینی؟ [ynq]"
+
+msgid "You made the top ten list!"
+msgstr "به فهرست ده نفر برتر راه یافتی!"
+

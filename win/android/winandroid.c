@@ -333,6 +333,10 @@ android_init_nhwindows(int *argcp UNUSED, char **argv UNUSED)
     iflags.window_inited = TRUE;
     iflags.cbreak = ON;
     iflags.echo = OFF;
+    /* on a touch screen "What do you want to eat? [b-f or ?*]" with
+       letter buttons alone is unusable: commands that ask for an
+       inventory item show a menu of the candidates, with their names */
+    iflags.force_invmenu = TRUE;
     port_inited = TRUE;
 }
 

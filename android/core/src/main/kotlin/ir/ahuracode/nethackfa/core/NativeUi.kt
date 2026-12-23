@@ -136,7 +136,7 @@ object Utf8 {
 
 /** Choices of a y/n question. */
 object YnChoices {
-    private val bracket = Regex("""\[([^\[\]]{1,20})]\s*(\(.\))?\s*$""")
+    private val bracket = Regex("""\[([^\[\]]{1,60})]\s*(\(.\))?\s*$""")
 
     /**
      * Choices shown at the end of a prompt ("... [ynaq] (y)") for questions
@@ -145,7 +145,7 @@ object YnChoices {
      */
     fun fromPrompt(prompt: String): String {
         val m = bracket.find(prompt) ?: return ""
-        val raw = m.groupValues[1].substringBefore(" or ").replace(" ", "")
+        val raw = m.groupValues[1].substringBefore(" or ").substringBefore(" یا ").replace(" ", "")
         val sb = StringBuilder()
         var i = 0
         while (i < raw.length) {
