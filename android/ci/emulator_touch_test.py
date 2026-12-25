@@ -141,8 +141,10 @@ def handle_dialogs(max_rounds=12):
             tap(more)
             time.sleep(1)
             continue
-        close = find(ns, lambda n: text(n) in ("بستن", "تأیید", "لغو", "Close", "OK"))
-        if close is not None and find(ns, lambda n: n.get("resource-id") == "android:id/button1") is not None:
+        # a text window (intro, help): its positive button (Close / بستن,
+        # shown in capitals by the theme)
+        close = find(ns, lambda n: n.get("resource-id") == "android:id/button1")
+        if close is not None:
             log("dialog: tap", text(close))
             tap(close)
             time.sleep(1)
