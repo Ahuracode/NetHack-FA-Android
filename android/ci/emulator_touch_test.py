@@ -164,8 +164,6 @@ def main():
     adb("wait-for-device")
     adb("install", "-r", "-g", APK)
     adb("shell", "setprop", "log.tag.nethackfa", "DEBUG")
-    # run the app in Persian (right-to-left UI), as its players do
-    adb("shell", "cmd", "locale", "set-app-locales", PKG, "--locales", "fa-IR", check=False)
     adb("logcat", "-c")
     adb("shell", "am", "start", "-W", "-n", PKG + "/.MainActivity")
     ok = False
