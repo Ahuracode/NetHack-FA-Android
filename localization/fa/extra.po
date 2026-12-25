@@ -2633,3 +2633,549 @@ msgstr "فرمان‌های بیشتر"
 msgid "Do you want to see your conduct%s?"
 msgstr "می‌خواهی کارنامهٔ رفتارت%s را ببینی؟"
 
+
+msgid "yelps"
+msgstr "زوزهٔ کوتاهی می‌کشد"
+
+msgid "yowls"
+msgstr "زوزه می‌کشد"
+
+msgid "snarls"
+msgstr "خرناس می‌کشد"
+
+msgid "squeals"
+msgstr "جیغ می‌کشد"
+
+msgid "screaks"
+msgstr "جیغ گوش‌خراشی می‌کشد"
+
+msgid "wails"
+msgstr "شیون می‌کند"
+
+msgid "whimpers"
+msgstr "ناله می‌کند"
+
+msgid "whines"
+msgstr "زوزهٔ نالانی می‌کشد"
+
+msgid "arches"
+msgstr "پشتش را قوز می‌کند"
+
+msgid "recoils"
+msgstr "پس می‌کشد"
+
+msgid "bluffs"
+msgstr "خودش را بزرگ نشان می‌دهد"
+
+msgid "thrashes"
+msgstr "به خود می‌پیچد"
+
+msgid "cringes"
+msgstr "خودش را جمع می‌کند"
+
+msgid "You hear bubbling water."
+msgstr "صدای قل‌قل آب را می‌شنوی."
+
+msgid "You hear the splashing of a naiad."
+msgstr "صدای شلپ‌شلپ یک پری آب را می‌شنوی."
+
+msgid "You hear a soda fountain!"
+msgstr "صدای یک دستگاه نوشابه را می‌شنوی!"
+
+msgid "You hear a slow drip."
+msgstr "صدای چکه‌کردن آرام آب را می‌شنوی."
+
+msgid "You hear a gurgling noise."
+msgstr "صدای قل‌قل را می‌شنوی."
+
+msgid "You hear dishes being washed!"
+msgstr "صدای شستن ظرف‌ها را می‌شنوی!"
+
+msgid "For what do you wish (enter 'help' for assistance)?"
+msgstr "چه آرزویی داری؟ (برای راهنمایی 'help' را وارد کن)"
+
+msgid "Create what kind of monster? [type name or symbol]"
+msgstr "چه نوع هیولایی ساخته شود؟ [نام یا نماد را بنویس]"
+
+msgid "Things that are here:"
+msgstr "چیزهایی که اینجا هستند:"
+
+msgid "Things that you feel here:"
+msgstr "چیزهایی که اینجا حس می‌کنی:"
+
+#, c-format
+msgid "You harmlessly attack %s."
+msgstr "بی‌آنکه آسیبی بزنی به %s حمله می‌کنی."
+
+#, c-format
+msgid "You futilely attack %s."
+msgstr "بیهوده به %s حمله می‌کنی."
+
+#, c-format
+msgid "You attack %s."
+msgstr "به %s حمله می‌کنی."
+
+#, c-format
+msgid "You hit %s!"
+msgstr "به %s ضربه می‌زنی!"
+
+#, c-format
+msgid "You hit %s."
+msgstr "به %s ضربه می‌زنی."
+
+#, c-format
+msgid "You bash %s!"
+msgstr "با ضرب به %s می‌کوبی!"
+
+#, c-format
+msgid "You bash %s."
+msgstr "با ضرب به %s می‌کوبی."
+
+#, c-format
+msgid "You lash %s!"
+msgstr "به %s شلاق می‌زنی!"
+
+#, c-format
+msgid "You lash %s."
+msgstr "به %s شلاق می‌زنی."
+
+#, c-format
+msgid "You smite %s!"
+msgstr "%s را درهم می‌کوبی!"
+
+#, c-format
+msgid "You smite %s."
+msgstr "%s را درهم می‌کوبی."
+
+msgid "list monsters that have been genocided"
+msgstr "فهرست هیولاهایی که نسل‌کشی شده‌اند"
+
+msgid "There was a full moon in effect when your adventure ended."
+msgstr "وقتی ماجراجویی‌ات به پایان رسید، ماه کامل بود."
+
+msgid "There was a new moon in effect when your adventure ended."
+msgstr "وقتی ماجراجویی‌ات به پایان رسید، ماه نو بود."
+
+msgid "You survived."
+msgstr "زنده ماندی."
+
+msgid "You are dead."
+msgstr "تو مرده‌ای."
+
+#, c-format
+msgid "You hit with a wielded weapon %d times."
+msgstr "%d بار با سلاحِ در دستت ضربه زدی."
+
+#, c-format
+msgid "You hit with a wielded weapon %d time."
+msgstr "%d بار با سلاحِ در دستت ضربه زدی."
+
+#, c-format
+msgid "You used %d wishes."
+msgstr "از %d آرزو استفاده کردی."
+
+#, c-format
+msgid "You used %d wish."
+msgstr "از %d آرزو استفاده کردی."
+
+#, c-format
+msgid "Your strength was %d (limit:%d)."
+msgstr "قدرت تو %d بود (حد: %d)."
+
+#, c-format
+msgid "Your strength was %d (limit:%d/%d)."
+msgstr "قدرت تو %d بود (حد: %d/%d)."
+
+#, c-format
+msgid "Your strength was %d/%d (limit:%d/%d)."
+msgstr "قدرت تو %d/%d بود (حد: %d/%d)."
+
+#, c-format
+msgid "Your dexterity was %d (limit:%d)."
+msgstr "چابکی تو %d بود (حد: %d)."
+
+#, c-format
+msgid "Your constitution was %d (limit:%d)."
+msgstr "بنیهٔ تو %d بود (حد: %d)."
+
+#, c-format
+msgid "Your intelligence was %d (limit:%d)."
+msgstr "هوش تو %d بود (حد: %d)."
+
+#, c-format
+msgid "Your wisdom was %d (limit:%d)."
+msgstr "خرد تو %d بود (حد: %d)."
+
+#, c-format
+msgid "Your charisma was %d (limit:%d)."
+msgstr "جذابیت تو %d بود (حد: %d)."
+
+msgid "The Dungeons of Doom"
+msgstr "سیاه‌چال‌های نابودی"
+
+msgid " <- You are here."
+msgstr " <- تو اینجایی."
+
+msgid " <- You left from here."
+msgstr " <- از اینجا بیرون رفتی."
+
+msgid " <- You were here."
+msgstr " <- اینجا بودی."
+
+#, c-format
+msgid " to %s"
+msgstr " به %s"
+
+msgctxt "overview count"
+msgid "a"
+msgstr "یک"
+
+msgctxt "overview count"
+msgid "an"
+msgstr "یک"
+
+msgctxt "overview count"
+msgid "some"
+msgstr "چند"
+
+msgctxt "overview count"
+msgid "many"
+msgstr "تعداد زیادی"
+
+msgctxt "overview count"
+msgid " and "
+msgstr " و "
+
+msgctxt "end verb"
+msgid "died"
+msgstr "مردی"
+
+msgctxt "end verb"
+msgid "choked"
+msgstr "خفه شدی"
+
+msgctxt "end verb"
+msgid "were poisoned"
+msgstr "مسموم شدی"
+
+msgctxt "end verb"
+msgid "starved"
+msgstr "از گرسنگی مردی"
+
+msgctxt "end verb"
+msgid "drowned"
+msgstr "غرق شدی"
+
+msgctxt "end verb"
+msgid "burned"
+msgstr "سوختی"
+
+msgctxt "end verb"
+msgid "dissolved in the lava"
+msgstr "در گدازه حل شدی"
+
+msgctxt "end verb"
+msgid "were crushed"
+msgstr "له شدی"
+
+msgctxt "end verb"
+msgid "turned to stone"
+msgstr "سنگ شدی"
+
+msgctxt "end verb"
+msgid "turned into slime"
+msgstr "به لجن تبدیل شدی"
+
+msgctxt "end verb"
+msgid "were genocided"
+msgstr "نسل‌کشی شدی"
+
+msgctxt "end verb"
+msgid "panicked"
+msgstr "دچار وحشت شدی"
+
+msgctxt "end verb"
+msgid "were tricked"
+msgstr "فریب خوردی"
+
+msgctxt "end verb"
+msgid "quit"
+msgstr "بازی را ترک کردی"
+
+msgctxt "end verb"
+msgid "escaped"
+msgstr "گریختی"
+
+msgctxt "end verb"
+msgid "ascended"
+msgstr "عروج کردی"
+
+msgctxt "end verb"
+msgid "passed away"
+msgstr "درگذشتی"
+
+msgid "growls"
+msgstr "می‌غرد"
+
+#, c-format
+msgid "Your alignment was -%d."
+msgstr "گرایش تو -%d بود."
+
+#, c-format
+msgid "Your alignment is -%d."
+msgstr "گرایش تو -%d است."
+
+msgid "You were stridently aligned."
+msgstr "تو با شدت هم‌سو بودی."
+
+msgid "You are stridently aligned."
+msgstr "تو با شدت هم‌سو هستی."
+
+msgid "You were piously aligned."
+msgstr "تو پارسایانه هم‌سو بودی."
+
+msgid "You are piously aligned."
+msgstr "تو پارسایانه هم‌سو هستی."
+
+msgid "You were devoutly aligned."
+msgstr "تو با ایمان هم‌سو بودی."
+
+msgid "You are devoutly aligned."
+msgstr "تو با ایمان هم‌سو هستی."
+
+msgid "You were haltingly aligned."
+msgstr "تو با تردید هم‌سو بودی."
+
+msgid "You are haltingly aligned."
+msgstr "تو با تردید هم‌سو هستی."
+
+#, c-format
+msgid "Total elapsed playing time was %d second."
+msgstr "زمان کل بازی %d ثانیه بود."
+
+#, c-format
+msgid "Total elapsed playing time was %d seconds."
+msgstr "زمان کل بازی %d ثانیه بود."
+
+#, c-format
+msgid "Are you really sure you want to break %s?"
+msgstr "آیا واقعاً مطمئنی که می‌خواهی %s را بشکنی؟"
+
+msgid "arrow trap"
+msgstr "تلهٔ تیر"
+
+msgid "dart trap"
+msgstr "تلهٔ دارت"
+
+msgid "falling rock trap"
+msgstr "تلهٔ سنگ‌ریزان"
+
+msgid "squeaky board"
+msgstr "تختهٔ جیرجیرو"
+
+msgid "rolling boulder trap"
+msgstr "تلهٔ تخته‌سنگ غلتان"
+
+msgid "sleeping gas trap"
+msgstr "تلهٔ گاز خواب‌آور"
+
+msgid "rust trap"
+msgstr "تلهٔ زنگ‌زدگی"
+
+msgid "fire trap"
+msgstr "تلهٔ آتش"
+
+msgid "teleportation trap"
+msgstr "تلهٔ جابه‌جایی"
+
+msgid "level teleporter"
+msgstr "جابه‌جاگر طبقه"
+
+msgid "statue trap"
+msgstr "تلهٔ مجسمه"
+
+msgid "magic trap"
+msgstr "تلهٔ جادویی"
+
+msgid "anti-magic field"
+msgstr "میدان ضدجادو"
+
+msgid "polymorph trap"
+msgstr "تلهٔ دگردیسی"
+
+msgid "trapped door"
+msgstr "درِ تله‌دار"
+
+msgid "trapped chest"
+msgstr "صندوق تله‌دار"
+
+#, c-format
+msgid "Really step onto that %s?"
+msgstr "واقعاً می‌خواهی روی آن %s قدم بگذاری؟"
+
+#, c-format
+msgid "Really step into that %s?"
+msgstr "واقعاً می‌خواهی توی آن %s قدم بگذاری؟"
+
+#, c-format
+msgid "Really float onto that %s?"
+msgstr "واقعاً می‌خواهی روی آن %s شناور شوی؟"
+
+#, c-format
+msgid "Really float into that %s?"
+msgstr "واقعاً می‌خواهی توی آن %s شناور شوی؟"
+
+#, c-format
+msgid "Really fly onto that %s?"
+msgstr "واقعاً می‌خواهی روی آن %s پرواز کنی؟"
+
+#, c-format
+msgid "Really fly into that %s?"
+msgstr "واقعاً می‌خواهی توی آن %s پرواز کنی؟"
+
+#, c-format
+msgid "Your %s smoulders!"
+msgstr "%s تو آرام می‌سوزد!"
+
+#, c-format
+msgid "Your %s smoulder!"
+msgstr "%s تو آرام می‌سوزد!"
+
+#, c-format
+msgid "Your %s smoulders further!"
+msgstr "%s تو بیشتر آرام می‌سوزد!"
+
+#, c-format
+msgid "Your %s smoulder further!"
+msgstr "%s تو بیشتر آرام می‌سوزد!"
+
+#, c-format
+msgid "Your %s smoulders completely!"
+msgstr "%s تو کاملاً آرام می‌سوزد!"
+
+#, c-format
+msgid "Your %s smoulder completely!"
+msgstr "%s تو کاملاً آرام می‌سوزد!"
+
+#, c-format
+msgid "Your %s rusts!"
+msgstr "%s تو زنگ می‌زند!"
+
+#, c-format
+msgid "Your %s rust!"
+msgstr "%s تو زنگ می‌زند!"
+
+#, c-format
+msgid "Your %s rusts further!"
+msgstr "%s تو بیشتر زنگ می‌زند!"
+
+#, c-format
+msgid "Your %s rust further!"
+msgstr "%s تو بیشتر زنگ می‌زند!"
+
+#, c-format
+msgid "Your %s rusts completely!"
+msgstr "%s تو کاملاً زنگ می‌زند!"
+
+#, c-format
+msgid "Your %s rust completely!"
+msgstr "%s تو کاملاً زنگ می‌زند!"
+
+#, c-format
+msgid "Your %s rots!"
+msgstr "%s تو می‌پوسد!"
+
+#, c-format
+msgid "Your %s rot!"
+msgstr "%s تو می‌پوسد!"
+
+#, c-format
+msgid "Your %s rots further!"
+msgstr "%s تو بیشتر می‌پوسد!"
+
+#, c-format
+msgid "Your %s rot further!"
+msgstr "%s تو بیشتر می‌پوسد!"
+
+#, c-format
+msgid "Your %s rots completely!"
+msgstr "%s تو کاملاً می‌پوسد!"
+
+#, c-format
+msgid "Your %s rot completely!"
+msgstr "%s تو کاملاً می‌پوسد!"
+
+#, c-format
+msgid "Your %s corrodes!"
+msgstr "%s تو خورده می‌شود!"
+
+#, c-format
+msgid "Your %s corrode!"
+msgstr "%s تو خورده می‌شود!"
+
+#, c-format
+msgid "Your %s corrodes further!"
+msgstr "%s تو بیشتر خورده می‌شود!"
+
+#, c-format
+msgid "Your %s corrode further!"
+msgstr "%s تو بیشتر خورده می‌شود!"
+
+#, c-format
+msgid "Your %s corrodes completely!"
+msgstr "%s تو کاملاً خورده می‌شود!"
+
+#, c-format
+msgid "Your %s corrode completely!"
+msgstr "%s تو کاملاً خورده می‌شود!"
+
+#, c-format
+msgid "Your %s cracks!"
+msgstr "%s تو ترک برمی‌دارد!"
+
+#, c-format
+msgid "Your %s crack!"
+msgstr "%s تو ترک برمی‌دارد!"
+
+#, c-format
+msgid "Your %s cracks further!"
+msgstr "%s تو بیشتر ترک برمی‌دارد!"
+
+#, c-format
+msgid "Your %s crack further!"
+msgstr "%s تو بیشتر ترک برمی‌دارد!"
+
+#, c-format
+msgid "Your %s cracks completely!"
+msgstr "%s تو کاملاً ترک برمی‌دارد!"
+
+#, c-format
+msgid "Your %s crack completely!"
+msgstr "%s تو کاملاً ترک برمی‌دارد!"
+
+msgid "hisses"
+msgstr "فیس‌فیس می‌کند"
+
+msgid "roars"
+msgstr "می‌غرّد"
+
+msgid "bellows"
+msgstr "نعره می‌کشد"
+
+msgid "buzzes"
+msgstr "وزوز می‌کند"
+
+msgid "screeches"
+msgstr "جیغ گوش‌خراشی می‌کشد"
+
+msgid "neighs"
+msgstr "شیهه می‌کشد"
+
+msgid "groans"
+msgstr "ناله می‌کند"
+
+msgid "lows"
+msgstr "ماغ می‌کشد"
+
+msgid "screams"
+msgstr "جیغ می‌کشد"

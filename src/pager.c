@@ -112,14 +112,33 @@ self_lookat(char *outbuf)
 
     /* include race with role unless polymorphed */
     race[0] = '\0';
+#ifdef NH_L10N
+    if (nhl10n_rtl()) {
+        /* NetHack-FA: "<role> <race> (invisible) called <name>" in the
+           Persian word order, every piece from the catalog */
+        char what[BUFSZ];
+
+        Snprintf(what, sizeof what, "%s%s%s%s%s",
+                 NHL_(pmname(&mons[u.umonnum], Ugender)),
+                 !Upolyd ? " " : "", !Upolyd ? NHL_(gu.urace.adj) : "",
+                 (Invis && (senseself() || !Blind)) ? " " : "",
+                 (Invis && (senseself() || !Blind)) ? NHL_("invisible")
+                                                     : "");
+        Snprintf(outbuf, BUFSZ, NHL_P("noun phrase", "%s called %s"), what,
+                 svp.plname);
+        nhl10n_utf8_trim_partial(outbuf);
+    } else
+#endif
+    {
     if (!Upolyd)
         Sprintf(race, "%s ", gu.urace.adj);
     Sprintf(outbuf, "%s%s%s called %s",
             /* being blinded may hide invisibility from self */
             (Invis && (senseself() || !Blind)) ? "invisible " : "", race,
             pmname(&mons[u.umonnum], Ugender), svp.plname);
+    }
     if (u.usteed)
-        Sprintf(eos(outbuf), ", mounted on %s", y_monnam(u.usteed));
+        Sprintf(eos(outbuf), NHL_FMT(", mounted on %s"), y_monnam(u.usteed));
     if (u.uundetected || (Upolyd && U_AP_TYPE)
         || visible_region_at(u.ux, u.uy))
         mhidden_description(&gy.youmonst,
@@ -444,11 +463,11 @@ look_at_monster(
             name);
     if (u.ustuck == mtmp) {
         if (u.uswallow || iflags.save_uswallow) /* monster detection */
-            Strcat(buf, digests(mtmp->data) ? ", swallowing you"
-                                            : ", engulfing you");
+            Strcat(buf, digests(mtmp->data) ? NHL_(", swallowing you")
+                                            : NHL_(", engulfing you"));
         else
             Strcat(buf, (Upolyd && sticks(gy.youmonst.data))
-                          ? ", being held" : ", holding you");
+                          ? NHL_(", being held") : NHL_(", holding you"));
     }
     /* if mtmp isn't able to move (other than because it is a type of
        monster that never moves), say so [excerpt from mstatusline() for
@@ -456,23 +475,23 @@ look_at_monster(
     if (mtmp->mfrozen)
         /* unfortunately mfrozen covers temporary sleep and being busy
            (donning armor, for instance) as well as paralysis */
-        Strcat(buf, ", can't move (paralyzed or sleeping or busy)");
+        Strcat(buf, NHL_(", can't move (paralyzed or sleeping or busy)"));
     else if (mtmp->msleeping)
         /* sleeping for an indeterminate duration */
-        Strcat(buf, ", asleep");
+        Strcat(buf, NHL_(", asleep"));
     else if ((mtmp->mstrategy & STRAT_WAITMASK) != 0)
         /* arbitrary reason why it isn't moving */
-        Strcat(buf, ", meditating");
+        Strcat(buf, NHL_(", meditating"));
 
     if (mtmp->mleashed)
-        Strcat(buf, ", leashed to you");
+        Strcat(buf, NHL_(", leashed to you"));
     if (mtmp->mtrapped && cansee(mtmp->mx, mtmp->my)) {
         struct trap *t = t_at(mtmp->mx, mtmp->my);
         int tt = t ? t->ttyp : NO_TRAP;
 
         /* newsym lets you know of the trap, so mention it here */
         if (tt == BEAR_TRAP || is_pit(tt) || tt == WEB) {
-            Sprintf(eos(buf), ", trapped in %s", an(trapname(tt, FALSE)));
+            Sprintf(eos(buf), NHL_FMT(", trapped in %s"), an(trapname(tt, FALSE)));
             t->tseen = 1;
         }
     }
@@ -489,46 +508,46 @@ look_at_monster(
         monbuf[0] = '\0';
         if (how_seen != 0 && how_seen != MONSEEN_NORMAL) {
             if (how_seen & MONSEEN_NORMAL) {
-                Strcat(monbuf, "normal vision");
+                Strcat(monbuf, NHL_("normal vision"));
                 how_seen &= ~MONSEEN_NORMAL;
                 /* how_seen can't be 0 yet... */
                 if (how_seen)
-                    Strcat(monbuf, ", ");
+                    Strcat(monbuf, NHL_(", "));
             }
             if (how_seen & MONSEEN_SEEINVIS) {
-                Strcat(monbuf, "see invisible");
+                Strcat(monbuf, NHL_("see invisible"));
                 how_seen &= ~MONSEEN_SEEINVIS;
                 if (how_seen)
-                    Strcat(monbuf, ", ");
+                    Strcat(monbuf, NHL_(", "));
             }
             if (how_seen & MONSEEN_INFRAVIS) {
-                Strcat(monbuf, "infravision");
+                Strcat(monbuf, NHL_("infravision"));
                 how_seen &= ~MONSEEN_INFRAVIS;
                 if (how_seen)
-                    Strcat(monbuf, ", ");
+                    Strcat(monbuf, NHL_(", "));
             }
             if (how_seen & MONSEEN_TELEPAT) {
-                Strcat(monbuf, "telepathy");
+                Strcat(monbuf, NHL_("telepathy"));
                 how_seen &= ~MONSEEN_TELEPAT;
                 if (how_seen)
-                    Strcat(monbuf, ", ");
+                    Strcat(monbuf, NHL_(", "));
             }
             if (how_seen & MONSEEN_XRAYVIS) {
                 /* Eyes of the Overworld */
-                Strcat(monbuf, "astral vision");
+                Strcat(monbuf, NHL_("astral vision"));
                 how_seen &= ~MONSEEN_XRAYVIS;
                 if (how_seen)
-                    Strcat(monbuf, ", ");
+                    Strcat(monbuf, NHL_(", "));
             }
             if (how_seen & MONSEEN_DETECT) {
-                Strcat(monbuf, "monster detection");
+                Strcat(monbuf, NHL_("monster detection"));
                 how_seen &= ~MONSEEN_DETECT;
                 if (how_seen)
-                    Strcat(monbuf, ", ");
+                    Strcat(monbuf, NHL_(", "));
             }
             if (how_seen & MONSEEN_WARNMON) {
                 if (Hallucination) {
-                    Strcat(monbuf, "paranoid delusion");
+                    Strcat(monbuf, NHL_("paranoid delusion"));
                 } else {
                     unsigned long mW = (svc.context.warntype.obj
                                         | svc.context.warntype.polyd),
@@ -540,11 +559,11 @@ look_at_monster(
                                               : pmname(mtmp->data,
                                                        Mgender(mtmp)));
 
-                    Sprintf(eos(monbuf), "warned of %s", makeplural(whom));
+                    Sprintf(eos(monbuf), NHL_FMT("warned of %s"), makeplural(whom));
                 }
                 how_seen &= ~MONSEEN_WARNMON;
                 if (how_seen)
-                    Strcat(monbuf, ", ");
+                    Strcat(monbuf, NHL_(", "));
             }
             /* should have used up all the how_seen bits by now */
             if (how_seen) {
@@ -2730,23 +2749,23 @@ docontact(void)
 
     if (sysopt.support) {
         /*XXX overflow possibilities*/
-        Sprintf(buf, "To contact local support, %s", sysopt.support);
+        Sprintf(buf, NHL_FMT("To contact local support, %s"), sysopt.support);
         putstr(cwin, 0, buf);
         putstr(cwin, 0, "");
     } else if (sysopt.fmtd_wizard_list) { /* formatted SYSCF WIZARDS */
-        Sprintf(buf, "To contact local support, contact %s.",
+        Sprintf(buf, NHL_FMT("To contact local support, contact %s."),
                 sysopt.fmtd_wizard_list);
         putstr(cwin, 0, buf);
         putstr(cwin, 0, "");
     }
     putstr(cwin, 0, "To contact the NetHack development team directly,");
     /*XXX overflow possibilities*/
-    Sprintf(buf, "see the 'Contact' form on our website or email <%s>.",
+    Sprintf(buf, NHL_FMT("see the 'Contact' form on our website or email <%s>."),
             DEVTEAM_EMAIL);
     putstr(cwin, 0, buf);
     putstr(cwin, 0, "");
     putstr(cwin, 0, "For more information on NetHack, or to report a bug,");
-    Sprintf(buf, "visit our website \"%s\".", DEVTEAM_URL);
+    Sprintf(buf, NHL_FMT("visit our website \"%s\"."), DEVTEAM_URL);
     putstr(cwin, 0, buf);
     display_nhwindow(cwin, FALSE);
     destroy_nhwindow(cwin);

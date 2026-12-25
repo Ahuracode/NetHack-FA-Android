@@ -534,8 +534,11 @@ doc_extcmd_flagstr(
         char qbuf[QBUFSZ];
 
         add_menu_str(menuwin, "[A] Command autocompletes");
-        Sprintf(qbuf, "[m] Command accepts '%s' prefix",
-                visctrl(cmd_from_func(do_reqmenu)));
+        Snprintf(qbuf, sizeof qbuf, NHL_FMT("[m] Command accepts '%s' prefix"),
+                 visctrl(cmd_from_func(do_reqmenu)));
+#ifdef NH_L10N
+        nhl10n_utf8_trim_partial(qbuf);
+#endif
         add_menu_str(menuwin, qbuf);
         return (char *) 0;
     } else {
@@ -676,8 +679,11 @@ doextlist(void)
                 }
                 /* longest ef_txt at present is "wizrumorcheck" (13 chars);
                    2nd field will be "    " or " [A]" or " [m]" or "[mA]" */
-                Sprintf(buf, " %-14s %4s %s", efp->ef_txt,
-                        doc_extcmd_flagstr(menuwin, efp), cmd_desc);
+                Snprintf(buf, sizeof buf, " %-14s %4s %s", efp->ef_txt,
+                        doc_extcmd_flagstr(menuwin, efp), NHL_(cmd_desc));
+#ifdef NH_L10N
+                nhl10n_utf8_trim_partial(buf);
+#endif
                 add_menu_str(menuwin, buf);
                 ++n;
             }
@@ -2592,13 +2598,17 @@ key2extcmddesc(uchar key)
             continue;
         j = misc_keys[i].nhkf;
         if (key == (uchar) gc.Cmd.spkeys[j])
-            return misc_keys[i].desc;
+            return (char *) NHL_(misc_keys[i].desc);
     }
     /* finally, check whether 'key' is a command */
     if ((cmdbind = cmdbind_get(key)) != 0
         && cmdbind->cmd
         && (txt = cmdbind->cmd->ef_txt) != 0) {
-        Sprintf(key2cmdbuf, "%s (#%s)", cmdbind->cmd->ef_desc, txt);
+        Snprintf(key2cmdbuf, sizeof key2cmdbuf, "%s (#%s)",
+                 NHL_(cmdbind->cmd->ef_desc), txt);
+#ifdef NH_L10N
+        nhl10n_utf8_trim_partial(key2cmdbuf);
+#endif
 
         /* special case: for reqmenu prefix (normally 'm'), replace
            "prefix: request menu or modify command (#reqmenu)"
@@ -2827,11 +2837,11 @@ keylist_putcmds(winid datawin, boolean docount,
             }
             if ((bind->cmd->flags & CMD_PARAM) != 0)
                 Sprintf(buf, "%-7s %-13s %s \"%s\"", key2txt(key, buf2),
-                        bind->cmd->ef_txt, bind->cmd->ef_desc,
+                        bind->cmd->ef_txt, NHL_(bind->cmd->ef_desc),
                         bind->param);
             else
                 Sprintf(buf, "%-7s %-13s %s", key2txt(key, buf2),
-                        bind->cmd->ef_txt, bind->cmd->ef_desc);
+                        bind->cmd->ef_txt, NHL_(bind->cmd->ef_desc));
             putstr(datawin, 0, buf);
             keys_used[i] = TRUE;
         }
@@ -2854,7 +2864,7 @@ keylist_putcmds(winid datawin, boolean docount,
             continue;
         }
         /* '#'+20 for one column here == 7+' '+13 for two columns above */
-        Sprintf(buf, "#%-20s %s", extcmd->ef_txt, extcmd->ef_desc);
+        Sprintf(buf, "#%-20s %s", extcmd->ef_txt, NHL_(extcmd->ef_desc));
         putstr(datawin, 0, buf);
     }
     return count;
@@ -2901,12 +2911,12 @@ dokeylist(void)
 
     datawin = create_nhwindow(NHW_TEXT);
     putstr(datawin, 0, "");
-    Sprintf(buf, "%7s %s", "", "    Full Current Key Bindings List");
+    Sprintf(buf, "%7s %s", "", NHL_("    Full Current Key Bindings List"));
     putstr(datawin, 0, buf);
     for (extcmd = extcmdlist; extcmd->ef_txt; ++extcmd)
         if (spkey_gap || !keylist_func_has_key(extcmd, keys_used)) {
             Sprintf(buf, "%7s %s", "",
-                               "(also commands with no key assignment)");
+                               NHL_("(also commands with no key assignment)"));
             putstr(datawin, 0, buf);
             break;
         }
@@ -2920,7 +2930,7 @@ dokeylist(void)
         putstr(datawin, 0, "");
         putstr(datawin, 0,
      "Ctrl+<direction> will run in specified direction until something very");
-        Sprintf(buf, "%7s %s", "", "interesting is seen.");
+        Sprintf(buf, "%7s %s", "", NHL_("interesting is seen."));
         putstr(datawin, 0, buf);
         Strcpy(buf, "Shift"); /* append the rest below */
     } else {
@@ -2929,9 +2939,9 @@ dokeylist(void)
         Strcpy(buf, "Meta"); /* append the rest next */
     }
     Strcat(buf,
-          "+<direction> will run in specified direction until you encounter");
+          NHL_("+<direction> will run in specified direction until you encounter"));
     putstr(datawin, 0, buf);
-    Sprintf(buf, "%7s %s", "", "an obstacle.");
+    Sprintf(buf, "%7s %s", "", NHL_("an obstacle."));
     putstr(datawin, 0, buf);
 
     putstr(datawin, 0, "");
@@ -2943,7 +2953,8 @@ dokeylist(void)
         key = (uchar) gc.Cmd.spkeys[j];
         if (key && !mov_seen[key]
             && (pfx_seen[key] == j)) {
-            Sprintf(buf, "%-7s %s", key2txt(key, buf2), misc_keys[i].desc);
+            Sprintf(buf, "%-7s %s", key2txt(key, buf2),
+                    NHL_(misc_keys[i].desc));
             putstr(datawin, 0, buf);
         }
     }
@@ -2957,7 +2968,7 @@ dokeylist(void)
     Sprintf(buf2, "[%s]", key2txt(key, buf));
     Sprintf(buf, "%-21s", buf2);
 #endif
-    Strcat(buf, " interrupt: break out of NetHack (SIGINT)");
+    Strcat(buf, NHL_(" interrupt: break out of NetHack (SIGINT)"));
     putstr(datawin, 0, buf);
     /* keyless special key commands, if any */
     if (spkey_gap) {
@@ -5606,7 +5617,7 @@ paranoid_ynq(
                                                : "[yes|n] (n)");
         int k, trylimit = 6; /* 1 normal, 5 more with "Yes or No:" prefix */
 
-        copynchars(pbuf, prompt, BUFSZ - 1);
+        copynchars(pbuf, NHL_(prompt), BUFSZ - 1); /* NetHack-FA */
         /* in addition to being paranoid about this particular
            query, we might be even more paranoid about all paranoia
            responses (ie, ParanoidConfirm is set) in which case we

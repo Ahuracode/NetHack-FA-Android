@@ -6,6 +6,7 @@
 #define NEED_VARARGS /* comment line for pre-compiled headers */
 
 #include "hack.h"
+#include "nhl10n.h"
 #ifndef NO_SIGNAL
 #include <signal.h>
 #endif
@@ -48,6 +49,14 @@ static NEARDATA const char *deaths[] = {
     "turned into slime", "genocided", "panic", "trickery", "quit",
     "escaped", "ascended"
 };
+
+#ifdef NH_L10N
+/* NetHack-FA: pieces of the end-of-game summary come from the catalog;
+   Persian nouns take no plural ending after a number */
+#define END_PLUR(n) (nhl10n_rtl() ? "" : plur(n))
+#else
+#define END_PLUR(n) plur(n)
+#endif
 
 static NEARDATA const char *ends[] = {
     /* "when you %s" */
@@ -1410,12 +1419,13 @@ really_done(int how)
         /* don't bother counting to see whether it should be plural */
     }
 
-    Sprintf(pbuf, "%s %s the %s...", Goodbye(), svp.plname,
-            (how != ASCENDED)
-                ? (const char *) ((flags.female && gu.urole.name.f)
-                    ? gu.urole.name.f
-                    : gu.urole.name.m)
-                : (const char *) (flags.female ? "Demigoddess" : "Demigod"));
+    Snprintf(pbuf, sizeof pbuf, NHL_FMT("%s %s the %s..."), NHL_(Goodbye()),
+             svp.plname,
+             NHL_((how != ASCENDED)
+                 ? (const char *) ((flags.female && gu.urole.name.f)
+                     ? gu.urole.name.f
+                     : gu.urole.name.m)
+                 : (const char *) (flags.female ? "Demigoddess" : "Demigod")));
     dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
     dump_forward_putstr(endwin, 0, "", done_stopprint);
 
@@ -1445,10 +1455,10 @@ really_done(int how)
 
         gv.viz_array[0][0] |= IN_SIGHT; /* need visibility for naming */
         mtmp = gm.mydogs;
-        Strcpy(pbuf, "You");
+        Strcpy(pbuf, NHL_("You"));
         if (mtmp || Schroedingers_cat) {
             while (mtmp) {
-                Sprintf(eos(pbuf), " and %s", mon_nam(mtmp));
+                Sprintf(eos(pbuf), NHL_FMT(" and %s"), mon_nam(mtmp));
                 if (mtmp->mtame)
                     u.urexp = nowrap_add(u.urexp, mtmp->mhp);
                 mtmp = mtmp->nmon;
@@ -1460,17 +1470,17 @@ really_done(int how)
 
                 mhp = d(m_lev, 8);
                 u.urexp = nowrap_add(u.urexp, mhp);
-                Strcat(eos(pbuf), " and Schroedinger's cat");
+                Strcat(eos(pbuf), NHL_(" and Schroedinger's cat"));
             }
             dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
             pbuf[0] = '\0';
         } else {
             Strcat(pbuf, " ");
         }
-        Sprintf(eos(pbuf), "%s with %ld point%s,",
-                (how == ASCENDED) ? "went to your reward"
-                                  : "escaped from the dungeon",
-                u.urexp, plur(u.urexp));
+        Sprintf(eos(pbuf), NHL_FMT("%s with %ld point%s,"),
+                NHL_((how == ASCENDED) ? "went to your reward"
+                                       : "escaped from the dungeon"),
+                u.urexp, END_PLUR(u.urexp));
         dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
 
         if (!done_stopprint)
@@ -1518,30 +1528,32 @@ really_done(int how)
         if (u.uz.dnum == 0 && u.uz.dlevel <= 0) {
             /* level teleported out of the dungeon; `how' is DIED,
                due to falling or to "arriving at heaven prematurely" */
-            Sprintf(pbuf, "You %s beyond the confines of the dungeon",
-                    (u.uz.dlevel < 0) ? "passed away" : ends[how]);
+            Sprintf(pbuf, NHL_FMT("You %s beyond the confines of the dungeon"),
+                    NHL_P("end verb", (u.uz.dlevel < 0) ? "passed away" : ends[how]));
         } else {
             /* more conventional demise */
             const char *where = svd.dungeons[u.uz.dnum].dname;
 
             if (Is_astralevel(&u.uz))
                 where = "The Astral Plane";
-            Sprintf(pbuf, "You %s in %s", ends[how], where);
+            Sprintf(pbuf, NHL_FMT("You %s in %s"), NHL_P("end verb", ends[how]),
+                    NHL_(where));
             if (!In_endgame(&u.uz) && !single_level_branch(&u.uz))
-                Sprintf(eos(pbuf), " on dungeon level %d",
+                Sprintf(eos(pbuf), NHL_FMT(" on dungeon level %d"),
                         In_quest(&u.uz) ? dunlev(&u.uz) : depth(&u.uz));
         }
 
-        Sprintf(eos(pbuf), " with %ld point%s,", u.urexp, plur(u.urexp));
+        Sprintf(eos(pbuf), NHL_FMT(" with %ld point%s,"), u.urexp,
+                END_PLUR(u.urexp));
         dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
     }
 
-    Sprintf(pbuf, "and %ld piece%s of gold, after %ld move%s.", umoney,
-            plur(umoney), svm.moves, plur(svm.moves));
+    Sprintf(pbuf, NHL_FMT("and %ld piece%s of gold, after %ld move%s."),
+            umoney, END_PLUR(umoney), svm.moves, END_PLUR(svm.moves));
     dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
     Sprintf(pbuf,
-            "You were level %d with a maximum of %d hit point%s when you %s.",
-            u.ulevel, u.uhpmax, plur(u.uhpmax), ends[how]);
+            NHL_FMT("You were level %d with a maximum of %d hit point%s when you %s."),
+            u.ulevel, u.uhpmax, END_PLUR(u.uhpmax), NHL_P("end verb", ends[how]));
     dump_forward_putstr(endwin, 0, pbuf, done_stopprint);
     dump_forward_putstr(endwin, 0, "", done_stopprint);
     if (!done_stopprint)

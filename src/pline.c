@@ -160,8 +160,9 @@ vpline(const char *line, va_list the_args)
     boolean no_repeat;
     coord a11y_mesgxy;
 #ifdef NH_L10N
-    boolean l10n_fmt_hit = FALSE;
+    boolean l10n_fmt_hit = FALSE, l10n_bare = FALSE;
     const char *l10n_orig = line;
+    va_list l10n_ap;
 #endif
 
     a11y_mesgxy = a11y.msg_loc; /* save a11y.msg_loc before reseting it */
@@ -235,6 +236,14 @@ vpline(const char *line, va_list the_args)
             }
         }
 #endif
+#ifdef NH_L10N
+        /* NetHack-FA: keep the arguments of a wordless format ("%s %s.")
+           for a second try with each English argument translated */
+        if (!l10n_fmt_hit && nhl10n_fmt_bare(l10n_orig)) {
+            l10n_bare = TRUE;
+            va_copy(l10n_ap, the_args);
+        }
+#endif
         /* perform printf() formatting */
         ln = vsnprintf(pbuf, sizeof pbuf, line, the_args);
         line = pbuf;
@@ -280,8 +289,18 @@ vpline(const char *line, va_list the_args)
             (void) strncpy(pbuf, w, BUFSZ - 1);
             pbuf[BUFSZ - 1] = '\0';
             nhl10n_utf8_trim_partial(pbuf);
+        } else if (l10n_bare) {
+            char tbuf[BUFSZ];
+
+            if (nhl10n_vformat_tr(tbuf, sizeof tbuf, l10n_orig, l10n_orig,
+                                  l10n_ap) >= 0) {
+                nhl10n_utf8_trim_partial(tbuf);
+                Strcpy(pbuf, tbuf);
+            }
         }
     }
+    if (l10n_bare)
+        va_end(l10n_ap);
     nhl10n_misslog("out", line); /* NetHack-FA debugging aid; no-op unless enabled */
 #endif
 

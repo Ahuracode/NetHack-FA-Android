@@ -65,6 +65,12 @@ static struct {
     char lang[16];
 } cat;
 
+/* format index for fm_lookup() (composed text), built on first use */
+#define NHL_FMT_BUCKETS 4096U
+#define NHL_FMBUF 512
+static nhl_u32 *fm_head, *fm_next; /* index+1 chains, 0 = end */
+static int fm_built;
+
 static nhl_u32
 fnv1a(const char *s)
 {
@@ -334,7 +340,7 @@ nhl_ascii_word(const char *s)
 }
 
 /* one conversion spec starting at f (just after '%'); copies it (without
-   any "N$") into spec, sets *pos (0 if none) and *conv/*lenmod;
+   any "N$") into spec, sets *pos (0 if none) and *conv and *lenmod;
    returns pointer just past it, or NULL */
 static const char *
 nhl_spec(const char *f, char *spec, size_t specsz, int *pos, char *lenmod,
@@ -385,6 +391,8 @@ nhl_spec(const char *f, char *spec, size_t specsz, int *pos, char *lenmod,
     return f;
 }
 
+static const char *fm_piece_tr(const char *);
+
 int
 nhl10n_vformat_tr(char *out, size_t outsz, const char *orig,
                   const char *trans, va_list ap)
@@ -418,6 +426,8 @@ nhl10n_vformat_tr(char *out, size_t outsz, const char *orig,
 
                 if (t && *t)
                     args[n].s = t;
+                else if ((t = fm_piece_tr(args[n].s)) != 0)
+                    args[n].s = t; /* "an arrow trap" */
                 else if ((t = nhl10n_lookup_tmpl(args[n].s,
                                                  tbuf[n & 3],
                                                  sizeof tbuf[0])) != 0)
@@ -498,6 +508,12 @@ nhl10n_unload(void)
         nhl_free(cat.ents);
     if (cat.data)
         nhl_free(cat.data);
+    if (fm_head)
+        nhl_free(fm_head);
+    if (fm_next)
+        nhl_free(fm_next);
+    fm_head = fm_next = 0;
+    fm_built = 0;
     cat.slots = 0;
     cat.ents = 0;
     cat.data = 0;
@@ -763,13 +779,374 @@ nhl10n_misslog(const char *kind, const char *s)
     misslog(kind, s);
 }
 
+/*
+ * NetHack-FA: text composed with Sprintf()/Strcat() before it is shown
+ * ("What do you want to call <mon>?", "To contact local support, ...")
+ * never meets its format in the catalog, although the extractor put the
+ * format there.  When a whole-text lookup misses, the text is matched
+ * against the catalog's formats: every literal piece must match exactly,
+ * %s takes any text, %d/%ld/%u digits, %c one character.  Only formats
+ * with plain conversions, a literal between any two conversions and at
+ * least six letters of their own take part.  A match is filled into the
+ * translation with English string pieces translated when they have an
+ * entry of their own.
+ */
+
+static int
+fm_plain(const char *f, int *letters)
+{
+    int conv = 0, prevconv = 0;
+
+    *letters = 0;
+    for (; *f; f++) {
+        if (*f == '%') {
+            f++;
+            if (*f == '%') {
+                prevconv = 0;
+                continue;
+            }
+            if (*f == 'l')
+                f++;
+            if (!*f || !strchr("sduc", *f))
+                return -1;
+            if (prevconv)
+                return -1; /* two conversions in a row: ambiguous */
+            prevconv = 1, conv++;
+            continue;
+        }
+        if ((unsigned char) *f >= 0x80 || *f == '\004' || *f == '\n')
+            return -1;
+        if ((*f >= 'a' && *f <= 'z') || (*f >= 'A' && *f <= 'Z'))
+            (*letters)++;
+        prevconv = 0;
+    }
+    return conv;
+}
+
+static unsigned
+fm_key(const char *s, size_t n)
+{
+    unsigned h = 5381;
+    size_t i;
+
+    for (i = 0; i < n && s[i]; i++)
+        h = h * 33 + (unsigned char) s[i];
+    return h & (NHL_FMT_BUCKETS - 1);
+}
+
+static void
+fm_build(void)
+{
+    nhl_u32 i;
+
+    fm_built = 1;
+    if (!cat.nents)
+        return;
+    fm_head = (nhl_u32 *) nhl_alloc(2UL * NHL_FMT_BUCKETS * sizeof (nhl_u32));
+    fm_next = (nhl_u32 *) nhl_alloc((unsigned long) cat.nents * sizeof (nhl_u32));
+    if (!fm_head || !fm_next)
+        return;
+    (void) memset(fm_head, 0, 2UL * NHL_FMT_BUCKETS * sizeof (nhl_u32));
+    for (i = 0; i < cat.nents; i++) {
+        const char *id = cat.ents[i].id;
+        int letters, nconv;
+        unsigned b;
+        size_t n;
+
+        fm_next[i] = 0;
+        if (!strchr(id, '%'))
+            continue;
+        nconv = fm_plain(id, &letters);
+        if (nconv < 1 || letters < 6 || strlen(id) < 8)
+            continue;
+        n = strlen(id);
+        if (id[0] != '%') {
+            if (strlen(id) < 3 || id[1] == '%' || id[2] == '%')
+                continue;
+            b = fm_key(id, 3);
+        } else {
+            /* starts with a conversion: keyed by its last character,
+               which must be literal */
+            if (id[n - 2] == '%' || (n > 2 && id[n - 3] == '%'
+                                     && id[n - 2] == 'l'))
+                continue;
+            b = NHL_FMT_BUCKETS + fm_key(id + n - 1, 1);
+        }
+        fm_next[i] = fm_head[b];
+        fm_head[b] = i + 1;
+    }
+}
+
+struct fm_cap {
+    const char *p;
+    size_t len;
+    char conv;
+    char plural; /* %s right after a letter: "point%s" */
+};
+
+/* match text s against format f; caps filled in order */
+static int
+fm_match(const char *f0, const char *f, const char *s, struct fm_cap *caps,
+         int ncap)
+{
+    const char *pf = 0; /* f at '%', when a literal came just before */
+
+    while (*f && *f != '%') {
+        if (*f++ != *s++)
+            return 0;
+    }
+    if (!*f)
+        return !*s;
+    /* f at '%' */
+    if (f > f0)
+        pf = f;
+    if (f[1] == '%') {
+        if (*s != '%')
+            return 0;
+        return fm_match(f0, f + 2, s + 1, caps, ncap);
+    }
+    {
+        const char *g = f + 1, *lit, *t;
+        char conv;
+        size_t litlen = 0;
+
+        if (*g == 'l')
+            g++;
+        conv = *g++;
+        if (ncap >= NHL_MAX_ARGS)
+            return 0;
+        caps[ncap].plural = (conv == 's' && pf
+                             && ((pf[-1] >= 'a' && pf[-1] <= 'z')
+                                 || (pf[-1] >= 'A' && pf[-1] <= 'Z')));
+        lit = g;
+        while (lit[litlen] && lit[litlen] != '%')
+            litlen++;
+        if (conv == 'c') {
+            if (!*s)
+                return 0;
+            caps[ncap].p = s, caps[ncap].len = 1, caps[ncap].conv = 'c';
+            return fm_match(f0, g, s + 1, caps, ncap + 1);
+        }
+        for (t = s; ; t++) {
+            if (conv == 'd' || conv == 'u') {
+                const char *q = s;
+
+                if (q < t && *q == '-')
+                    q++;
+                if (t == s)
+                    goto next;
+                for (; q < t; q++)
+                    if (*q < '0' || *q > '9')
+                        return 0;
+            }
+            if (!litlen ? !*t : !strncmp(t, lit, litlen)) {
+                caps[ncap].p = s, caps[ncap].len = (size_t) (t - s);
+                caps[ncap].conv = conv;
+                if (fm_match(f0, g, t, caps, ncap + 1))
+                    return 1;
+            }
+ next:
+            if (!*t)
+                break;
+        }
+        return 0;
+    }
+}
+
+static int
+fm_ncaps(const char *f)
+{
+    int n = 0;
+
+    for (; *f; f++)
+        if (*f == '%') {
+            if (f[1] == '%') {
+                f++;
+                continue;
+            }
+            n++;
+        }
+    return n;
+}
+
+/* translation of an English piece of composed text: the piece itself,
+   or the piece without a leading article (Persian has none) */
+static const char *
+fm_piece_tr(const char *piece)
+{
+    const char *tr;
+
+    if (!nhl_ascii_word(piece))
+        return 0;
+    if ((tr = nhl10n_lookup(piece)) != 0 && *tr)
+        return tr;
+    if (!strncmp(piece, "a ", 2))
+        tr = nhl10n_lookup(piece + 2);
+    else if (!strncmp(piece, "an ", 3))
+        tr = nhl10n_lookup(piece + 3);
+    else if (!strncmp(piece, "the ", 4))
+        tr = nhl10n_lookup(piece + 4);
+    else if (!strncmp(piece, "The ", 4))
+        tr = nhl10n_lookup(piece + 4);
+    return (tr && *tr) ? tr : 0;
+}
+
+/* an English word (all lower case, three letters or more) */
+static int
+fm_has_english_word(const char *s)
+{
+    int run = 0, upper = 0;
+
+    for (;; s++) {
+        if (*s >= 'a' && *s <= 'z') {
+            run++;
+        } else if (*s >= 'A' && *s <= 'Z') {
+            run++, upper = 1;
+        } else {
+            if (run >= 3 && !upper)
+                return 1;
+            run = 0, upper = 0;
+            if (!*s)
+                return 0;
+        }
+    }
+}
+
+static const char *
+fm_fill(const struct nhl_entry *e, struct fm_cap *caps, int n)
+{
+    static char ring[4][NHL_FMBUF * 2];
+    static int ri = 0;
+    char *out = ring[ri = (ri + 1) & 3], piece[NHL_FMBUF];
+    const char *t = e->str;
+    size_t o = 0, sz = sizeof ring[0];
+    int next = 0, lit_letters = 0, eng_letters = 0, i;
+
+    /* English left in the pieces must not outweigh the format's own
+       words, or the result is a half-translated jumble */
+    (void) fm_plain(e->id, &lit_letters);
+    for (i = 0; i < n; i++) {
+        size_t l = caps[i].len < sizeof piece - 1 ? caps[i].len
+                                                   : sizeof piece - 1;
+        const char *q;
+
+        if (caps[i].conv != 's' || caps[i].plural)
+            continue;
+        (void) memcpy(piece, caps[i].p, l);
+        piece[l] = '\0';
+        if (fm_piece_tr(piece))
+            continue;
+        if (fm_has_english_word(piece))
+            return 0; /* would leave an English word in the sentence */
+        for (q = piece; *q; q++)
+            if ((*q >= 'a' && *q <= 'z') || (*q >= 'A' && *q <= 'Z'))
+                eng_letters++;
+    }
+    if (eng_letters > lit_letters)
+        return 0;
+
+    while (*t && o + 1 < sz) {
+        int a = -1;
+
+        if (*t != '%') {
+            out[o++] = *t++;
+            continue;
+        }
+        t++;
+        if (*t == '%') {
+            out[o++] = '%', t++;
+            continue;
+        }
+        if (*t >= '1' && *t <= '9' && t[1] == '$')
+            a = *t - '1', t += 2;
+        else
+            a = next++;
+        if (*t == 'l')
+            t++;
+        if (*t)
+            t++;
+        if (a < 0 || a >= n)
+            return 0;
+        {
+            size_t l = caps[a].len < sizeof piece - 1 ? caps[a].len
+                                                       : sizeof piece - 1;
+            const char *src = piece, *tr;
+
+            (void) memcpy(piece, caps[a].p, l);
+            piece[l] = '\0';
+            if (caps[a].plural && (!strcmp(piece, "s")
+                                   || !strcmp(piece, "es")))
+                piece[0] = '\0'; /* English plural ending */
+            else if (caps[a].conv == 's' && (tr = fm_piece_tr(piece)) != 0)
+                src = tr;
+            while (*src && o + 1 < sz)
+                out[o++] = *src++;
+        }
+    }
+    out[o] = '\0';
+    nhl10n_utf8_trim_partial(out);
+    return out;
+}
+
+static const char *
+fm_lookup(const char *s)
+{
+    struct fm_cap caps[NHL_MAX_ARGS];
+    int letters = 0, pass;
+    const char *p;
+    size_t n;
+
+    if (cat.state != 1 || !s)
+        return 0;
+    for (p = s; *p; p++)
+        if ((*p >= 'a' && *p <= 'z') || (*p >= 'A' && *p <= 'Z'))
+            letters++;
+    n = (size_t) (p - s);
+    if (letters < 6 || n < 8 || n >= NHL_FMBUF)
+        return 0;
+    if (!fm_built)
+        fm_build();
+    if (!fm_head)
+        return 0;
+    for (pass = 0; pass < 2; pass++) {
+        nhl_u32 k = pass ? fm_head[NHL_FMT_BUCKETS + fm_key(s + n - 1, 1)]
+                         : fm_head[fm_key(s, 3)];
+
+        for (; k; k = fm_next[k - 1]) {
+            struct nhl_entry *e = &cat.ents[k - 1];
+            int nc;
+
+            if (pass == 0 && e->id[0] == '%')
+                continue;
+            if (e->fmt == FMT_UNKNOWN)
+                e->fmt = nhl10n_formats_compatible(e->id, e->str) ? FMT_OK
+                                                                  : FMT_BAD;
+            if (e->fmt != FMT_OK)
+                continue;
+            nc = fm_ncaps(e->id);
+            if (fm_match(e->id, e->id, s, caps, 0)) {
+                const char *r = fm_fill(e, caps, nc);
+
+                if (r)
+                    return r;
+            }
+        }
+    }
+    return 0;
+}
+
 const char *
 nhl10n_gettext(const char *msgid)
 {
     const struct nhl_entry *e = find(msgid);
 
-    if (!e)
+    if (!e) {
+        const char *m = fm_lookup(msgid);
+
+        if (m)
+            return m;
         misslog("text", msgid);
+    }
     return e ? e->str : msgid;
 }
 
@@ -834,6 +1211,47 @@ nhl10n_fa_number(char *buf, size_t bufsz, long n)
     }
     buf[k] = '\0';
     return buf;
+}
+
+/* NetHack-FA: a format with no words of its own ("%s %s", "%s %s!",
+   "%s, %s.") needs no translation, but its English string arguments
+   ("whickers.", "yelps") still do; pline() uses it as its own
+   translation when the whole sentence is not in the catalog */
+int
+nhl10n_fmt_bare(const char *fmt)
+{
+    const char *f = fmt;
+    int convs = 0;
+
+    if (!f || !strchr(f, '%'))
+        return 0;
+    while (*f) {
+        if (*f == '%') {
+            f++;
+            if (*f == '%') {
+                f++;
+                continue;
+            }
+            while (*f && !strchr("diouxXceEfFgGaAsp", *f)) {
+                if ((*f >= 'a' && *f <= 'z') || (*f >= 'A' && *f <= 'Z')) {
+                    if (!strchr("hlLzjt", *f))
+                        return 0;
+                }
+                f++;
+            }
+            if (!*f)
+                return 0;
+            if (*f == 's')
+                convs++;
+            f++;
+            continue;
+        }
+        if ((*f >= 'a' && *f <= 'z') || (*f >= 'A' && *f <= 'Z')
+            || (unsigned char) *f >= 0x80)
+            return 0;
+        f++;
+    }
+    return convs > 0;
 }
 
 /* translation of a printf format, used only if argument-compatible */

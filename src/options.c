@@ -2724,7 +2724,7 @@ optfn_palette(
     if (req == get_val || req == get_cnf_val) {
         if (!opts)
             return optn_err;
-        Sprintf(opts, n_currently_set, count_alt_palette());
+        Sprintf(opts, NHL_FMT(n_currently_set), count_alt_palette());
         return optn_ok;
     }
     return optn_ok;
@@ -2802,7 +2802,7 @@ optfn_palette(
     if (req == get_val || req == get_cnf_val) {
         if (!opts)
             return optn_err;
-        Sprintf(opts, n_currently_set, count_alt_palette());
+        Sprintf(opts, NHL_FMT(n_currently_set), count_alt_palette());
         return optn_ok;
     }
     return optn_ok;
@@ -8306,7 +8306,7 @@ optfn_o_autopickup_exceptions(
     if (req == get_val || req == get_cnf_val) {
         if (!opts)
             return optn_err;
-        Sprintf(opts, n_currently_set, count_apes());
+        Sprintf(opts, NHL_FMT(n_currently_set), count_apes());
         return optn_ok;
     }
     if (req == do_handler) {
@@ -8328,7 +8328,7 @@ optfn_o_bind_keys(
     if (req == get_val || req == get_cnf_val) {
         if (!opts)
             return optn_err;
-        Sprintf(opts, n_currently_set, count_bind_keys());
+        Sprintf(opts, NHL_FMT(n_currently_set), count_bind_keys());
         return optn_ok;
     }
     if (req == do_handler) {
@@ -8350,7 +8350,7 @@ optfn_o_autocomplete(
     if (req == get_val || req == get_cnf_val) {
         if (!opts)
             return optn_err;
-        Sprintf(opts, n_currently_set, count_autocompletions());
+        Sprintf(opts, NHL_FMT(n_currently_set), count_autocompletions());
         return optn_ok;
     }
     if (req == do_handler) {
@@ -8371,7 +8371,7 @@ optfn_o_menu_colors(int optidx UNUSED, int req, boolean negated UNUSED,
     if (req == get_val || req == get_cnf_val) {
         if (!opts)
             return optn_err;
-        Sprintf(opts, n_currently_set, count_menucolors());
+        Sprintf(opts, NHL_FMT(n_currently_set), count_menucolors());
         return optn_ok;
     }
     if (req == do_handler) {
@@ -8396,7 +8396,7 @@ optfn_o_message_types(
     if (req == get_val || req == get_cnf_val) {
         if (!opts)
             return optn_err;
-        Sprintf(opts, n_currently_set, msgtype_count());
+        Sprintf(opts, NHL_FMT(n_currently_set), msgtype_count());
         return optn_ok;
     }
     if (req == do_handler) {
@@ -8422,7 +8422,7 @@ optfn_o_status_cond(
     if (req == get_val) {
         if (!opts) /* opts[] is used as an output argument */
             return optn_err;
-        Sprintf(opts, n_currently_set, count_cond());
+        Sprintf(opts, NHL_FMT(n_currently_set), count_cond());
         return optn_ok;
     }
     if (req == get_cnf_val) {
@@ -8453,7 +8453,7 @@ optfn_o_status_hilites(
     if (req == get_val || req == get_cnf_val) {
         if (!opts)
             return optn_err;
-        Sprintf(opts, n_currently_set, count_status_hilites());
+        Sprintf(opts, NHL_FMT(n_currently_set), count_status_hilites());
         return optn_ok;
     }
     if (req == do_handler) {
@@ -8576,7 +8576,7 @@ doset_simple_menu(void)
     for (section = OptS_General; section < OptS_Advanced; section++) {
         any = cg.zeroany;
         add_menu_str(tmpwin, "");
-        Sprintf(buf, " %-30s ", OptS_type[section]);
+        Sprintf(buf, " %-30s ", NHL_(OptS_type[section]));
         add_menu_heading(tmpwin, buf);
         for (i = 0; (name = allopt[i].name) != 0; i++) {
             if (allopt[i].section != section)
@@ -8624,7 +8624,7 @@ doset_simple_menu(void)
                 || allopt[i].idx == opt_pickup_thrown
                 || allopt[i].idx == opt_pickup_stolen
                 || allopt[i].idx == opt_dropped_nopick)
-                Strcat(buf, "  (for autopickup)");
+                Strcat(buf, NHL_("  (for autopickup)"));
             add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0,
                      ATR_NONE, NO_COLOR, buf, MENU_ITEMFLAGS_NONE);
             if (gs.simple_options_help && allopt[i].descr) {
@@ -9101,7 +9101,7 @@ show_menu_controls(winid win, boolean dolist)
                 continue;
             Sprintf(buf, fmt,
                     visctrl(get_menu_cmd_key(ch)),
-                    default_menu_cmd_info[i].desc);
+                    NHL_(default_menu_cmd_info[i].desc));
             putstr(win, 0, buf);
         }
         /* no separator before hardcoded */
@@ -9163,7 +9163,7 @@ show_menu_controls(winid win, boolean dolist)
         arg = "Other "; /* prefix for first hardcoded[] entry, then reset */
     }
     for (xcp = hardcoded; xcp->key; ++xcp) {
-        Sprintf(buf, fmt, arg, xcp->key, xcp->desc);
+        Sprintf(buf, fmt, arg, xcp->key, NHL_(xcp->desc));
         putstr(win, 0, buf);
         arg = "";
     }
@@ -9464,7 +9464,8 @@ option_help(void)
 
     datawin = create_nhwindow(NHW_TEXT);
     Snprintf(buf, sizeof buf,
-             "Set options as OPTIONS=<options> in %s", get_configfile());
+             NHL_FMT("Set options as OPTIONS=<options> in %s"),
+             get_configfile());
     opt_intro[CONFIG_SLOT] = (const char *) buf;
     for (i = 0; opt_intro[i]; i++)
         putstr(datawin, 0, opt_intro[i]);

@@ -819,13 +819,35 @@ nhl_text(lua_State *L)
         start_menu(tmpwin, MENU_BEHAVE_STANDARD);
 
         while (lua_gettop(L) > 0) {
-            char *ostr = dupstr(luaL_checkstring(L, 1));
-            char *ptr, *str = ostr;
-            char *lstr = str + strlen(str) - 1;
+            const char *src = luaL_checkstring(L, 1);
+            char *ostr, *ptr, *str, *lstr;
+            boolean l10n_whole = FALSE;
+
+#ifdef NH_L10N
+            /* NetHack-FA: the text is translated as a whole (the catalog
+               has the complete block); a translation is split only at its
+               own newlines, the window port wraps long lines */
+            {
+                const char *t = nhl10n_lookup(src);
+
+                if (t && *t)
+                    src = t, l10n_whole = TRUE;
+            }
+#endif
+            ostr = dupstr(src);
+            str = ostr;
+            lstr = str + strlen(str) - 1;
 
             do {
                 char *nlp = strchr(str, '\n');
 
+                if (l10n_whole) {
+                    ptr = nlp ? nlp : lstr + 1;
+                    *ptr = '\0';
+                    add_menu_str(tmpwin, str);
+                    str = ptr + 1;
+                    continue;
+                }
                 if (nlp && (nlp - str) <= 76) {
                     ptr = nlp;
                 } else {

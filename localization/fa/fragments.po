@@ -9419,17 +9419,17 @@ msgstr ""
 #. other-call: dname_to_dnum()
 #: src/dungeon.c:1166
 msgid "The Gnomish Mines"
-msgstr ""
+msgstr "معدن‌های گنوم‌ها"
 
 #. other-call: dname_to_dnum()
 #: src/dungeon.c:1167
 msgid "Vlad's Tower"
-msgstr ""
+msgstr "برج ولاد"
 
 #. other-call: dname_to_dnum()
 #: src/dungeon.c:1168
 msgid "The Tutorial"
-msgstr ""
+msgstr "آموزش"
 
 #. other-call: find_level()
 #: src/dungeon.c:1171 src/dungeon.c:2198
@@ -37648,7 +37648,7 @@ msgstr ""
 #. other-call: losehp()
 #: src/sp_lev.c:4328 src/trap.c:2582
 msgid "land mine"
-msgstr ""
+msgstr "مین زمینی"
 
 #. table: initializer()
 #: src/sp_lev.c:4329
@@ -37658,7 +37658,7 @@ msgstr ""
 #. table: initializer()
 #: src/sp_lev.c:4334
 msgid "spiked pit"
-msgstr ""
+msgstr "چالهٔ میخ‌دار"
 
 #. table: initializer()
 #: src/sp_lev.c:4338
@@ -37668,7 +37668,7 @@ msgstr ""
 #. table: initializer()
 #: src/sp_lev.c:4339
 msgid "magic portal"
-msgstr ""
+msgstr "دروازهٔ جادویی"
 
 #. table: initializer()
 #: src/sp_lev.c:4342
@@ -37683,7 +37683,7 @@ msgstr ""
 #. table: initializer()
 #: src/sp_lev.c:4345
 msgid "vibrating square"
-msgstr ""
+msgstr "مربع لرزان"
 
 #. table: initializer()
 #: src/sp_lev.c:4674 src/sp_lev.c:5729

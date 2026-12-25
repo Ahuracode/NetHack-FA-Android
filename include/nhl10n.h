@@ -39,6 +39,7 @@
 extern const char *nhl10n_gettext(const char *msgid);
 extern const char *nhl10n_pgettext(const char *ctx, const char *msgid);
 extern const char *nhl10n_fmt(const char *fmt);
+extern int nhl10n_fmt_bare(const char *fmt);
 extern void nhl10n_misslog(const char *kind, const char *s);
 extern const char *nhl10n_lookup(const char *msgid);
 extern const char *nhl10n_numtr(const char *s, char *out, size_t outsz);

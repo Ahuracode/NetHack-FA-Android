@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 #include "dgn_file.h"
 #include "dlb.h"
 
@@ -3484,7 +3485,25 @@ tunesuffix(
 /* K&R: don't require support for concatenation of adjacent string literals */
 #define PREFIX "      " /* two TABs + empty BULLET: six spaces */
 #endif
+#ifdef NH_L10N
+/* NetHack-FA: in Persian the feature list reads "یک چشمه، چند درخت":
+   the count word and the noun come from the catalog, the noun stays
+   singular after a count, and the comma is the Arabic one */
+#define L10N_OV (nhl10n_rtl())
+#define COMMA (i++ > 0 ? (L10N_OV ? "\xd8\x8c " : ", ") : PREFIX)
+#define OV_COUNT(x, nam) \
+    (L10N_OV ? NHL_P("overview count", seen_string((x), (nam))) \
+             : seen_string((x), (nam)))
+#define OV_NOUN(x, nam) (L10N_OV ? NHL_(nam) : (nam))
+#define OV_PLUR(x) (L10N_OV ? "" : plur(x))
+#define OV_AND (L10N_OV ? NHL_P("overview count", " and ") : " and ")
+#else
 #define COMMA (i++ > 0 ? ", " : PREFIX)
+#define OV_COUNT(x, nam) seen_string((x), (nam))
+#define OV_NOUN(x, nam) (nam)
+#define OV_PLUR(x) plur(x)
+#define OV_AND " and "
+#endif
 /* "iterate" once; safe to use as ``if (cond) ADDTOBUF(); else whatever;'' */
 #define ADDTOBUF(nam, var) \
     do {                                             \
@@ -3494,17 +3513,18 @@ tunesuffix(
 #define ADDNTOBUF(nam, var) \
     do {                                                                     \
         if (var)                                                             \
-            Sprintf(eos(buf), "%s%s %s%s", COMMA, seen_string((var), (nam)), \
-                    (nam), plur(var));                                       \
+            Sprintf(eos(buf), "%s%s %s%s", COMMA, OV_COUNT((var), (nam)),  \
+                    OV_NOUN((var), (nam)), OV_PLUR(var));                    \
     } while (0)
 /* ADD2NTOBUF: for "M temples and N altars"; seen_string() is safe to use
    multiple times within one expression; so is plur() */
 #define ADD2NTOBUF(nam, var, nam2, var2) \
     do {                                                                \
         if (var && var2) {                                              \
-            Sprintf(eos(buf), "%s%s %s%s and %s %s%s", COMMA,           \
-                    seen_string((var), (nam)), (nam), plur(var),        \
-                    seen_string((var2), (nam2)), (nam2), plur(var2));   \
+            Sprintf(eos(buf), "%s%s %s%s%s%s %s%s", COMMA,               \
+                    OV_COUNT((var), (nam)), OV_NOUN((var), (nam)),      \
+                    OV_PLUR(var), OV_AND, OV_COUNT((var2), (nam2)),     \
+                    OV_NOUN((var2), (nam2)), OV_PLUR(var2));            \
         } else if (var) {                                               \
             ADDNTOBUF(nam, var);                                        \
         } else if (var2) {                                              \
@@ -3539,15 +3559,15 @@ print_mapseen(
         if (svd.dungeons[dnum].dunlev_ureached == svd.dungeons[dnum].entry_lev
             /* suppress the negative numbers in the endgame */
             || In_endgame(&mptr->lev))
-            Sprintf(buf, "%s:", svd.dungeons[dnum].dname);
+            Sprintf(buf, "%s:", NHL_(svd.dungeons[dnum].dname));
         else if (builds_up(&mptr->lev))
-            Sprintf(buf, "%s: levels %d up to %d",
-                    svd.dungeons[dnum].dname,
+            Sprintf(buf, NHL_FMT("%s: levels %d up to %d"),
+                    NHL_(svd.dungeons[dnum].dname),
                     depthstart + svd.dungeons[dnum].entry_lev - 1,
                     depthstart + svd.dungeons[dnum].dunlev_ureached - 1);
         else
-            Sprintf(buf, "%s: levels %d to %d",
-                    svd.dungeons[dnum].dname, depthstart,
+            Sprintf(buf, NHL_FMT("%s: levels %d to %d"),
+                    NHL_(svd.dungeons[dnum].dname), depthstart,
                     depthstart + svd.dungeons[dnum].dunlev_ureached - 1);
 
         add_menu_heading(win, buf);
@@ -3559,7 +3579,7 @@ print_mapseen(
         Sprintf(buf, "%s%s:", (final != -1) ? TAB : "",
                 endgamelevelname(tmpbuf, i));
     else
-        Sprintf(buf, "%sLevel %d:", (final != -1) ? TAB : "", i);
+        Sprintf(buf, NHL_FMT("%sLevel %d:"), (final != -1) ? TAB : "", i);
 
     /* wizmode prints out proto dungeon names for clarity */
     if (wizard) {
@@ -3572,10 +3592,11 @@ print_mapseen(
     if (mptr->custom)
         Sprintf(eos(buf), " \"%s\"", mptr->custom);
     if (on_level(&u.uz, &mptr->lev))
-        Sprintf(eos(buf), " <- You %s here.",
-                (final <= 0 || (final == 1 && how == ASCENDED)) ? "are"
-                  : (final == 1 && how == ESCAPED) ? "left from"
-                    : "were");
+        Strcat(buf, NHL_((final <= 0 || (final == 1 && how == ASCENDED))
+                           ? " <- You are here."
+                           : (final == 1 && how == ESCAPED)
+                             ? " <- You left from here."
+                             : " <- You were here."));
 
     any = cg.zeroany;
     if (final == -1)
@@ -3598,7 +3619,7 @@ print_mapseen(
                 ADDNTOBUF("shop", mptr->feat.nshop);
             else
                 Sprintf(eos(buf), "%s%s", COMMA,
-                        an(shop_string(mptr->feat.shoptype)));
+                        NHL_(an(shop_string(mptr->feat.shoptype))));
         }
         if (mptr->feat.naltar > 0 || mptr->feat.ntemple > 0) {
             unsigned atmp;
@@ -3615,7 +3636,8 @@ print_mapseen(
             atmp = mptr->feat.msalign;              /*    0,  1,  2,  3 */
             atmp = Msa2amask(atmp);                 /*    0,  1,  2,  4 */
             if (Amask2align(atmp) == u.ualign.type) /* -128, -1,  0, +1 */
-                Sprintf(eos(buf), " to %s", align_gname(u.ualign.type));
+                Sprintf(eos(buf), NHL_FMT(" to %s"),
+                        NHL_(align_gname(u.ualign.type)));
         }
         ADDNTOBUF("throne", mptr->feat.nthrone);
         ADDNTOBUF("fountain", mptr->feat.nfount);
@@ -3638,42 +3660,42 @@ print_mapseen(
     /* we assume that these are mutually exclusive */
     *buf = '\0';
     if (mptr->flags.oracle) {
-        Sprintf(buf, "%sOracle of Delphi.", PREFIX);
+        Sprintf(buf, NHL_FMT("%sOracle of Delphi."), PREFIX);
     } else if (In_sokoban(&mptr->lev)) {
-        Sprintf(buf, "%s%s.", PREFIX,
-                mptr->flags.sokosolved ? "Solved" : "Unsolved");
+        Sprintf(buf, NHL_FMT("%s%s."), PREFIX,
+                mptr->flags.sokosolved ? NHL_("Solved") : NHL_("Unsolved"));
     } else if (mptr->flags.bigroom) {
-        Sprintf(buf, "%sA very big room.", PREFIX);
+        Sprintf(buf, NHL_FMT("%sA very big room."), PREFIX);
     } else if (mptr->flags.roguelevel) {
-        Sprintf(buf, "%sA primitive area.", PREFIX);
+        Sprintf(buf, NHL_FMT("%sA primitive area."), PREFIX);
     } else if (on_level(&mptr->lev, &qstart_level)) {
-        Sprintf(buf, "%sHome%s.", PREFIX,
-                mptr->flags.notreachable ? " (no way back...)" : "");
+        Sprintf(buf, NHL_FMT("%sHome%s."), PREFIX,
+                mptr->flags.notreachable ? NHL_(" (no way back...)") : "");
         if (u.uevent.qcompleted)
-            Sprintf(buf, "%sCompleted quest for %s.", PREFIX, ldrname());
+            Sprintf(buf, NHL_FMT("%sCompleted quest for %s."), PREFIX, ldrname());
         else if (mptr->flags.questing)
-            Sprintf(buf, "%sGiven quest by %s.", PREFIX, ldrname());
+            Sprintf(buf, NHL_FMT("%sGiven quest by %s."), PREFIX, ldrname());
     } else if (mptr->flags.ludios) {
         /* presence of the ludios branch in #overview output indicates that
            the player has made it onto the level; presence of this annotation
            indicates that the fort's entrance has been seen (or mapped) */
-        Sprintf(buf, "%sFort Ludios.", PREFIX);
+        Sprintf(buf, NHL_FMT("%sFort Ludios."), PREFIX);
     } else if (mptr->flags.castle) {
-        Snprintf(buf, sizeof buf, "%sThe castle%s.", PREFIX,
+        Snprintf(buf, sizeof buf, NHL_FMT("%sThe castle%s."), PREFIX,
                 tunesuffix(mptr, tmpbuf, sizeof tmpbuf));
     } else if (mptr->flags.valley) {
-        Sprintf(buf, "%sValley of the Dead.", PREFIX);
+        Sprintf(buf, NHL_FMT("%sValley of the Dead."), PREFIX);
     } else if (mptr->flags.vibrating_square) {
-        Sprintf(buf, "%sGateway to Moloch's Sanctum.", PREFIX);
+        Sprintf(buf, NHL_FMT("%sGateway to Moloch's Sanctum."), PREFIX);
     } else if (mptr->flags.msanctum) {
-        Sprintf(buf, "%sMoloch's Sanctum.", PREFIX);
+        Sprintf(buf, NHL_FMT("%sMoloch's Sanctum."), PREFIX);
     }
     if (*buf) {
         add_menu_str(win, buf);
     }
     /* quest entrance is not mutually-exclusive with bigroom or rogue level */
     if (mptr->flags.quest_summons) {
-        Sprintf(buf, "%sSummoned by %s.", PREFIX, ldrname());
+        Sprintf(buf, NHL_FMT("%sSummoned by %s."), PREFIX, ldrname());
         add_menu_str(win, buf);
     }
 
@@ -3701,7 +3723,7 @@ print_mapseen(
             if (bp->bonesknown || wizard || final > 0)
                 ++kncnt;
         if (kncnt) {
-            Sprintf(buf, "%s%s", PREFIX, "Final resting place for");
+            Sprintf(buf, "%s%s", PREFIX, NHL_("Final resting place for"));
             add_menu_str(win, buf);
             if (died_here) {
                 /* disclosure occurs before bones creation, so listing dead

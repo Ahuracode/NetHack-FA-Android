@@ -479,7 +479,7 @@ android_exit_nhwindows(const char *str)
 {
     nha_flush();
     if (str && *str)
-        nha_ui_raw_print(str);
+        nha_ui_raw_print(nhl10n_gettext(str));
     iflags.window_inited = FALSE;
 }
 
@@ -856,13 +856,15 @@ android_print_glyph(winid window, coordxy x, coordxy y,
 static void
 android_raw_print(const char *str)
 {
-    nha_ui_raw_print(str ? str : "");
+    /* NetHack-FA: end-of-game lines (topten, "Be seeing you...") come
+       through here; translate them like any other shown text */
+    nha_ui_raw_print(str ? nhl10n_gettext(str) : "");
 }
 
 static void
 android_raw_print_bold(const char *str)
 {
-    nha_ui_raw_print(str ? str : "");
+    nha_ui_raw_print(str ? nhl10n_gettext(str) : "");
 }
 
 static int

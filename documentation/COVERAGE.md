@@ -21,7 +21,7 @@ Not included in the total (triaged separately; remainder is internal/non-visible
 
 | Bucket | Entries | Translated | Words |
 |---|---:|---:|---:|
-| Fragments (triaged) | 8316 | 6756 | 20897 |
+| Fragments (triaged) | 8316 | 6763 | 20897 |
 
 ## What each component contains
 
