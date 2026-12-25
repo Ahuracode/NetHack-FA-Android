@@ -26,9 +26,9 @@ cd android
 ## English
 Android port of NetHack-FA (Persian NetHack 5.0.0). The game core, Lua and an Android window port build into `libnethackfa.so` (arm64-v8a, armeabi-v7a, x86_64) with `NH_L10N` on; the Kotlin UI renders Persian text RTL with Vazirmatn. CI (`.github/workflows/android.yml`) runs a headless game test and builds the release APK as an artifact.
 
-Touch: a tap next to the hero moves or attacks, a tap farther away travels, a long press looks; F then a tap (or a pad direction) fights; at "In what direction?" (throw, fire, zap, kick, ...) a map tap gives the direction towards it. Taps are resolved by the native port, which knows where the hero is and which key set is active, so the pad and taps work with `number_pad` on or off, and a pad direction never answers a y/n question. CI also runs touch-input tests on the host build (`HeadlessTouchTest`, `TouchTest`, `CommandsTest`) and a tap test of the APK on an x86_64 emulator (`android/ci/emulator_touch_test.py`).
+Touch: a tap next to the hero moves or attacks, a tap farther away travels, a long press looks; F then a tap (or a pad direction) fights; at "In what direction?" (throw, fire, zap, kick, ...) a map tap gives the direction towards it. Taps are resolved by the native port, which knows where the hero is and which key set is active, so the pad and taps work with `number_pad` on or off, and a pad direction never answers a y/n question. CI also runs touch-input tests on the host build (`HeadlessTouchTest`, `TouchTest`, `CommandsTest`) `android/ci/emulator_touch_test.py` taps the pad and the map of an installed APK through adb (run it by hand against an emulator or phone; it is not in CI, because emulator runs on the GitHub runners were unreliable).
 
-Known gaps: UI not yet tested on a real phone (only on the CI emulator); multi-finger gestures (pinch zoom, a pinch ending in a tap) and the soft-keyboard inset on Android 15 are untested on hardware; worn engravings corrupt Persian letters.
+Known gaps: touch UI not yet tested on a real phone or emulator (only through the native port and unit tests); multi-finger gestures (pinch zoom, a pinch ending in a tap) and the soft-keyboard inset on Android 15 are untested on hardware; worn engravings corrupt Persian letters.
 
 ---
 
