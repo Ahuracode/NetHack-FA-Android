@@ -104,6 +104,22 @@ def handle_dialogs(max_rounds=12):
     for _ in range(max_rounds):
         ns = nodes(dump())
         texts = [text(n) for n in ns if n.get("package") == PKG]
+        # the hero's name (a text dialog): type one and confirm
+        edit = find(ns, lambda n: n.get("class") == "android.widget.EditText"
+                    and bounds(n)[2] - bounds(n)[0] > 50)
+        if edit is not None:
+            log("name: typing Touch")
+            tap(edit)
+            time.sleep(0.5)
+            adb("shell", "input", "text", "Touch")
+            time.sleep(0.5)
+            ok = find(ns, lambda n: n.get("resource-id") == "android:id/button1")
+            if ok is not None:
+                tap(ok)
+            else:
+                adb("shell", "input", "keyevent", "66")
+            time.sleep(2)
+            continue
         # a menu (ListView): decline the tutorial, else pick "y" or the first item
         items = [n for n in ns if n.get("package") == PKG and n.get("class") == "android.widget.TextView"
                  and re.match(r"^. - ", text(n))]
