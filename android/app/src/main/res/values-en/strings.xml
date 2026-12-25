@@ -15,6 +15,7 @@
     <string name="keyboard">Keyboard</string>
     <string name="dpad">Directions</string>
     <string name="direction_prompt">Choose a direction</string>
+    <string name="self_dir">Self .</string>
     <string name="tap_position">Tap a map position</string>
     <string name="game_over_title">Game over</string>
     <string name="game_saved_title">Game saved</string>

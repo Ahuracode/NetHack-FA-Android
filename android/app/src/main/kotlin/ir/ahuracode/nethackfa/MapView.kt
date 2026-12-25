@@ -11,6 +11,7 @@ import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
 import ir.ahuracode.nethackfa.core.MapCell
+import ir.ahuracode.nethackfa.core.MapGeometry
 
 /**
  * The dungeon map: a fixed grid of cells drawn one by one with a monospace
@@ -23,10 +24,9 @@ class MapView(context: Context) : View(context) {
     var onLongPress: ((x: Int, y: Int) -> Unit)? = null
 
     private var cells = IntArray(0)
-    private var cols = 80
-    private var rows = 21
     private var curX = -1
     private var curY = -1
+    private val geo = MapGeometry()
 
     private val density = resources.displayMetrics.density
     private var textSize = 14f * density
@@ -40,11 +40,7 @@ class MapView(context: Context) : View(context) {
         strokeWidth = 1.5f * density
         color = 0xFFFFB300.toInt()
     }
-    private var cellW = 0f
-    private var cellH = 0f
     private var baseline = 0f
-    private var offX = 0f
-    private var offY = 0f
     private var userPanned = false
     private var fitted = false
 
@@ -58,14 +54,14 @@ class MapView(context: Context) : View(context) {
     private fun updateMetrics() {
         paint.textSize = textSize
         val fm = paint.fontMetrics
-        cellW = paint.measureText("M")
-        cellH = (fm.descent - fm.ascent)
+        geo.cellW = paint.measureText("M")
+        geo.cellH = (fm.descent - fm.ascent)
         baseline = -fm.ascent
     }
 
     fun setMap(cells: IntArray, cols: Int, rows: Int, curX: Int, curY: Int) {
         val moved = curX != this.curX || curY != this.curY
-        this.cells = cells; this.cols = cols; this.rows = rows
+        this.cells = cells; geo.cols = cols; geo.rows = rows
         this.curX = curX; this.curY = curY
         if (moved) userPanned = false
         if (!userPanned) followCursor()
@@ -74,6 +70,7 @@ class MapView(context: Context) : View(context) {
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
+        geo.width = w; geo.height = h
         if (!fitted && w > 0) {
             // initial zoom: the whole width of the map, but readable
             val fit = w / (80f * paint.measureText("M") / paint.textSize)
@@ -81,33 +78,22 @@ class MapView(context: Context) : View(context) {
             updateMetrics()
             fitted = true
         }
-        clampOffsets()
+        geo.clamp()
         followCursor()
     }
 
-    private fun clampOffsets() {
-        val mw = cols * cellW
-        val mh = rows * cellH
-        offX = if (mw <= width) (width - mw) / 2f else offX.coerceIn(width - mw, 0f)
-        offY = if (mh <= height) (height - mh) / 2f else offY.coerceIn(height - mh, 0f)
-    }
-
     private fun followCursor() {
-        if (curX < 0 || width == 0) return
-        val cx = curX * cellW + cellW / 2
-        val cy = curY * cellH + cellH / 2
-        val marginX = width * 0.25f
-        val marginY = height * 0.25f
-        val sx = cx + offX
-        val sy = cy + offY
-        if (sx < marginX || sx > width - marginX) offX = width / 2f - cx
-        if (sy < marginY || sy > height - marginY) offY = height / 2f - cy
-        clampOffsets()
+        if (curX < 0) return
+        geo.follow(curX, curY)
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         if (cells.isEmpty()) return
+        val cols = geo.cols; val rows = geo.rows
+        val cellW = geo.cellW; val cellH = geo.cellH
+        val offX = geo.offX; val offY = geo.offY
+        if (cells.size < cols * rows || cellW <= 0f) return
         val x0 = ((-offX) / cellW).toInt().coerceAtLeast(0)
         val x1 = ((width - offX) / cellW).toInt().coerceAtMost(cols - 1)
         val y0 = ((-offY) / cellH).toInt().coerceAtLeast(0)
@@ -140,50 +126,69 @@ class MapView(context: Context) : View(context) {
         }
     }
 
-    private fun cellAt(px: Float, py: Float): Pair<Int, Int>? {
-        val x = ((px - offX) / cellW).toInt()
-        val y = ((py - offY) / cellH).toInt()
-        return if (x in 0 until cols && y in 0 until rows) x to y else null
-    }
-
     private val gestures = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
         override fun onDown(e: MotionEvent) = true
         override fun onSingleTapUp(e: MotionEvent): Boolean {
-            cellAt(e.x, e.y)?.let { (x, y) -> onTap?.invoke(x, y) }
+            geo.cellAt(e.x, e.y)?.let { (x, y) -> onTap?.invoke(x, y) }
             return true
         }
 
         override fun onLongPress(e: MotionEvent) {
-            cellAt(e.x, e.y)?.let { (x, y) -> onLongPress?.invoke(x, y) }
+            if (scaling) return
+            geo.cellAt(e.x, e.y)?.let { (x, y) -> onLongPress?.invoke(x, y) }
         }
 
         override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
-            offX -= dx; offY -= dy
+            geo.pan(dx, dy)
             userPanned = true
-            clampOffsets(); invalidate()
+            invalidate()
             return true
         }
-    })
+    }).apply {
+        // no double-tap detection: the second of two quick taps (two steps,
+        // two blows at a monster) must be a tap too, not swallowed
+        setOnDoubleTapListener(null)
+    }
+
+    private var scaling = false
 
     private val scaler = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
         override fun onScale(d: ScaleGestureDetector): Boolean {
-            val old = textSize
+            val oldW = geo.cellW
+            val oldH = geo.cellH
             textSize = (textSize * d.scaleFactor).coerceIn(7f * density, 48f * density)
-            val f = textSize / old
-            // keep the focus point still
-            offX = d.focusX - (d.focusX - offX) * f
-            offY = d.focusY - (d.focusY - offY) * f
             updateMetrics()
+            // keep the map point under the fingers still
+            geo.zoomed(d.focusX, d.focusY, oldW, oldH)
             userPanned = true
-            clampOffsets(); invalidate()
+            invalidate()
             return true
         }
-    })
+    }).apply {
+        // double-tap-and-drag zoom off: quick taps on the map are moves
+        isQuickScaleEnabled = false
+    }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         scaler.onTouchEvent(event)
-        if (!scaler.isInProgress) gestures.onTouchEvent(event)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> scaling = false
+            MotionEvent.ACTION_POINTER_DOWN -> scaling = true
+        }
+        if (scaler.isInProgress) scaling = true
+        if (scaling) {
+            // a pinch is never a tap or a long press, even when one finger
+            // lifts first: give the detector a cancel instead
+            if (event.actionMasked != MotionEvent.ACTION_CANCEL) {
+                val c = MotionEvent.obtain(event)
+                c.action = MotionEvent.ACTION_CANCEL
+                gestures.onTouchEvent(c)
+                c.recycle()
+            }
+            return true
+        }
+        gestures.onTouchEvent(event)
         return true
     }
 }

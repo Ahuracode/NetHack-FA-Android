@@ -14,6 +14,12 @@ import java.io.File
  * MAP:, PLAYER:, EXIT:) for the test to check.  When the scripted keys
  * run out at a command prompt it answers with [Keys.SAVE], like the app
  * does when it goes to the background.
+ *
+ * Touch input in the keys, each followed by two offset letters relative
+ * to the hero ('m' = 0, 'n' = +1, 'l' = -1): '{' a map tap, '}' a long
+ * press, '|' a tap with Shift (run), '[' a direction-pad press, ']' a
+ * direction-pad press with Shift.  At a command prompt it prints
+ * HERO: x,y (the map cursor).
  */
 class ScriptUi(private val name: String, keys: String) : NativeUi {
     private val keys = ArrayDeque(keys.toList())
@@ -22,6 +28,27 @@ class ScriptUi(private val name: String, keys: String) : NativeUi {
     var rows = 0
     var commandWaits = 0
     private var moreCount = 0
+    private var heroX = 0
+    private var heroY = 0
+
+    private fun offset(): Int = (keys.removeFirstOrNull() ?: 'm') - 'm'
+
+    /** A touch token ('{', '}', '|', '[', ']') as the app would send it, else null. */
+    private fun touch(k: Char, mode: Int): Int? {
+        if (k !in "{}|[]") return null
+        val dx = offset()
+        val dy = offset()
+        return when (k) {
+            '[', ']' -> {
+                out("DPAD", "$dx,$dy run=${k == ']'} mode=$mode")
+                Keys.dir(dx, dy, k == ']')
+            }
+            else -> {
+                out("CLICK", "hero=$heroX,$heroY at ${heroX + dx},${heroY + dy} kind=$k mode=$mode")
+                TouchInput.mapTap(mode, heroX + dx, heroY + dy, k == '}', k == '|')
+            }
+        }
+    }
 
     private fun out(tag: String, s: String) {
         println("$tag: " + s.replace('\n', ' '))
@@ -30,6 +57,7 @@ class ScriptUi(private val name: String, keys: String) : NativeUi {
 
     override fun onMap(cells: IntArray, cols: Int, rows: Int, curX: Int, curY: Int) {
         lastMap = cells; this.cols = cols; this.rows = rows
+        heroX = curX; heroY = curY
     }
 
     override fun onMessage(msg: ByteArray, attr: Int) = out("MSG", Utf8.decode(msg))
@@ -45,12 +73,14 @@ class ScriptUi(private val name: String, keys: String) : NativeUi {
         if ((mode and Modes.CMD) != 0) {
             commandWaits++
             dumpMap()
+            out("HERO", "$heroX,$heroY")
             if (keys.isEmpty()) {
                 out("KEY", "SAVE")
                 return Keys.SAVE
             }
         }
         val k = keys.removeFirstOrNull() ?: return Keys.HANGUP
+        touch(k, mode)?.let { return it }
         out("KEY", "'" + k + "' mode=" + mode)
         return k.code
     }
@@ -60,6 +90,13 @@ class ScriptUi(private val name: String, keys: String) : NativeUi {
         val ch = Utf8.decode(choices)
         val inPrompt = YnChoices.fromPrompt(q)
         val ans = when {
+            ch.isNotEmpty() && keys.firstOrNull() == '[' -> {
+                keys.removeFirst()
+                val dx = offset()
+                val dy = offset()
+                out("YNDPAD", "$dx,$dy")
+                Keys.dir(dx, dy)
+            }
             ch.isEmpty() && inPrompt.contains('y') -> 'y'.code
             ch.isEmpty() -> keys.removeFirstOrNull()?.code ?: Keys.ESC
             ch.contains('y') -> 'y'.code

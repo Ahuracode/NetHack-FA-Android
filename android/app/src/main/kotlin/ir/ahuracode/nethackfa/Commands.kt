@@ -12,6 +12,7 @@ object Commands {
 
     /** The common NetHack commands (default key bindings, number_pad off). */
     val bar: List<Command> = listOf(
+        Command("حمله F", 'F', "F — حمله به یک جهت (بعد جهت را بزن یا روی هیولا بزن)"),
         Command("جستجو", 's', "s — جستجوی اطراف برای درهای مخفی و تله‌ها"),
         Command("استراحت", '.', ". — یک نوبت صبر کن"),
         Command("برداشتن", ',', ", — برداشتن چیزهای روی زمین"),
@@ -46,10 +47,23 @@ object Commands {
         Command("ذخیره", 'S', "S — ذخیره و خروج"),
     )
 
-    /** Directions laid out as on a keypad (vi-keys), row by row. */
+    /**
+     * Directions laid out as on a keypad, row by row.  The letters are the
+     * vi-keys for the labels only: the pad sends [ir.ahuracode.nethackfa.core.Keys.dir]
+     * codes (see [dpadDelta]), which the native port maps to the current
+     * key set, so the pad also works with number_pad on.
+     */
     val dpad: List<List<Pair<String, Char>>> = listOf(
         listOf("↖" to 'y', "↑" to 'k', "↗" to 'u'),
         listOf("←" to 'h', "•" to '.', "→" to 'l'),
         listOf("↙" to 'b', "↓" to 'j', "↘" to 'n'),
     )
+
+    /** (dx, dy) of a pad key: west is -1, north is -1, whatever the UI direction. */
+    fun dpadDelta(k: Char): Pair<Int, Int> = when (k) {
+        'y' -> -1 to -1; 'k' -> 0 to -1; 'u' -> 1 to -1
+        'h' -> -1 to 0; 'l' -> 1 to 0
+        'b' -> -1 to 1; 'j' -> 0 to 1; 'n' -> 1 to 1
+        else -> 0 to 0
+    }
 }

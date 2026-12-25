@@ -9,6 +9,7 @@ import ir.ahuracode.nethackfa.core.NativeUi
 import ir.ahuracode.nethackfa.core.NetHackNative
 import ir.ahuracode.nethackfa.core.Utf8
 import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The running game, for the life of the process (the native core runs one
@@ -21,9 +22,21 @@ object GameSession : NativeUi {
     private const val TAG = "nethackfa"
 
     sealed class Request {
-        data class Key(val mode: Int) : Request()
-        data class YesNo(val query: String, val choices: String, val def: Int) : Request()
-        data class Line(val prompt: String) : Request()
+        /**
+         * Set by the first answer to this request.  A dialog or prompt
+         * button answers once: a double tap must not leave a second answer
+         * in the queue for the next question (a stray 'y' would then be a
+         * move to the north-west, a stray menu pick would choose in the
+         * next menu).
+         */
+        internal val answered = AtomicBoolean(false)
+
+        /** Claims the right to answer; false when already answered. */
+        fun claim(): Boolean = answered.compareAndSet(false, true)
+
+        class Key(val mode: Int, val prompt: String = "") : Request()
+        class YesNo(val query: String, val choices: String, val def: Int) : Request()
+        class Line(val prompt: String) : Request()
         class Menu(
             val prompt: String, val how: Int, val texts: List<String>,
             val accels: IntArray, val flags: IntArray, val glyphs: IntArray,
@@ -75,6 +88,12 @@ object GameSession : NativeUi {
     private val history = ArrayList<String>()
     private var turnGroup = 0
 
+    /**
+     * Input tracing for tests on a device or emulator, off by default:
+     * adb shell setprop log.tag.nethackfa DEBUG
+     */
+    private fun trace(msg: String) { if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, msg) }
+
     @Volatile private var saveRequested = false
     @Volatile private var saving = false
 
@@ -102,11 +121,15 @@ object GameSession : NativeUi {
 
     // ---- input from the UI ---------------------------------------------
 
+    /** A key typed ahead or for the current key wait (direction pad, keyboard, map). */
     fun key(k: Int) { answers.offer(Answer.K(k)) }
-    fun answerYn(c: Int) { answers.offer(Answer.Yn(c)) }
-    fun answerLine(s: String?) { answers.offer(Answer.Ln(s)) }
-    fun answerMenu(sel: IntArray?) { answers.offer(Answer.Mn(sel)) }
-    fun textDone() { answers.offer(Answer.TextDone) }
+
+    /** The one answer to [req] (a prompt button): ignored when it was answered already. */
+    fun keyFor(req: Request, k: Int) { if (req.claim()) answers.offer(Answer.K(k)) }
+    fun answerYn(req: Request, c: Int) { if (req.claim()) answers.offer(Answer.Yn(c)) }
+    fun answerLine(req: Request, s: String?) { if (req.claim()) answers.offer(Answer.Ln(s)) }
+    fun answerMenu(req: Request, sel: IntArray?) { if (req.claim()) answers.offer(Answer.Mn(sel)) }
+    fun textDone(req: Request) { if (req.claim()) answers.offer(Answer.TextDone) }
 
     /** The app goes to the background: save at the next command prompt. */
     fun requestSave() {
@@ -126,6 +149,7 @@ object GameSession : NativeUi {
     }
 
     override fun onMap(cells: IntArray, cols: Int, rows: Int, curX: Int, curY: Int) {
+        if (curX != this.curX || curY != this.curY) trace("cursor $curX,$curY")
         this.map = cells; this.cols = cols; this.rows = rows; this.curX = curX; this.curY = curY
         post { listener?.onMapChanged() }
     }
@@ -157,12 +181,12 @@ object GameSession : NativeUi {
             saveRequested = false; saving = true
             return Keys.SAVE
         }
-        setPending(Request.Key(mode))
+        setPending(Request.Key(mode, Utf8.decode(prompt)))
         try {
             while (true) {
                 when (val a = answers.take()) {
-                    is Answer.K -> return a.key
-                    is Answer.Yn -> return a.c
+                    is Answer.K -> { trace("key ${a.key} mode=$mode"); return a.key }
+                    is Answer.Yn -> { trace("key ${a.c} mode=$mode"); return a.c }
                     is Answer.Wake -> if ((mode and Modes.CMD) != 0 && saveRequested) {
                         saveRequested = false; saving = true
                         return Keys.SAVE

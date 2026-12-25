@@ -44,9 +44,11 @@ import ir.ahuracode.nethackfa.core.Keys
 import ir.ahuracode.nethackfa.core.MapCell
 import ir.ahuracode.nethackfa.core.Menus
 import ir.ahuracode.nethackfa.core.Modes
+import ir.ahuracode.nethackfa.core.TouchInput
 import ir.ahuracode.nethackfa.core.NetHackNative
 import ir.ahuracode.nethackfa.core.Utf8
 import ir.ahuracode.nethackfa.core.YnChoices
+import android.view.WindowInsets
 import kotlin.concurrent.thread
 
 /**
@@ -160,14 +162,20 @@ class MainActivity : Activity(), GameSession.Listener {
         setLineSpacing(0f, 1.0f)
     }
 
-    private fun cmdButton(label: String, onClick: () -> Unit, help: String? = null): Button =
+    private fun cmdButton(
+        label: String, onClick: () -> Unit, help: String? = null, onLong: (() -> Unit)? = null,
+    ): Button =
         Button(this, null, 0, R.style.CmdButton).apply {
-            text = label
+            // key names ("<", ">", "(y)", "Ctrl-D") stay left-to-right
+            // inside Persian text: "<" must not show as ">"
+            text = TouchInput.isolateAscii(label)
             typeface = vazir
             isAllCaps = false
+            isSoundEffectsEnabled = false
             setOnClickListener { onClick() }
             setOnLongClickListener {
-                Toast.makeText(this@MainActivity, help ?: label, Toast.LENGTH_SHORT).show(); true
+                if (onLong != null) onLong() else toast(TouchInput.isolateAscii(help ?: label))
+                true
             }
         }
 
@@ -200,6 +208,7 @@ class MainActivity : Activity(), GameSession.Listener {
 
         dpadBox = buildDpad()
         dpadBox.visibility = if (dpadShown) View.VISIBLE else View.GONE
+        setShift(shiftNext)
 
         keyInput = EditText(this).apply {
             alpha = 0f
@@ -274,7 +283,21 @@ class MainActivity : Activity(), GameSession.Listener {
             }
         }
         root.setBackgroundColor(0xFF101014.toInt())
-        root.fitsSystemWindows = true
+        if (Build.VERSION.SDK_INT >= 30) {
+            // keep the controls clear of the system bars and a display
+            // cutout; on Android 15 (edge to edge, targetSdk 35)
+            // adjustResize no longer shrinks the window for the soft
+            // keyboard, so its inset is applied here too
+            root.setOnApplyWindowInsetsListener { v, insets ->
+                var types = WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()
+                if (Build.VERSION.SDK_INT >= 35) types = types or WindowInsets.Type.ime()
+                val i = insets.getInsets(types)
+                v.setPadding(i.left, i.top, i.right, i.bottom)
+                WindowInsets.CONSUMED
+            }
+        } else {
+            root.fitsSystemWindows = true
+        }
         setContentView(root)
     }
 
@@ -286,7 +309,11 @@ class MainActivity : Activity(), GameSession.Listener {
         for (row in Commands.dpad) {
             val r = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_LTR }
             for ((label, k) in row) {
-                r.addView(cmdButton(label, { sendKey(k.code) }, "$k").apply {
+                val (dx, dy) = Commands.dpadDelta(k)
+                val code = Keys.dir(dx, dy)
+                // long press: run in that direction (as Shift + direction)
+                val long: (() -> Unit)? = if (dx != 0 || dy != 0) ({ sendKey(Keys.dir(dx, dy, true)) }) else null
+                r.addView(cmdButton(label, { sendKey(code) }, null, long).apply {
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
                     typeface = Typeface.DEFAULT
                 }, LinearLayout.LayoutParams(dp(56), dp(44)).apply { setMargins(dp(2), dp(2), dp(2), dp(2)) })
@@ -297,7 +324,7 @@ class MainActivity : Activity(), GameSession.Listener {
             orientation = LinearLayout.VERTICAL
             addView(cmdButton("<", { sendKey('<'.code) }, "< — بالا رفتن"), LinearLayout.LayoutParams(dp(56), dp(44)).apply { setMargins(dp(2), dp(2), dp(2), dp(2)) })
             addView(cmdButton(">", { sendKey('>'.code) }, "> — پایین رفتن"), LinearLayout.LayoutParams(dp(56), dp(44)).apply { setMargins(dp(2), dp(2), dp(2), dp(2)) })
-            addView(cmdButton("Shift", { shiftNext = !shiftNext; toast(if (shiftNext) "دویدن: جهت بعدی با Shift" else "Shift خاموش") }, "حرکت با Shift: دویدن در یک جهت"), LinearLayout.LayoutParams(dp(56), dp(44)).apply { setMargins(dp(2), dp(2), dp(2), dp(2)) })
+            addView(cmdButton("Shift", { setShift(!shiftNext) }, "Shift: دویدن در جهت بعدی (یا نگه داشتن یک جهت)").also { shiftButton = it }, LinearLayout.LayoutParams(dp(56), dp(44)).apply { setMargins(dp(2), dp(2), dp(2), dp(2)) })
         }
         return LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -310,6 +337,14 @@ class MainActivity : Activity(), GameSession.Listener {
     }
 
     private var shiftNext = false
+    private var shiftButton: Button? = null
+
+    private fun setShift(on: Boolean) {
+        shiftNext = on
+        // the armed state is shown on the button itself
+        shiftButton?.setTextColor(if (on) 0xFFFFB300.toInt() else 0xFFE8E8E8.toInt())
+        shiftButton?.isSelected = on
+    }
 
     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
 
@@ -330,11 +365,12 @@ class MainActivity : Activity(), GameSession.Listener {
     /** A key for the game; movement keys get Shift (run) when armed. */
     private fun sendKey(k: Int) {
         var key = k
-        if (shiftNext && key in 'a'.code..'z'.code && "hjklyubn".contains(key.toChar())) {
-            key = key - 32; shiftNext = false
+        if (shiftNext && TouchInput.runs(key)) {
+            key = TouchInput.withRun(key); setShift(false)
         }
         when (val p = GameSession.pending) {
-            is Request.YesNo -> GameSession.answerYn(key)
+            // the direction pad never answers a question ("y" is not yes)
+            is Request.YesNo -> if (TouchInput.answersYesNo(key)) GameSession.answerYn(p, key)
             is Request.Key, null -> GameSession.key(key)
             is Request.Menu, is Request.Line, is Request.Text -> {
                 if (key == Keys.ESC) closeDialogWithCancel(p)
@@ -355,10 +391,10 @@ class MainActivity : Activity(), GameSession.Listener {
         }
         val k: Int? = when (event.keyCode) {
             KeyEvent.KEYCODE_ESCAPE -> Keys.ESC
-            KeyEvent.KEYCODE_DPAD_LEFT -> 'h'.code
-            KeyEvent.KEYCODE_DPAD_RIGHT -> 'l'.code
-            KeyEvent.KEYCODE_DPAD_UP -> 'k'.code
-            KeyEvent.KEYCODE_DPAD_DOWN -> 'j'.code
+            KeyEvent.KEYCODE_DPAD_LEFT -> Keys.dir(-1, 0)
+            KeyEvent.KEYCODE_DPAD_RIGHT -> Keys.dir(1, 0)
+            KeyEvent.KEYCODE_DPAD_UP -> Keys.dir(0, -1)
+            KeyEvent.KEYCODE_DPAD_DOWN -> Keys.dir(0, 1)
             KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> '\n'.code
             KeyEvent.KEYCODE_DEL -> 8
             KeyEvent.KEYCODE_BACK -> return super.dispatchKeyEvent(event)
@@ -381,23 +417,29 @@ class MainActivity : Activity(), GameSession.Listener {
         if (GameSession.started && !GameSession.ended) sendKey(Keys.ESC) else super.onBackPressed()
     }
 
+    /**
+     * A tap on map cell ([x],[y]).  Sent as a click; the native port knows
+     * where the hero is and turns it into a move / attack / travel, the
+     * direction for F or "In what direction?", or the picked position.
+     * Taps while a question, menu or text is open are ignored.
+     */
     private fun mapTapped(x: Int, y: Int, long: Boolean) {
-        val p = GameSession.pending
-        val dirKey = KeyMap.directionTowards(GameSession.curX, GameSession.curY, x, y).code
-        when (p) {
-            is Request.Key -> when {
-                Modes.base(p.mode) == Modes.MORE -> GameSession.key(' '.code)
-                Modes.base(p.mode) == Modes.POS -> GameSession.key(Keys.click(x, y, if (long) Keys.CLICK_2 else Keys.CLICK_1))
-                else -> GameSession.key(dirKey)
-            }
-            is Request.YesNo -> if (p.choices.isEmpty() && YnChoices.fromPrompt(p.query).isEmpty()) GameSession.answerYn(dirKey)
-            else -> {}
+        val p = GameSession.pending as? Request.Key ?: return
+        if (p.answered.get()) return
+        if (Modes.base(p.mode) == Modes.MORE) {
+            // acknowledges --More-- once, like its button
+            GameSession.keyFor(p, TouchInput.mapTap(p.mode, x, y, long, false))
+            return
         }
+        val run = shiftNext && !long
+        if (run) setShift(false)
+        // typed ahead like keys: two quick taps on a monster are two blows
+        GameSession.key(TouchInput.mapTap(p.mode, x, y, long, run))
     }
 
     private fun onMessageTap() {
         val p = GameSession.pending
-        if (p is Request.Key && Modes.base(p.mode) == Modes.MORE) { GameSession.key(' '.code); return }
+        if (p is Request.Key && Modes.base(p.mode) == Modes.MORE) { GameSession.keyFor(p, ' '.code); return }
         val hist = GameSession.messageHistory()
         showTextDialog(getString(R.string.message_history), hist.takeLast(200), null)
     }
@@ -480,6 +522,9 @@ class MainActivity : Activity(), GameSession.Listener {
         }
         promptBar.visibility = View.GONE
         promptButtons.removeAllViews()
+        // the pad shows for a direction question even when hidden; any
+        // other request puts it back the way the player left it
+        dpadBox.visibility = if (dpadShown) View.VISIBLE else View.GONE
         when (req) {
             null -> {}
             is Request.Key -> showKeyPrompt(req)
@@ -490,8 +535,9 @@ class MainActivity : Activity(), GameSession.Listener {
         }
     }
 
-    private fun promptButton(label: String, key: Int, yn: Boolean) {
-        promptButtons.addView(cmdButton(label, { if (yn) GameSession.answerYn(key) else GameSession.key(key) }),
+    private fun promptButton(req: Request, label: String, key: Int, yn: Boolean) {
+        // one answer per question, however often the button is tapped
+        promptButtons.addView(cmdButton(label, { if (yn) GameSession.answerYn(req, key) else GameSession.keyFor(req, key) }),
             LinearLayout.LayoutParams(-2, -2).apply { setMargins(dp(2), dp(2), dp(2), dp(2)) })
     }
 
@@ -499,27 +545,33 @@ class MainActivity : Activity(), GameSession.Listener {
         when {
             Modes.base(req.mode) == Modes.MORE -> {
                 promptText.text = ""
-                promptButton(getString(R.string.more), ' '.code, false)
+                promptButton(req, getString(R.string.more), ' '.code, false)
                 promptBar.visibility = View.VISIBLE
             }
             (req.mode and Modes.DIR) != 0 -> {
-                promptText.text = getString(R.string.direction_prompt)
-                promptButton("<", '<'.code, false)
-                promptButton(">", '>'.code, false)
-                promptButton(getString(R.string.esc), Keys.ESC, false)
+                // "In what direction?" (zap, throw, kick, ...) or a prefix
+                // such as F waiting for its direction: the pad, a map tap
+                // towards the target, or these
+                promptText.text = req.prompt.ifBlank { getString(R.string.direction_prompt) }
+                if ((req.mode and Modes.CMD) == 0) {
+                    promptButton(req, getString(R.string.self_dir), '.'.code, false)
+                    promptButton(req, "<", '<'.code, false)
+                    promptButton(req, ">", '>'.code, false)
+                }
+                promptButton(req, getString(R.string.esc), Keys.ESC, false)
                 promptBar.visibility = View.VISIBLE
-                if (!dpadShown) dpadBox.visibility = View.VISIBLE
+                dpadBox.visibility = View.VISIBLE
             }
             Modes.base(req.mode) == Modes.POS && (req.mode and Modes.CMD) == 0 -> {
                 // getpos(): pick a map position
                 promptText.text = getString(R.string.tap_position)
-                promptButton(". انتخاب", '.'.code, false)
-                promptButton(", برداشتن", ','.code, false)
-                promptButton("; نگاه", ';'.code, false)
-                promptButton(getString(R.string.esc), Keys.ESC, false)
+                promptButton(req, ". انتخاب", '.'.code, false)
+                promptButton(req, ", برداشتن", ','.code, false)
+                promptButton(req, "; نگاه", ';'.code, false)
+                promptButton(req, getString(R.string.esc), Keys.ESC, false)
                 promptBar.visibility = View.VISIBLE
             }
-            else -> if (!dpadShown) dpadBox.visibility = View.GONE
+            else -> {}
         }
     }
 
@@ -534,15 +586,14 @@ class MainActivity : Activity(), GameSession.Listener {
     private fun showYn(req: Request.YesNo) {
         promptText.text = req.query
         val choices = req.choices.ifEmpty { YnChoices.fromPrompt(req.query) }.filter { it.code in 33..126 }
-        for (c in choices) if (c != '\u001b') promptButton(ynLabel(c), c.code, true)
+        for (c in choices) if (c != '\u001b') promptButton(req, ynLabel(c), c.code, true)
         if (choices.isEmpty()) {
-            // any key: the keyboard, the direction pad or a map tap answers
-            promptButton(getString(R.string.keyboard), -1, true).also {
+            // any key: the keyboard answers
+            promptButton(req, getString(R.string.keyboard), -1, true).also {
                 promptButtons.getChildAt(promptButtons.childCount - 1).setOnClickListener { showKeyboard() }
             }
-            if (!dpadShown) dpadBox.visibility = View.VISIBLE
         }
-        promptButton(getString(R.string.esc), Keys.ESC, true)
+        promptButton(req, getString(R.string.esc), Keys.ESC, true)
         promptBar.visibility = View.VISIBLE
     }
 
@@ -565,9 +616,9 @@ class MainActivity : Activity(), GameSession.Listener {
     private fun closeDialogWithCancel(p: Request) {
         dialog?.dismiss(); dialog = null; dialogReq = null
         when (p) {
-            is Request.Menu -> GameSession.answerMenu(null)
-            is Request.Line -> GameSession.answerLine(null)
-            is Request.Text -> GameSession.textDone()
+            is Request.Menu -> GameSession.answerMenu(p, null)
+            is Request.Line -> GameSession.answerLine(p, null)
+            is Request.Text -> GameSession.textDone(p)
             else -> {}
         }
     }
@@ -585,11 +636,11 @@ class MainActivity : Activity(), GameSession.Listener {
             .setCustomTitle(titleView(req.prompt.ifBlank { getString(R.string.enter_text) }))
             .setView(box)
             .setCancelable(false)
-            .setPositiveButton(R.string.ok) { _, _ -> dialogReq = null; GameSession.answerLine(edit.text.toString()) }
-            .setNegativeButton(R.string.cancel) { _, _ -> dialogReq = null; GameSession.answerLine(null) }
+            .setPositiveButton(R.string.ok) { _, _ -> dialogReq = null; GameSession.answerLine(req, edit.text.toString()) }
+            .setNegativeButton(R.string.cancel) { _, _ -> dialogReq = null; GameSession.answerLine(req, null) }
             .create()
         edit.setOnEditorActionListener { _, _, _ ->
-            dialogReq = null; d.dismiss(); GameSession.answerLine(edit.text.toString()); true
+            dialogReq = null; d.dismiss(); GameSession.answerLine(req, edit.text.toString()); true
         }
         d.setOnKeyListener { _, code, ev ->
             if (ev.action == KeyEvent.ACTION_UP && (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_ESCAPE)) {
@@ -613,13 +664,13 @@ class MainActivity : Activity(), GameSession.Listener {
         }
         val sv = ScrollView(this).apply { addView(tv) }
         val b = AlertDialog.Builder(this).setView(sv).setCancelable(false)
-            .setPositiveButton(R.string.close) { _, _ -> if (req != null) { dialogReq = null; GameSession.textDone() } }
+            .setPositiveButton(R.string.close) { _, _ -> if (req != null) { dialogReq = null; GameSession.textDone(req) } }
         if (title.isNotBlank()) b.setCustomTitle(titleView(title))
         val d = b.create()
         d.setOnKeyListener { _, code, ev ->
             if (ev.action == KeyEvent.ACTION_UP && (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_ESCAPE ||
                     code == KeyEvent.KEYCODE_ENTER || code == KeyEvent.KEYCODE_SPACE)) {
-                d.dismiss(); if (req != null) { dialogReq = null; GameSession.textDone() }; true
+                d.dismiss(); if (req != null) { dialogReq = null; GameSession.textDone(req) }; true
             } else false
         }
         if (req != null) { dialog = d; dialogReq = req }
@@ -633,7 +684,7 @@ class MainActivity : Activity(), GameSession.Listener {
         val any = req.how == Menus.PICK_ANY
         lateinit var d: AlertDialog
 
-        fun finish(sel: IntArray?) { dialogReq = null; d.dismiss(); GameSession.answerMenu(sel) }
+        fun finish(sel: IntArray?) { dialogReq = null; d.dismiss(); GameSession.answerMenu(req, sel) }
         fun chosen() = (0 until n).filter { selected[it] }.toIntArray()
 
         val adapter = object : BaseAdapter() {

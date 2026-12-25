@@ -78,8 +78,27 @@ object Keys {
     const val CLICK_1 = 1
     const val CLICK_2 = 2
 
+    /** Click flag: run towards the tapped cell (Shift armed). */
+    const val CLICK_RUN = 4
+
+    /**
+     * Direction-pad codes (winandroid.h NHA_KEY_DIR): the native port turns
+     * them into the movement key of the current key set, so the pad works
+     * with number_pad on or off, and never answers a y/n question.
+     */
+    const val DIR = 0x10100
+    const val DIR_RUN = 0x10
+
     /** Encode a map tap for [NativeUi.waitKey]. */
     fun click(x: Int, y: Int, mod: Int): Int = -(1 + (x or (y shl 8) or (mod shl 16)))
+
+    /** Direction-pad code for ([dx],[dy]) in -1..1; (0,0) is "self" / rest. */
+    fun dir(dx: Int, dy: Int, run: Boolean = false): Int =
+        DIR or (dx.coerceIn(-1, 1) + 1) or ((dy.coerceIn(-1, 1) + 1) shl 2) or (if (run) DIR_RUN else 0)
+
+    fun isDir(k: Int): Boolean = k in DIR until DIR + 0x20
+
+    fun isClick(k: Int): Boolean = k < 0
 
     fun ctrl(c: Char): Int = c.code and 0x1F
 }

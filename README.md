@@ -13,6 +13,11 @@ cd android
 ```
 نیاز: JDK 17، Android SDK 35، NDK r27c، CMake. برای امضا با کلید خودتان، secretهای `NHA_KEYSTORE_BASE64`، `NHA_KEYSTORE_PASSWORD`، `NHA_KEY_ALIAS` و `NHA_KEY_PASSWORD` را در مخزن تنظیم کنید؛ وگرنه APK با کلید debug امضا می‌شود.
 
+## کنترل لمسی
+- لمس خانهٔ کنار قهرمان: حرکت یا حمله به هیولای آن خانه؛ لمس خانهٔ دور: سفر تا آنجا؛ نگه داشتن روی نقشه: «این چیست؟».
+- دکمهٔ «حمله F» و بعد لمس هیولا یا یک جهت: حمله به آن جهت. در پرسش «به کدام سمت؟» (پرتاب، شلیک، زاپ، لگد...) هم جهت‌ها و هم لمس نقشه کار می‌کنند.
+- نگه داشتن یک دکمهٔ جهت، یا Shift و بعد جهت (یا لمس نقشه): دویدن. جهت‌ها با number_pad روشن هم درست کار می‌کنند و هیچ‌وقت جواب «بله/خیر» حساب نمی‌شوند.
+
 ## ساختار
 - `win/android/`: پورت پنجره‌ای اندروید (C، پل JNI)
 - `sys/android/`: ساخت NDK و تست‌ها
@@ -21,7 +26,9 @@ cd android
 ## English
 Android port of NetHack-FA (Persian NetHack 5.0.0). The game core, Lua and an Android window port build into `libnethackfa.so` (arm64-v8a, armeabi-v7a, x86_64) with `NH_L10N` on; the Kotlin UI renders Persian text RTL with Vazirmatn. CI (`.github/workflows/android.yml`) runs a headless game test and builds the release APK as an artifact.
 
-Known gaps: UI not yet tested on a real device; worn engravings corrupt Persian letters; pinch zoom untested.
+Touch: a tap next to the hero moves or attacks, a tap farther away travels, a long press looks; F then a tap (or a pad direction) fights; at "In what direction?" (throw, fire, zap, kick, ...) a map tap gives the direction towards it. Taps are resolved by the native port, which knows where the hero is and which key set is active, so the pad and taps work with `number_pad` on or off, and a pad direction never answers a y/n question. CI also runs touch-input tests on the host build (`HeadlessTouchTest`, `TouchTest`, `CommandsTest`) and a tap test of the APK on an x86_64 emulator (`android/ci/emulator_touch_test.py`).
+
+Known gaps: UI not yet tested on a real phone (only on the CI emulator); multi-finger gestures (pinch zoom, a pinch ending in a tap) and the soft-keyboard inset on Android 15 are untested on hardware; worn engravings corrupt Persian letters.
 
 ---
 

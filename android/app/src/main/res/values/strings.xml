@@ -15,6 +15,7 @@
     <string name="keyboard">صفحه‌کلید</string>
     <string name="dpad">جهت‌ها</string>
     <string name="direction_prompt">جهت را انتخاب کن</string>
+    <string name="self_dir">خودت .</string>
     <string name="tap_position">روی نقشه یک خانه را لمس کن</string>
     <string name="game_over_title">بازی تمام شد</string>
     <string name="game_saved_title">بازی ذخیره شد</string>

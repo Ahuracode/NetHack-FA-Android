@@ -269,6 +269,87 @@ nha_flush(void)
         send_status();
 }
 
+/* movement key of the current key set (number_pad, swap_yz) */
+static int
+nha_dirchar(int dx, int dy, boolean run)
+{
+    int dir;
+
+    if (!dx && !dy)
+        return (unsigned char) gc.Cmd.spkeys[NHKF_GETDIR_SELF];
+    dir = xytodir(dx, dy);
+    if (dir < 0 || dir >= N_DIRS)
+        return '\033';
+    if (!run)
+        return (unsigned char) gc.Cmd.dirchars[dir];
+    if (!gc.Cmd.num_pad)
+        return (unsigned char) highc(gc.Cmd.dirchars[dir]);
+    return (unsigned char) M(gc.Cmd.dirchars[dir]);
+}
+
+/* direction key from the hero towards map cell (cx,cy); sloppy taps
+   snap to the nearest of the 8 directions like domouseaction() */
+static int
+nha_click_dir(int cx, int cy, boolean run)
+{
+    int dx = cx - u.ux, dy = cy - u.uy;
+
+    if (dx > 2 * abs(dy))
+        dx = 1, dy = 0;
+    else if (dy > 2 * abs(dx))
+        dx = 0, dy = 1;
+    else if (dx < -2 * abs(dy))
+        dx = -1, dy = 0;
+    else if (dy < -2 * abs(dx))
+        dx = 0, dy = -1;
+    else
+        dx = sgn(dx), dy = sgn(dy);
+    return nha_dirchar(dx, dy, run);
+}
+
+/* a movement prefix (F, m, G, ...) waits for its direction */
+static boolean
+nha_prefix_pending(void)
+{
+    return (svc.context.forcefight || iflags.menu_requested
+            || (gd.domove_attempting & (DOMOVE_RUSH | DOMOVE_WALK)) != 0L);
+}
+
+/* turn a direction-pad code or a map tap into what the core expects for
+   the wait in 'mode'; -1: ignore it and wait again */
+static int
+nha_xlate(int r, int mode, coordxy *x, coordxy *y, int *mod)
+{
+    if (r >= NHA_KEY_DIR && r < NHA_KEY_DIR + 0x20) {
+        int v = r - NHA_KEY_DIR;
+        int dx = (v & 3) - 1, dy = ((v >> 2) & 3) - 1;
+
+        if (dx < -1 || dx > 1 || dy < -1 || dy > 1)
+            return -1;
+        return nha_dirchar(dx, dy, (v & NHA_KEY_DIR_RUN) != 0);
+    }
+    if (r < 0) {
+        int v = -r - 1;
+        int cx = v & 0xFF, cy = (v >> 8) & 0xFF, cmod = (v >> 16) & 0xFF;
+
+        if (!isok(cx, cy))
+            return -1;
+        if (mode & NHA_MODE_DIR)
+            return nha_click_dir(cx, cy, (cmod & NHA_CLICK_RUN) != 0);
+        if (NHA_MODE_BASE(mode) != NHA_MODE_POS || !x || !y || !mod)
+            return -1; /* a tap means nothing here */
+        if ((mode & NHA_MODE_CMD) && (cmod & NHA_CLICK_RUN))
+            return nha_click_dir(cx, cy, TRUE);
+        *x = (coordxy) cx;
+        *y = (coordxy) cy;
+        *mod = cmod & (CLICK_1 | CLICK_2);
+        if (!*mod)
+            *mod = CLICK_1;
+        return 0;
+    }
+    return r;
+}
+
 /* wait for a key from the UI; handles the app's save request */
 static int
 nha_getkey(int basemode, coordxy *x, coordxy *y, int *mod)
@@ -283,10 +364,18 @@ nha_getkey(int basemode, coordxy *x, coordxy *y, int *mod)
         nha_flush();
         mode = basemode;
         if (program_state.in_moveloop
-            && program_state.input_state == commandInp)
+            && program_state.input_state == commandInp) {
             mode |= NHA_MODE_CMD;
-        else if (program_state.input_state == getdirInp)
-            mode |= NHA_MODE_DIR;
+            /* after F, m, G, ... a tap is the direction towards it */
+            if (nha_prefix_pending())
+                mode |= NHA_MODE_DIR;
+        } else if (program_state.input_state == getdirInp) {
+            mode = NHA_MODE_KEY | NHA_MODE_DIR;
+        } else if (program_state.input_state != getposInp
+                   && program_state.input_state != commandInp) {
+            /* a plain readchar(): no map position wanted */
+            mode = NHA_MODE_KEY;
+        }
         r = nha_ui_wait_key(mode, (const char *) 0);
         msgs_since_input = 0;
         if (r == NHA_KEY_SAVE || r == NHA_KEY_HANGUP) {
@@ -301,17 +390,9 @@ nha_getkey(int basemode, coordxy *x, coordxy *y, int *mod)
                 return '\033';
             continue; /* not at a safe point; keep waiting */
         }
-        if (r < 0) {
-            int v = -r - 1;
-
-            if (x && y && mod) {
-                *x = (coordxy) (v & 0xFF);
-                *y = (coordxy) ((v >> 8) & 0xFF);
-                *mod = (v >> 16) & 0xFF;
-                return 0;
-            }
-            continue; /* taps are turned into keys by the UI otherwise */
-        }
+        r = nha_xlate(r, mode, x, y, mod);
+        if (r < 0)
+            continue;
         return r;
     }
 }
@@ -842,6 +923,27 @@ android_yn_function(const char *query, const char *resp, char def)
         return '\033';
     Strcpy(qbuf, query ? query : "");
     nha_flush();
+    if ((!resp || !*resp) && program_state.input_state == getdirInp) {
+        /* getdir(): "In what direction?" waits for a direction key, a
+           direction-pad code or a map tap; the UI shows its direction
+           pad with the question */
+        for (;;) {
+            nha_flush();
+            c = nha_ui_wait_key(NHA_MODE_KEY | NHA_MODE_DIR, qbuf);
+            msgs_since_input = 0;
+            if (c == NHA_KEY_SAVE)
+                continue;
+            if (c == NHA_KEY_HANGUP) {
+                c = '\033';
+                break;
+            }
+            c = nha_xlate(c, NHA_MODE_KEY | NHA_MODE_DIR, (coordxy *) 0,
+                          (coordxy *) 0, (int *) 0);
+            if (c >= 0)
+                break;
+        }
+        goto answered;
+    }
     for (;;) {
         c = nha_ui_yn(qbuf, resp, (unsigned char) def);
         msgs_since_input = 0;
@@ -849,6 +951,11 @@ android_yn_function(const char *query, const char *resp, char def)
             continue;
         if (c == NHA_KEY_HANGUP)
             c = '\033';
+        if (c < 0 || c >= NHA_KEY_DIR) {
+            /* a map tap or the direction pad never answers a question:
+               ask again (a direction pad 'y' must not mean yes) */
+            continue;
+        }
         if (!resp || !*resp)
             break; /* any key */
         if (c == '\033') {
@@ -875,6 +982,7 @@ android_yn_function(const char *query, const char *resp, char def)
             break;
         }
     }
+answered:
     /* keep the question and answer in the message history (tty shows
        them in the message window) */
     if (c > ' ' && c < 0x7F) {

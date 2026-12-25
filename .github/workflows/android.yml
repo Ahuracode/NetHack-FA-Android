@@ -30,9 +30,13 @@ jobs:
           sudo apt-get -qq -y update
           sudo apt-get -qq -y install libncurses-dev zlib1g-dev cmake ninja-build
 
-      - name: Headless game test (host build of the Android window port + JNI)
+      - name: Headless game test + touch input tests (host build of the Android window port + JNI)
         working-directory: android
         run: ./gradlew --no-daemon :core:test
+
+      - name: App unit tests (direction pad, command bar)
+        working-directory: android
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
 
       - name: Release signing key (only if the secrets are set)
         env:
@@ -77,4 +81,42 @@ jobs:
         with:
           name: headless-game-logs
           path: android/core/build/headless-logs/
+          if-no-files-found: ignore
+
+  emulator:
+    name: Emulator touch test (x86_64, API 34)
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: NetHack-FA-Android-apk
+          path: out
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Tap the direction pad and the map on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          script: python3 android/ci/emulator_touch_test.py out/NetHack-FA-Android.apk emulator-out
+
+      - name: Upload emulator logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-touch-test
+          path: emulator-out/
           if-no-files-found: ignore

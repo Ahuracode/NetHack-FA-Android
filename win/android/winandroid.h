@@ -34,11 +34,30 @@
 #define NHA_MODE_MORE 2  /* acknowledge messages (--More--) */
 #define NHA_MODE_CMD 0x10 /* flag: the game waits for a command */
 #define NHA_MODE_DIR 0x20 /* flag: the game waits for a direction */
+#define NHA_MODE_BASE(m) ((m) & 0x0F)
 
 /* nha_ui_wait_key() results: key >= 0; a map tap is negative:
    -(1 + (x | y << 8 | mod << 16)), mod = CLICK_1 or CLICK_2 */
 #define NHA_KEY_SAVE 0x10000 /* UI asks for save (app going away) */
 #define NHA_KEY_HANGUP 0x10001 /* UI is gone: save if possible, quit */
+
+/* a direction from the UI's direction pad, independent of number_pad:
+   NHA_KEY_DIR | (dx + 1) | (dy + 1) << 2 | run << 4 (dx = dy = 0: self);
+   the port turns it into the movement key of the current key set */
+#define NHA_KEY_DIR 0x10100
+#define NHA_KEY_DIR_RUN 0x10
+/* extra click flag (with CLICK_1/CLICK_2): run towards the tapped cell */
+#define NHA_CLICK_RUN 4
+
+/* A map tap is resolved by the port, which knows where the hero is:
+   - at the command prompt it is a click (travel, move, attack, ...), or,
+     after a prefix (F, m, G) or with NHA_CLICK_RUN, the direction
+     towards the tapped cell;
+   - in getpos() it picks that cell;
+   - at a direction prompt ("In what direction?", reported as
+     NHA_MODE_KEY | NHA_MODE_DIR with the question as prompt) it is the
+     direction towards the cell (the hero's own cell: self);
+   - anywhere else it is ignored. */
 
 /* menu item flags passed to nha_ui_select_menu() */
 #define NHA_MI_SELECTABLE 1
