@@ -570,22 +570,24 @@ dump_everything(
 
     /* game start and end date+time to disambiguate version date+time */
     Strcpy(datetimebuf, yyyymmddhhmmss(ubirthday));
-    Sprintf(pbuf, "Game began %4.4s-%2.2s-%2.2s %2.2s:%2.2s:%2.2s",
-            &datetimebuf[0], &datetimebuf[4], &datetimebuf[6],
-            &datetimebuf[8], &datetimebuf[10], &datetimebuf[12]);
+    NHL_SNPRINTF(pbuf, sizeof pbuf,
+                      "Game began %4.4s-%2.2s-%2.2s %2.2s:%2.2s:%2.2s",
+                      &datetimebuf[0], &datetimebuf[4], &datetimebuf[6],
+                      &datetimebuf[8], &datetimebuf[10], &datetimebuf[12]);
     Strcpy(datetimebuf, yyyymmddhhmmss(when));
-    Sprintf(eos(pbuf), ", ended %4.4s-%2.2s-%2.2s %2.2s:%2.2s:%2.2s.",
-            &datetimebuf[0], &datetimebuf[4], &datetimebuf[6],
-            &datetimebuf[8], &datetimebuf[10], &datetimebuf[12]);
+    NHL_SNPRINTF(eos(pbuf), sizeof pbuf - strlen(pbuf),
+                      ", ended %4.4s-%2.2s-%2.2s %2.2s:%2.2s:%2.2s.",
+                      &datetimebuf[0], &datetimebuf[4], &datetimebuf[6],
+                      &datetimebuf[8], &datetimebuf[10], &datetimebuf[12]);
     putstr(0, 0, pbuf);
     putstr(0, 0, "");
 
     /* character name and basic role info */
     Sprintf(pbuf, "%s, %s %s %s %s",
-            svp.plname, aligns[1 - u.ualign.type].adj,
-            genders[flags.female].adj, gu.urace.adj,
-            (flags.female && gu.urole.name.f) ? gu.urole.name.f
-                                             : gu.urole.name.m);
+                svp.plname, aligns[1 - u.ualign.type].adj,
+                genders[flags.female].adj, gu.urace.adj,
+                (flags.female && gu.urole.name.f) ? gu.urole.name.f
+                                                 : gu.urole.name.m);
     putstr(0, 0, pbuf);
     putstr(0, 0, "");
 
@@ -622,6 +624,16 @@ dump_everything(
     nhUse(how);
     nhUse(when);
 #endif
+}
+
+/* add one more pet to the line "You and Fido and the kitten" in buf */
+staticfn void
+add_companion(char *buf, size_t siz, const char *petname)
+{
+    size_t len = strlen(buf);
+
+    NHL_SNPRINTF(buf + len, siz - len,
+                      (len == 0) ? "You and %s" : " and %s", petname);
 }
 
 staticfn void
@@ -677,15 +689,16 @@ disclose(int how, boolean taken)
         if (should_query_disclose_option('c', &defquery)) {
             int acnt = count_achievements();
 
-            Sprintf(qbuf, "Do you want to see your conduct%s?",
-                    /* this was distinguishing between one achievement and
-                       multiple achievements, but "conduct and achievement"
-                       looked strange if multiple conducts got shown (which
-                       is usual for an early game death); we could switch
-                       to plural vs singular for conducts but the less
-                       specific "conduct and achievements" is sufficient */
-                    (acnt > 0) ? " and achievements" : "");
-            c = yn_function(qbuf, ynqchars, defquery, TRUE);
+            /* this was distinguishing between one achievement and
+               multiple achievements, but "conduct and achievement"
+               looked strange if multiple conducts got shown (which
+               is usual for an early game death); we could switch
+               to plural vs singular for conducts but the less
+               specific "conduct and achievements" is sufficient */
+            c = yn_function((acnt > 0)
+                       ? "Do you want to see your conduct and achievements?"
+                       : "Do you want to see your conduct?",
+                            ynqchars, defquery, TRUE);
         } else {
             c = defquery;
         }
@@ -934,7 +947,10 @@ artifact_score(
                 /* not observe_object; dead characters don't observe */
                 otmp->known = otmp->dknown = otmp->bknown = otmp->rknown = 1;
                 /* assumes artifacts don't have quan > 1 */
-                Sprintf(pbuf,the_unique_obj(otmp) ? "The %s (worth %ld %s and %ld points)" : "%s (worth %ld %s and %ld points)",
+                (void) NHL_SNPRINTF(pbuf, sizeof pbuf,
+                        the_unique_obj(otmp)
+                            ? "The %s (worth %ld %s and %ld points)"
+                            : "%s (worth %ld %s and %ld points)",
                         otmp->oartifact ? artiname(otmp->oartifact)
                                         : OBJ_NAME(objects[otmp->otyp]),
                         value, currency(value), points);
@@ -1511,13 +1527,17 @@ really_done(int how)
                     if (has_oname(otmp))
                         free_oname(otmp);
                     otmp->quan = count;
-                    Sprintf(pbuf, "%8ld %s (worth %ld %s),", count,
-                            xname(otmp), count * (long) objects[typ].oc_cost,
-                            currency(2L));
+                    NHL_SNPRINTF(pbuf, sizeof pbuf,
+                                      "%8ld %s (worth %ld %s),", count,
+                                      xname(otmp),
+                                      count * (long) objects[typ].oc_cost,
+                                      currency(2L));
                     obfree(otmp, (struct obj *) 0);
                 } else {
-                    Sprintf(pbuf, "%8ld worthless piece%s of colored glass,",
-                            count, plur(count));
+                    NHL_SNPRINTF(pbuf, sizeof pbuf, (count == 1L)
+                                ? "%8ld worthless piece of colored glass,"
+                                : "%8ld worthless pieces of colored glass,",
+                                      count);
                 }
                 dump_forward_putstr(endwin, 0, pbuf, 0);
             }
@@ -1631,7 +1651,8 @@ container_contents(
                    reports the box as containing "1 item" */
                 cat = SchroedingersBox(box);
 
-                Sprintf(buf, "Contents of %s:", the(xname(box)));
+                NHL_SNPRINTF(buf, sizeof buf, "Contents of %s:",
+                                  the(xname(box)));
                 putstr(tmpwin, 0, buf);
                 if (!dumping)
                     putstr(tmpwin, 0, "");
@@ -1656,7 +1677,7 @@ container_contents(
                     }
                     unsortloot(&sortedcobj);
                 } else if (cat) {
-                    Strcpy(&buf[2], "Schroedinger's cat!");
+                    Strcpy(&buf[2], NHL_("Schroedinger's cat!"));
                     putstr(tmpwin, 0, buf);
                 }
                 if (dumping)

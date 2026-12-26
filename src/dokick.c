@@ -1079,14 +1079,15 @@ kick_nondoor(coordxy x, coordxy y, int avrg_attrib)
             kick_dumb(x, y);
             return ECMD_TIME;
         }
-        You("kick %s.", (Blind ? something : "the fountain"));
+        You("kick %s.", Blind ? something : the("fountain"));
         if (!rn2(3)) {
             kick_ouch(x, y, "");
             return ECMD_TIME;
         }
         /* make metal boots rust */
         if (uarmf && rn2(3))
-            if (water_damage(uarmf, "metal boots", TRUE) == ER_NOTHING) {
+            if (water_damage(uarmf, "metal boots",
+                             TRUE) == ER_NOTHING) {
                 Your("boots get wet.");
                 /* could cause short-lived fumbling here */
             }

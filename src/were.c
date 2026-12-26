@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 
 void
 were_change(struct monst *mon)
@@ -198,8 +199,9 @@ you_were(void)
         return;
     if (controllable_poly) {
         /* `+4' => skip "were" prefix to get name of beast */
-        Sprintf(qbuf, "Do you want to change into %s?",
-                an(mons[u.ulycn].pmnames[NEUTRAL] + 4));
+        (void) NHL_SNPRINTF(qbuf, sizeof qbuf,
+                  "Do you want to change into %s?",
+                  an(mons[u.ulycn].pmnames[NEUTRAL] + 4));
         if (!paranoid_query(ParanoidWerechange, qbuf))
             return;
     } else if (monster_nearby()) {

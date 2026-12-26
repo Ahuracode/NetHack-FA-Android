@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 #include "artifact.h"
 #include "artilist.h"
 
@@ -1165,8 +1166,9 @@ disp_artifact_discoveries(
         if (!strcmp(algnstr, "unaligned"))
             algnstr = "non-aligned";
 
-        Sprintf(buf, "  %s [%s %s]", artiname(m),
-                algnstr, simple_typename(otyp));
+        NHL_SNPRINTF(buf, sizeof buf, "  %s [%s %s]", artiname(m),
+                          algnstr,
+                          simple_typename(otyp));
         putstr(tmpwin, 0, buf);
     }
     return i;

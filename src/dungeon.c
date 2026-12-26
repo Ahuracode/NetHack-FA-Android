@@ -83,7 +83,6 @@ staticfn void traverse_mapseenchn(int, winid, int, int, int *);
 staticfn const char *seen_string(xint16, const char *) NONNULL NONNULLARG2;
 staticfn const char *br_string2(branch *) NONNULL NONNULLARG1;
 staticfn const char *shop_string(int) NONNULL;
-staticfn char *tunesuffix(mapseen *, char *, size_t) NONNULL NONNULLPTRS;
 
 #ifdef DEBUG
 staticfn void dumpit(void);
@@ -2516,8 +2515,10 @@ query_annotation(d_level *lev)
     if (mptr->custom) {
         char tmpbuf[BUFSZ];
 
-        Sprintf(tmpbuf, "Replace annotation \"%.30s%s\" with?", mptr->custom,
-                (strlen(mptr->custom) > 30) ? "..." : "");
+        NHL_SNPRINTF(tmpbuf, sizeof tmpbuf,
+                          "Replace annotation \"%.30s%s\" with?",
+                          mptr->custom,
+                          (strlen(mptr->custom) > 30) ? "..." : "");
         getlin(tmpbuf, nbuf);
     } else
 #endif
@@ -3455,27 +3456,6 @@ shop_string(int rtype)
     return str;
 }
 
-/* if player knows about the mastermind tune, append it to Castle annotation;
-   if drawbridge has been destroyed, flags.castletune will be zero */
-staticfn char *
-tunesuffix(
-    mapseen *mptr,
-    char *outbuf,
-    size_t bsz) /* size of outbuf */
-{
-    *outbuf = '\0';
-    if (mptr->flags.castletune && u.uevent.uheard_tune) {
-        char tmp[BUFSZ];
-
-        if (u.uevent.uheard_tune == 2)
-            Sprintf(tmp, "notes \"%s\"", svt.tune);
-        else
-            Strcpy(tmp, "5-note tune");
-        Snprintf(outbuf, bsz, " (play %s to open or close drawbridge)", tmp);
-    }
-    return outbuf;
-}
-
 /* some utility macros for print_mapseen */
 #define TAB "   " /* three spaces */
 #if 0
@@ -3681,8 +3661,20 @@ print_mapseen(
            indicates that the fort's entrance has been seen (or mapped) */
         Sprintf(buf, NHL_FMT("%sFort Ludios."), PREFIX);
     } else if (mptr->flags.castle) {
-        Snprintf(buf, sizeof buf, NHL_FMT("%sThe castle%s."), PREFIX,
-                tunesuffix(mptr, tmpbuf, sizeof tmpbuf));
+        /* if player knows about the mastermind tune, append it;
+           if drawbridge has been destroyed, flags.castletune will be zero;
+           one whole format each (adapted from NetHack PR #1922) */
+        if (!mptr->flags.castletune || !u.uevent.uheard_tune)
+            Sprintf(buf, NHL_FMT("%sThe castle."), PREFIX);
+        else if (u.uevent.uheard_tune == 2)
+            Snprintf(buf, sizeof buf,
+                     NHL_FMT("%sThe castle (play notes \"%s\" to open or"
+                             " close drawbridge)."),
+                     PREFIX, svt.tune);
+        else
+            Sprintf(buf, NHL_FMT("%sThe castle (play 5-note tune to open or"
+                                 " close drawbridge)."),
+                    PREFIX);
     } else if (mptr->flags.valley) {
         Sprintf(buf, NHL_FMT("%sValley of the Dead."), PREFIX);
     } else if (mptr->flags.vibrating_square) {

@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 
 static NEARDATA const char see_yourself[] = "see yourself";
 static NEARDATA const char unknown_type[] = "Unknown type of %s (%d)";
@@ -473,8 +474,8 @@ Helmet_on(void)
             if (Blind)
                 pline("%s for a moment.", Tobjnam(uarmh, "vibrate"));
             else
-                pline("%s %s for a moment.", Tobjnam(uarmh, "glow"),
-                      hcolor(NH_BLACK));
+                pline("%s glows %s for a moment.",
+                      Tobjnam(uarmh, (char *) 0), hcolor(NH_BLACK));
             curse(uarmh);
             /* curse() doesn't touch bknown so doesn't update persistent
                inventory; do so now [set_bknown() calls update_inventory()] */
@@ -616,8 +617,8 @@ wielding_corpse(
     if (touch_petrifies(&mons[obj->corpsenm]) && !Stone_resistance) {
         char kbuf[BUFSZ], hbuf[BUFSZ];
 
-        You("%s %s in your bare %s.",
-            (how && is_gloves(how)) ? "now wield" : "are wielding",
+        You((how && is_gloves(how)) ? "now wield %s in your bare %s."
+                                    : "are wielding %s in your bare %s.",
             corpse_xname(obj, (const char *) 0, CXN_ARTICLE),
             makeplural(body_part(HAND)));
         /* "removing" ought to be "taking off" but that makes the
@@ -2152,8 +2153,9 @@ canwearobj(struct obj *otmp, long *mask, boolean noisy)
             } else {
                 if (noisy)
                     You_cant("wear that over your %s.",
-                             (uarm && !uarmc) ? c_armor
-                                              : cloak_simple_name(uarmc));
+                             (uarm && !uarmc)
+                                 ? c_armor
+                                 : cloak_simple_name(uarmc));
             }
             err++;
         } else
@@ -2511,13 +2513,16 @@ find_ac(void)
     }
 }
 
+DISABLE_WARNING_FORMAT_NONLITERAL
+
 void
 glibr(void)
 {
     struct obj *otmp;
     int xfl = 0;
     boolean leftfall, rightfall, wastwoweap = FALSE;
-    const char *otherwep = 0, *thiswep, *which, *hand;
+    const char *otherwep = 0, *thiswep, *shownwep, *which, *hand;
+    char fmt[QBUFSZ]; /* the sentence, for "sword" and "hand" */
 
     leftfall = (uleft && !uleft->cursed
                 && (!uwep || !(welded(uwep) && ULEFTY)
@@ -2559,12 +2564,16 @@ glibr(void)
            a weapon or weptool rather than something unusual, plus
            we don't need to compare its type with the primary */
         otherwep = is_sword(otmp) ? c_sword : weapon_descr(otmp);
-        if (otmp->quan > 1L)
+        shownwep = otherwep;
+        if (otmp->quan > 1L) {
             otherwep = makeplural(otherwep);
+            shownwep = makeplural(shownwep);
+        }
         hand = body_part(HAND);
         which = URIGHTY ? "left " : "right ";  /* text for the off hand */
-        Your("%s %s%s from your %s%s.", otherwep, xfl ? "also " : "",
-             otense(otmp, "slip"), which, hand);
+        Sprintf(fmt, "%%s %s%s from your %s%%s.", xfl ? "also " : "",
+                otense(otmp, "slip"), which);
+        Your(fmt, shownwep, hand);
         xfl++;
         wastwoweap = TRUE;
         setuswapwep((struct obj *) 0); /* clears u.twoweap */
@@ -2580,17 +2589,16 @@ glibr(void)
         thiswep = is_sword(otmp) ? c_sword : weapon_descr(otmp);
         if (otherwep && strcmp(thiswep, makesingular(otherwep)))
             otherwep = 0;
-        if (otmp->quan > 1L) {
-            /* most class names for unconventional wielded items
-               are ok, but if wielding multiple apples or rations
-               we don't want "your foods slip", so force non-corpse
-               food to be singular; skipping makeplural() isn't
-               enough--we need to fool otense() too */
-            if (!strcmp(thiswep, "food"))
-                otmp->quan = 1L;
-            else
-                thiswep = makeplural(thiswep);
-        }
+        /* most class names for unconventional wielded items
+           are ok, but if wielding multiple apples or rations
+           we don't want "your foods slip", so force non-corpse
+           food to be singular; skipping makeplural() isn't
+           enough--we need to fool otense() too */
+        if (otmp->quan > 1L && !strcmp(thiswep, "food"))
+            otmp->quan = 1L;
+        shownwep = thiswep;
+        if (otmp->quan > 1L)
+            shownwep = makeplural(shownwep);
         hand = body_part(HAND);
         which = "";
         if (bimanual(otmp)) {
@@ -2599,9 +2607,11 @@ glibr(void)
             /* preceding msg was about non-dominant hand */
             which = URIGHTY ? "right " : "left ";
         }
-        pline(!strncmp(thiswep, "corpse", 6) ? "The %s%s %s%s from your %s%s." : "Your %s%s %s%s from your %s%s.",
-              otherwep ? "other " : "", thiswep, xfl ? "also " : "",
-              otense(otmp, "slip"), which, hand);
+        Sprintf(fmt, "%s %s%%s %s%s from your %s%%s.",
+                !strncmp(thiswep, "corpse", 6) ? "The" : "Your",
+                otherwep ? "other " : "", xfl ? "also " : "",
+                otense(otmp, "slip"), which);
+        pline(fmt, shownwep, hand);
         /* xfl++; */
         otmp->quan = savequan;
         setuwep((struct obj *) 0);
@@ -2610,6 +2620,8 @@ glibr(void)
             dropx(otmp);
     }
 }
+
+RESTORE_WARNING_FORMAT_NONLITERAL
 
 struct obj *
 some_armor(struct monst *victim)
@@ -2681,11 +2693,9 @@ int
 select_off(struct obj *otmp)
 {
     struct obj *why;
-    char buf[BUFSZ];
 
     if (!otmp)
         return 0;
-    *buf = '\0'; /* lint suppression */
 
     /* special ring checks */
     if (otmp == uright || otmp == uleft) {
@@ -2698,14 +2708,16 @@ select_off(struct obj *otmp)
         glibdummy = cg.zeroobj;
         why = 0; /* the item which prevents ring removal */
         if (welded(uwep) && ((otmp == RING_ON_PRIMARY) || bimanual(uwep))) {
-            Sprintf(buf, "free a weapon %s", body_part(HAND));
+            You("cannot free a weapon %s to remove the ring.",
+                body_part(HAND));
             why = uwep;
         } else if (uarmg && (uarmg->cursed || Glib)) {
-            Sprintf(buf,Glib ? "take off your slippery %s" : "take off your %s", gloves_simple_name(uarmg));
+            You(Glib ? "cannot take off your slippery %s to remove the ring."
+                     : "cannot take off your %s to remove the ring.",
+                gloves_simple_name(uarmg));
             why = !Glib ? uarmg : &glibdummy;
         }
         if (why) {
-            You("cannot %s to remove the ring.", buf);
             set_bknown(why, 1);
             return 0;
         }
@@ -2741,20 +2753,21 @@ select_off(struct obj *otmp)
     if (otmp == uarm || otmp == uarmu) {
         why = 0; /* the item which prevents disrobing */
         if (uarmc && uarmc->cursed) {
-            Sprintf(buf, "remove your %s", cloak_simple_name(uarmc));
+            You("cannot remove your %s to take off %s.",
+                cloak_simple_name(uarmc), the(xname(otmp)));
             why = uarmc;
         } else if (otmp == uarmu && uarm && uarm->cursed) {
-            Sprintf(buf, "remove your %s", c_suit);
+            You("cannot remove your suit to take off %s.", the(xname(otmp)));
             why = uarm;
         } else if (welded(uwep) && bimanual(uwep)) {
-            Sprintf(buf, "release your %s",
-                    is_sword(uwep) ? c_sword : (uwep->otyp == BATTLE_AXE)
-                                                   ? c_axe
-                                                   : c_weapon);
+            You(is_sword(uwep) ? "cannot release your sword to take off %s."
+                : (uwep->otyp == BATTLE_AXE)
+                  ? "cannot release your axe to take off %s."
+                  : "cannot release your weapon to take off %s.",
+                the(xname(otmp)));
             why = uwep;
         }
         if (why) {
-            You("cannot %s to take off %s.", buf, the(xname(otmp)));
             set_bknown(why, 1);
             return 0;
         }
@@ -2984,9 +2997,10 @@ better_not_take_that_off(struct obj *otmp)
        so we won't factor that in */
     if (corpse
         && !u_safe_from_fatal_corpse(corpse, st_corpse | st_petrifies)) {
-        Snprintf(buf, sizeof buf,
-            "Take off your %s despite carrying a dead %s?",
-                 gloves_simple_name(otmp), obj_pmname(corpse));
+        (void) NHL_SNPRINTF(buf, sizeof buf,
+                             "Take off your %s despite carrying a dead %s?",
+                                 gloves_simple_name(otmp),
+                                 obj_pmname(corpse));
         return (paranoid_ynq(TRUE, buf, FALSE) != 'y');
     }
     return FALSE;
@@ -3318,6 +3332,26 @@ adj_abon(struct obj *otmp, schar delta)
     }
 }
 
+/* "You need to take off your cloak and suit to dip your shirt."; 'verb' is
+   what inaccessible_equipment() was given and 'outer2' can be Null */
+staticfn void
+need_to_take_off(
+    const char *outer, const char *outer2,
+    const char *verb,
+    struct obj *obj)
+{
+    boolean dip = !strcmp(verb, "dip"); /* else "grease" */
+
+    if (outer2)
+        You(dip ? "need to take off %s and %s to dip %s."
+                : "need to take off %s and %s to grease %s.",
+            outer, outer2, yname(obj));
+    else
+        You(dip ? "need to take off %s to dip %s."
+                : "need to take off %s to grease %s.",
+            outer, yname(obj));
+}
+
 /* decide whether a worn item is covered up by some other worn item,
    used for dipping into liquid and applying grease and takeoff_ok();
    some criteria are different than select_off()'s */
@@ -3328,9 +3362,6 @@ inaccessible_equipment(
     boolean only_if_known_cursed) /* ignore covering unless it is known to
                                    * be cursed */
 {
-    static NEARDATA const char need_to_take_off_outer_armor[] =
-        "need to take off %s to %s %s.";
-    char buf[BUFSZ];
     boolean anycovering = !only_if_known_cursed; /* more comprehensible... */
 #define BLOCKSACCESS(x) (anycovering || ((x)->cursed && (x)->bknown))
 
@@ -3339,10 +3370,8 @@ inaccessible_equipment(
 
     /* check for suit covered by cloak */
     if (obj == uarm && uarmc && BLOCKSACCESS(uarmc)) {
-        if (verb) {
-            Strcpy(buf, yname(uarmc));
-            You(need_to_take_off_outer_armor, buf, verb, yname(obj));
-        }
+        if (verb)
+            need_to_take_off(yname(uarmc), (char *) 0, verb, obj);
         return TRUE;
     }
     /* check for shirt covered by suit and/or cloak */
@@ -3357,23 +3386,23 @@ inaccessible_equipment(
                                   && !strcmp(shk_your(cloaktmp, uarmc),
                                              shk_your(suittmp, uarm)));
 
-            *buf = '\0';
-            if (uarmc)
-                Strcat(buf, yname(uarmc));
-            if (uarm && uarmc)
-                Strcat(buf, " and ");
-            if (uarm)
-                Strcat(buf, sameprefix ? xname(uarm) : yname(uarm));
-            You(need_to_take_off_outer_armor, buf, verb, yname(obj));
+            if (uarmc && uarm) {
+                char *cloak = yname(uarmc);
+
+                need_to_take_off(cloak,
+                                 sameprefix ? xname(uarm) : yname(uarm),
+                                 verb, obj);
+            } else {
+                need_to_take_off(yname(uarmc ? uarmc : uarm), (char *) 0,
+                                 verb, obj);
+            }
         }
         return TRUE;
     }
     /* check for ring covered by gloves */
     if ((obj == uleft || obj == uright) && uarmg && BLOCKSACCESS(uarmg)) {
-        if (verb) {
-            Strcpy(buf, yname(uarmg));
-            You(need_to_take_off_outer_armor, buf, verb, yname(obj));
-        }
+        if (verb)
+            need_to_take_off(yname(uarmg), (char *) 0, verb, obj);
         return TRUE;
     }
     /* item is not inaccessible */

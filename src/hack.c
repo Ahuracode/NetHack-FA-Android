@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 #include "extern.h"
 
 /* #define DEBUG */ /* uncomment for debugging */
@@ -1558,11 +1559,10 @@ trapmove(
     switch (u.utraptype) {
     case TT_BEARTRAP:
         if (flags.verbose) {
-            predicament = "caught in a bear trap";
             if (u.usteed)
-                Norep("%s is %s.", upstart(steedname), predicament);
+                Norep("%s is caught in a bear trap.", upstart(steedname));
             else
-                Norep("You are %s.", predicament);
+                Norep("You are caught in a bear trap.");
         }
         /* [why does diagonal movement give quickest escape?] */
         if ((u.dx && u.dy) || !rn2(5))
@@ -1586,11 +1586,10 @@ trapmove(
         }
         if (--u.utrap) {
             if (flags.verbose) {
-                predicament = "stuck to the web";
                 if (u.usteed)
-                    Norep("%s is %s.", upstart(steedname), predicament);
+                    Norep("%s is stuck to the web.", upstart(steedname));
                 else
-                    Norep("You are %s.", predicament);
+                    Norep("You are stuck to the web.");
             }
         } else {
             if (u.usteed)
@@ -1601,11 +1600,10 @@ trapmove(
         break;
     case TT_LAVA:
         if (flags.verbose) {
-            predicament = "stuck in the lava";
             if (u.usteed)
-                Norep("%s is %s.", upstart(steedname), predicament);
+                Norep("%s is stuck in the lava.", upstart(steedname));
             else
-                Norep("You are %s.", predicament);
+                Norep("You are stuck in the lava.");
         }
         if (!is_lava(x, y)) {
             u.utrap--;
@@ -2033,7 +2031,8 @@ domove_fight_web(coordxy x, coordxy y)
            but doesn't include axes and slashing polearms */
         } else if (uwep && !is_blade(uwep)
                    && (!u.twoweap || !is_blade(uswapwep))) {
-            char *uwepstr = 0, *scndstr = 0, uwepbuf[BUFSZ], scndbuf[BUFSZ];
+            const char *uwepstr = 0, *scndstr = 0;
+            char uwepbuf[BUFSZ], scndbuf[BUFSZ];
             boolean onewep;
 
             /* when dual wielding, second weapon will only be mentioned
@@ -2055,8 +2054,9 @@ domove_fight_web(coordxy x, coordxy y)
             }
             if (!onewep) {
                 assert(uswapwep != NULL);
-                scndstr = (uswapwep->quan == 1L) ? an(scndbuf)
-                                                 : makeplural(scndbuf);
+                scndstr = scndbuf;
+                scndstr = (uswapwep->quan == 1L) ? an(scndstr)
+                                                 : makeplural(scndstr);
             }
             You_cant("cut a web with %s%s%s!", uwepstr,
                      !onewep ? " or " : "", !onewep ? scndstr : "");
@@ -2530,10 +2530,12 @@ avoid_trap_andor_region(coordxy x, coordxy y)
         /* we don't override confirmation for poison resistance since the
            region also hinders hero's vision even if/when no damage is done */
     ) {
-        Snprintf(qbuf, sizeof qbuf, "%s into that %s cloud?",
-                 u_locomotion("step"),
-                 (reg_damg(newreg) > 0) ? "poison gas" : "vapor");
-        if (!paranoid_query(ParanoidConfirm, upstart(qbuf))) {
+        NHL_SNPRINTF(qbuf, sizeof qbuf,
+                          (reg_damg(newreg) > 0)
+                              ? "%s into that poison gas cloud?"
+                              : "%s into that vapor cloud?",
+                          u_locomotion("Step"));
+        if (!paranoid_query(ParanoidConfirm, qbuf)) {
             nomul(0);
             svc.context.move = 0;
             return TRUE;

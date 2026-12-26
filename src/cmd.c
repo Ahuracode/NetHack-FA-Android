@@ -1294,15 +1294,27 @@ lookaround_known_room(coordxy x, coordxy y)
     if (u_have_seen_whole_selection(sel)) {
         boolean u_in = (boolean) selection_getpoint(x, y, sel);
 
-        You("%s %s %s.",
-            u_at(x, y) && u_in && u_can_see_whole_selection(sel) ? "are in"
-            : (u_at(x, y)) ? "remember this as" : "remember that as",
-            an(selection_size_description(sel, qbuf)),
-            rmno >= 0 ? "room" : "area");
+        /* whole sentences; the size is a phrase of its own */
+        if (u_at(x, y) && u_in && u_can_see_whole_selection(sel))
+            You(rmno >= 0 ? "are in %s room." : "are in %s area.",
+                selection_size_phrase(sel, qbuf, sizeof qbuf));
+        else if (u_at(x, y))
+            You(rmno >= 0 ? "remember this as %s room."
+                          : "remember this as %s area.",
+                selection_size_phrase(sel, qbuf, sizeof qbuf));
+        else
+            You(rmno >= 0 ? "remember that as %s room."
+                          : "remember that as %s area.",
+                selection_size_phrase(sel, qbuf, sizeof qbuf));
     } else if (u_have_seen_bounds_selection(sel)) {
-        You(u_at(x, y) ? "guess this to be %s %s." : "guess that to be %s %s.",
-            an(selection_size_description(sel, qbuf)),
-            rmno >= 0 ? "room" : "area");
+        if (u_at(x, y))
+            You(rmno >= 0 ? "guess this to be %s room."
+                          : "guess this to be %s area.",
+                selection_size_phrase(sel, qbuf, sizeof qbuf));
+        else
+            You(rmno >= 0 ? "guess that to be %s room."
+                          : "guess that to be %s area.",
+                selection_size_phrase(sel, qbuf, sizeof qbuf));
     } else {
         You(u_at(x, y) ? "can't guess the size of this area." : "can't guess the size of that area.");
     }

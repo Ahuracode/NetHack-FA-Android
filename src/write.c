@@ -2,6 +2,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 
 staticfn int cost(struct obj *) NONNULLARG1;
 staticfn int write_ok(struct obj *) NO_NNARGS;
@@ -78,7 +79,6 @@ dowrite(struct obj *pen)
     struct obj *new_obj;
     int basecost, actualcost;
     int curseval;
-    char qbuf[QBUFSZ];
     int first, last, i, deferred, deferralchance, real;
     boolean by_descr = FALSE;
     const char *typeword;
@@ -123,8 +123,10 @@ dowrite(struct obj *pen)
     makeknown(SCR_BLANK_PAPER);
 
     /* what to write */
-    Sprintf(qbuf, "What type of %s do you want to write?", typeword);
-    getlin(qbuf, namebuf);
+    getlin((paper->oclass == SPBOOK_CLASS)
+               ? "What type of spellbook do you want to write?"
+               : "What type of scroll do you want to write?",
+           namebuf);
     (void) mungspaces(namebuf); /* remove any excess whitespace */
     if (namebuf[0] == '\033' || !namebuf[0])
         return ECMD_TIME;
@@ -328,7 +330,8 @@ dowrite(struct obj *pen)
                 Strcpy(namebuf, OBJ_DESCR(objects[new_obj->otyp]));
                 wipeout_text(namebuf, (6 + MAXULEV - u.ulevel) / 6, 0);
             } else
-                Sprintf(namebuf, "%s was here!", svp.plname);
+                (void) NHL_SNPRINTF(namebuf, sizeof namebuf,
+                                         "%s was here!", svp.plname);
             You("write \"%s\" and the scroll disappears.", namebuf);
             useup(paper);
         }
@@ -388,7 +391,8 @@ dowrite(struct obj *pen)
    but some descriptions refer to composition and "the book turns vellum"
    looks funny, so we want to insert "into " prior to such descriptions;
    even that's rather iffy, indicating that such descriptions probably
-   ought to be eliminated (especially "cloth"!) */
+   ought to be eliminated (especially "cloth"!);
+   a translation gets the new book as a whole, without an article */
 staticfn char *
 new_book_description(int booktype, char *outbuf)
 {
@@ -404,9 +408,16 @@ new_book_description(int booktype, char *outbuf)
 #endif /*0*/
         0
     };
-    const char *descr, *const *comp_p;
+    char key[QBUFSZ];
+    const char *descr, *book, *const *comp_p;
 
     descr = OBJ_DESCR(objects[booktype]);
+    Snprintf(key, sizeof key, "%s spellbook", descr);
+    book = key;
+    if (book != key) {
+        Strcpy(outbuf, book);
+        return outbuf;
+    }
     for (comp_p = compositions; *comp_p; ++comp_p)
         if (!strcmpi(descr, *comp_p))
             break;

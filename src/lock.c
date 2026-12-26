@@ -616,9 +616,14 @@ pick_lock(
                 return PICKLOCK_LEARNED_SOMETHING;
             }
 
-            Sprintf(qbuf,(door->doormask & D_LOCKED) ? "Unlock it%s%s?" : "Lock it%s%s?",
-                    autounlock ? " with " : "",
-                    autounlock ? yname(pick) : "");
+            if (autounlock)
+                Sprintf(qbuf, (door->doormask & D_LOCKED)
+                                  ? "Unlock it with %s?"
+                                  : "Lock it with %s?",
+                        yname(pick));
+            else
+                Strcpy(qbuf, (door->doormask & D_LOCKED) ? "Unlock it?"
+                                                         : "Lock it?");
             c = ynq(qbuf);
             if (c != 'y')
                 return PICKLOCK_DID_NOTHING;

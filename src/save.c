@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 
 #ifndef NO_SIGNAL
 #include <signal.h>
@@ -61,7 +62,7 @@ dosave(void)
 
             /* make sure they see the Saving message */
             display_nhwindow(WIN_MESSAGE, TRUE);
-            exit_nhwindows("Be seeing you...");
+            exit_nhwindows(NHL_("Be seeing you..."));
             nh_terminate(EXIT_SUCCESS);
         } else
             docrt();

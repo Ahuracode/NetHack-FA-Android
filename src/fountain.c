@@ -16,7 +16,8 @@ staticfn boolean watchman_warn_fountain(struct monst *) NONNULLARG1;
 DISABLE_WARNING_FORMAT_NONLITERAL
 
 /* used when trying to dip in or drink from fountain or sink or pool while
-   levitating above it, or when trying to move downwards in that state */
+   levitating above it, or when trying to move downwards in that state;
+   'what' is shown as it is, so the caller has looked it up */
 void
 floating_above(const char *what)
 {

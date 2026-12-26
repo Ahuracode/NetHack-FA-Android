@@ -866,13 +866,13 @@ cprefx(int pm)
 void
 fix_petrification(void)
 {
-    char buf[BUFSZ];
+    const char *msg = "You feel limber!";
 
     if (Hallucination)
-        Sprintf(buf,ACURR(A_CHA) > 15 ? "What a pity--you just ruined a future piece of fine art!" : "What a pity--you just ruined a future piece of art!");
-    else
-        Strcpy(buf, "You feel limber!");
-    make_stoned(0L, buf, 0, (char *) 0);
+        msg = (ACURR(A_CHA) > 15)
+              ? "What a pity--you just ruined a future piece of fine art!"
+              : "What a pity--you just ruined a future piece of art!";
+    make_stoned(0L, msg, 0, (char *) 0);
 }
 
 /*
@@ -1203,7 +1203,7 @@ cpostfx(int pm)
                 dismount_steed(DISMOUNT_FELL);
             nomul(-tmp);
             gm.multi_reason = "pretending to be a pile of gold";
-            Sprintf(buf,
+            NHL_SNPRINTF(buf, sizeof buf,
                     Hallucination
                        ? "You suddenly dread being peeled and mimic %s again!"
                        : "You now prefer mimicking %s again.",
@@ -1850,6 +1850,8 @@ rottenfood(struct obj *obj)
     return 0;
 }
 
+DISABLE_WARNING_FORMAT_NONLITERAL
+
 /* called when a corpse is selected as food */
 staticfn int
 eatcorpse(struct obj *otmp)
@@ -1996,13 +1998,15 @@ eatcorpse(struct obj *otmp)
         int idx = vegetarian(&mons[mnum]) ? 0 : rn2(SIZE(palatable_msgs));
         const char *palat_msg = palatable_msgs[idx];
         boolean use_is = (Hallucination || (palatable && *palat_msg == 'I'));
+        char fmt[QBUFSZ];
 
         if (!strncmpi(pmxnam, "the ", 4))
             pmxnam += 4;
-        pline("%s%s %s %s%c",
+        /* "This %s tastes okay.": only the name of the corpse is left out,
+           so that what gets looked up for a translation is a sentence */
+        Sprintf(fmt, "%s%%s %s %s%c",
               type_is_pname(&mons[mnum])
                  ? "" : the_unique_pm(&mons[mnum]) ? "The " : "This ",
-              pmxnam,
               use_is ? "is" : "tastes",
                   /* tiger reference is to TV ads for "Frosted Flakes",
                      breakfast cereal targeted at kids by "Tony the tiger" */
@@ -2012,10 +2016,13 @@ eatcorpse(struct obj *otmp)
               : (yummy ? "delicious" : palatable ?
                  &palat_msg[1] : "terrible"),
               (yummy || !palatable) ? '!' : '.');
+        pline(fmt, pmxnam);
     }
 
     return retcode;
 }
+
+RESTORE_WARNING_FORMAT_NONLITERAL
 
 /* called as you start to eat */
 staticfn void
@@ -2616,6 +2623,8 @@ leather_cover(struct obj *otmp)
 }
 #endif
 
+DISABLE_WARNING_FORMAT_NONLITERAL
+
 /*
  * return 0 if the food was not dangerous.
  * return 1 if the food was dangerous and you chose to stop.
@@ -2628,15 +2637,16 @@ edibility_prompts(struct obj *otmp)
      * ability to detect food that is unfit for consumption
      * or dangerous and avoid it.
      */
-    char buf[BUFSZ], foodsmell[BUFSZ],
-         it_or_they[QBUFSZ];
+    char buf[BUFSZ], foodsmell[BUFSZ];
+    const char *fmt = (char *) 0;
     /* 5.0: decaying globs don't become tainted anymore; in 3.6, they did */
-    boolean cadaver = (otmp->otyp == CORPSE), stoneorslime = FALSE;
+    boolean cadaver = (otmp->otyp == CORPSE), stoneorslime = FALSE,
+            one = (otmp->quan == 1L);
     int material = objects[otmp->otyp].oc_material, mnum = otmp->corpsenm;
     long rotted = 0L;
 
+    /* even without a question: xname() has the hero take note of the item */
     Strcpy(foodsmell, Tobjnam(otmp, "smell"));
-    Strcpy(it_or_they, (otmp->quan == 1L) ? "it" : "they");
 
     if (cadaver || otmp->otyp == EGG || otmp->otyp == TIN
         || otmp->otyp == GLOB_OF_GREEN_SLIME) {
@@ -2666,43 +2676,46 @@ edibility_prompts(struct obj *otmp)
      * These problems with food should be checked in
      * order from most detrimental to least detrimental.
      */
-    buf[0] = '\0';
     if (cadaver && rotted > 5L && !Sick_resistance) {
         /* Tainted meat */
-        Snprintf(buf, sizeof buf, "%s like %s could be tainted!",
-                 foodsmell, it_or_they);
+        fmt = one ? "%s like it could be tainted!  Eat it anyway?"
+                  : "%s like they could be tainted!  Eat one anyway?";
     } else if (stoneorslime) {
-        Snprintf(buf, sizeof buf,
-                 "%s like %s could be something very dangerous!",
-                 foodsmell, it_or_they);
+        fmt = one ? "%s like it could be something very dangerous!"
+                    "  Eat it anyway?"
+                  : "%s like they could be something very dangerous!"
+                    "  Eat one anyway?";
     } else if (cadaver && rotted > 5L && Sick_resistance) {
         /* Tainted meat with Sick_resistance (testing for that is
            redundant; we don't get this far for !Sick_resistance)
            needs to be done now even though there is no danger because
            it can't match after the rotten (cadaver && rotted > 3) test */
-        Snprintf(buf, sizeof buf, "%s like %s could be tainted.",
-                 foodsmell, it_or_they);
+        fmt = one ? "%s like it could be tainted.  Eat it anyway?"
+                  : "%s like they could be tainted.  Eat one anyway?";
     } else if (otmp->orotten || (cadaver && rotted > 3L)) {
         /* Rotten */
-        Snprintf(buf, sizeof buf, "%s like %s could be rotten!",
-                 foodsmell, it_or_they);
+        fmt = one ? "%s like it could be rotten!  Eat it anyway?"
+                  : "%s like they could be rotten!  Eat one anyway?";
     } else if (cadaver && poisonous(&mons[mnum]) && !Poison_resistance) {
         /* poisonous */
-        Snprintf(buf, sizeof buf, "%s like %s might be poisonous!",
-                 foodsmell, it_or_they);
+        fmt = one ? "%s like it might be poisonous!  Eat it anyway?"
+                  : "%s like they might be poisonous!  Eat one anyway?";
     } else if (otmp->otyp == APPLE && otmp->cursed && !Sleep_resistance) {
         /* causes sleep, for long enough to be dangerous */
-        Snprintf(buf, sizeof buf, "%s like %s might have been poisoned.",
-                 foodsmell, it_or_they);
+        fmt = one ? "%s like it might have been poisoned.  Eat it anyway?"
+                  : "%s like they might have been poisoned."
+                    "  Eat one anyway?";
     } else if (cadaver && !vegetarian(&mons[mnum])
                && !u.uconduct.unvegetarian && Role_if(PM_MONK)) {
-        Snprintf(buf, sizeof buf, "%s unhealthy.", foodsmell);
+        fmt = one ? "%s unhealthy.  Eat it anyway?"
+                  : "%s unhealthy.  Eat one anyway?";
     } else if (cadaver && acidic(&mons[mnum]) && !Acid_resistance) {
-        Snprintf(buf, sizeof buf, "%s rather acidic.", foodsmell);
+        fmt = one ? "%s rather acidic.  Eat it anyway?"
+                  : "%s rather acidic.  Eat one anyway?";
     } else if (Upolyd && u.umonnum == PM_RUST_MONSTER && is_metallic(otmp)
                && otmp->oerodeproof) {
-        Snprintf(buf, sizeof buf, "%s disgusting to you right now.",
-                 foodsmell);
+        fmt = one ? "%s disgusting to you right now.  Eat it anyway?"
+                  : "%s disgusting to you right now.  Eat one anyway?";
 
     /*
      * Breaks conduct, but otherwise safe.
@@ -2711,22 +2724,24 @@ edibility_prompts(struct obj *otmp)
                && ((material == LEATHER || material == BONE
                     || material == DRAGON_HIDE || material == WAX)
                    || (cadaver && !vegan(&mons[mnum])))) {
-        Snprintf(buf, sizeof buf, "%s foul and unfamiliar to you.",
-                 foodsmell);
+        fmt = one ? "%s foul and unfamiliar to you.  Eat it anyway?"
+                  : "%s foul and unfamiliar to you.  Eat one anyway?";
     } else if (!u.uconduct.unvegetarian
                && ((material == LEATHER || material == BONE
                     || material == DRAGON_HIDE)
                    || (cadaver && !vegetarian(&mons[mnum])))) {
-        Snprintf(buf, sizeof buf, "%s unfamiliar to you.", foodsmell);
+        fmt = one ? "%s unfamiliar to you.  Eat it anyway?"
+                  : "%s unfamiliar to you.  Eat one anyway?";
     }
 
-    if (*buf) {
-        Snprintf(eos(buf), sizeof buf - strlen(buf), "  Eat %s anyway?",
-                 (otmp->quan == 1L) ? "it" : "one");
+    if (fmt) {
+        NHL_SNPRINTF(buf, sizeof buf, fmt, foodsmell);
         return (yn_function(buf, ynchars, 'n', TRUE) == 'n') ? 1 : 2;
     }
     return 0;
 }
+
+RESTORE_WARNING_FORMAT_NONLITERAL
 
 staticfn int
 doeat_nonfood(struct obj *otmp)
@@ -3605,16 +3620,23 @@ floorfood(
             /* If not already stuck in the trap, perhaps there should
                be a chance to becoming trapped?  Probably not, because
                then the trap would just get eaten on the _next_ turn... */
-            Sprintf(qbuf,u_in_beartrap ? "There is a bear trap here (holding you); eat it?" : "There is a bear trap here (armed); eat it?");
-            if ((c = yn_function(qbuf, ynqchars, 'n', TRUE)) == 'y') {
+            c = yn_function(u_in_beartrap
+                               ? "There is a bear trap here (holding you);"
+                                 " eat it?"
+                               : "There is a bear trap here (armed); eat it?",
+                            ynqchars, 'n', TRUE);
+            if (c == 'y') {
                 struct obj *beartrap;
 
                 deltrap(ttmp);
                 if (u_in_beartrap)
                     reset_utrap(TRUE);
                 beartrap = mksobj(BEARTRAP, TRUE, FALSE);
-                Sprintf(qbuf,u_in_beartrap ? "You only manage to free yourself from the bear trap." : "You only manage to disarm the bear trap.");
-                if (check_capacity(qbuf) && beartrap) {
+                if (check_capacity(u_in_beartrap
+                        ? "You only manage to free yourself from the bear"
+                          " trap."
+                        : "You only manage to disarm the bear trap.")
+                    && beartrap) {
                     obj_extract_self(beartrap);
                     dropy(beartrap);           /* put it on the floor */
                     return (struct obj *) 0;
@@ -3630,18 +3652,21 @@ floorfood(
             boolean nodig = (levl[u.ux][u.uy].wall_info & W_NONDIGGABLE) != 0;
 
             c = 'n';
-            Strcpy(qbuf, "There are iron bars here");
             if (nodig || u.uhunger > 1500) {
-                pline("%s but you %s eat them.", qbuf,
-                      nodig ? "cannot" : "are too full to");
+                pline(nodig ? "There are iron bars here but you cannot eat"
+                              " them."
+                            : "There are iron bars here but you are too full"
+                              " to eat them.");
             } else {
-                Strcat(qbuf, (!svc.context.digging.chew
-                              || !u_at(svc.context.digging.pos.x,
-                                       svc.context.digging.pos.y)
-                              || !on_level(&svc.context.digging.level, &u.uz))
-                              ? "; eat them?"
-                              : "; resume eating them?");
-                c = yn_function(qbuf, ynqchars, 'n', TRUE);
+                c = yn_function((!svc.context.digging.chew
+                                 || !u_at(svc.context.digging.pos.x,
+                                          svc.context.digging.pos.y)
+                                 || !on_level(&svc.context.digging.level,
+                                              &u.uz))
+                                ? "There are iron bars here; eat them?"
+                                : "There are iron bars here; resume eating "
+                                  "them?",
+                                ynqchars, 'n', TRUE);
             }
             if (c == 'y')
                 return &hands_obj;
@@ -3652,10 +3677,11 @@ floorfood(
         if (uptr != &mons[PM_RUST_MONSTER]
             && (gold = g_at(u.ux, u.uy)) != 0) {
             if (gold->quan == 1L)
-                Sprintf(qbuf, "There is 1 gold piece here; eat it?");
+                Strcpy(qbuf, "There is 1 gold piece here; eat it?");
             else
-                Sprintf(qbuf, "There are %ld gold pieces here; eat them?",
-                        gold->quan);
+                NHL_SNPRINTF(qbuf, sizeof qbuf,
+                                  "There are %ld gold pieces here; eat them?",
+                                  gold->quan);
             if ((c = yn_function(qbuf, ynqchars, 'n', TRUE)) == 'y') {
                 return gold;
             } else if (c == 'q') {

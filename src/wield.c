@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 
 /* KMH -- Differences between the three weapon slots.
  *
@@ -78,8 +79,8 @@ staticfn void finish_splitting(struct obj *);
      : is_weptool(obj))
 
 static const char
-    are_no_longer_twoweap[] = "are no longer using two weapons at once",
-    can_no_longer_twoweap[] = "can no longer wield two weapons at once";
+    are_no_longer_twoweap[] = "are no longer using two weapons at once.",
+    can_no_longer_twoweap[] = "can no longer wield two weapons at once.";
 
 /*** Functions that place a given item in a slot ***/
 /* Proper usage includes:
@@ -200,12 +201,28 @@ ready_weapon(struct obj *wep)
                 tmp = thestr;
             else
                 tmp = "";
-            pline("%s%s %s to your %s%s!", tmp, aobjnam(wep, "weld"),
-                  (wep->quan == 1L) ? "itself" : "themselves", /* a3 */
-                  bimanual(wep) ? "" :
-                      (URIGHTY ? "dominant right " : "dominant left "),
-                  bimanual(wep) ? (const char *) makeplural(body_part(HAND))
-                                : body_part(HAND));
+            if (wep->quan == 1L) {
+                /* whole sentences for a translation */
+                if (bimanual(wep))
+                    pline("%s itself to your %s!", Tobjnam(wep, "weld"),
+                          (const char *) makeplural(body_part(HAND)));
+                else if (URIGHTY)
+                    pline("%s itself to your dominant right %s!",
+                          Tobjnam(wep, "weld"), body_part(HAND));
+                else
+                    pline("%s itself to your dominant left %s!",
+                          Tobjnam(wep, "weld"), body_part(HAND));
+            } else {
+                /* a stack keeps the count, which Tobjnam() leaves out, so
+                   this sentence stays composed */
+                pline("%s%s themselves to your %s%s!", tmp,
+                      aobjnam(wep, "weld"),
+                      bimanual(wep) ? "" :
+                          (URIGHTY ? "dominant right " : "dominant left "),
+                      bimanual(wep)
+                          ? (const char *) makeplural(body_part(HAND))
+                          : body_part(HAND));
+            }
             set_bknown(wep, 1);
         } else {
             /* The message must be printed before setuwep (since
@@ -232,9 +249,9 @@ ready_weapon(struct obj *wep)
             /* skip this message if we already got "empty handed" one above;
                also, Null is not safe for neither TWOWEAPOK() or bimanual() */
             if (uwep)
-                You("%s.", ((TWOWEAPOK(uwep) && !bimanual(uwep))
-                            ? are_no_longer_twoweap
-                            : can_no_longer_twoweap));
+                You1((TWOWEAPOK(uwep) && !bimanual(uwep))
+                     ? are_no_longer_twoweap
+                     : can_no_longer_twoweap);
         }
 
         /* KMH -- Talking artifacts are finally implemented */
@@ -432,9 +449,9 @@ dowield(void)
         }
         /* require confirmation to wield the quivered weapon */
         if (ynq(qbuf) != 'y') {
-            (void) Shk_Your(qbuf, uquiver); /* replace qbuf[] contents */
-            pline("%s%s %s readied.", qbuf,
-                  simpleonames(uquiver), otense(uquiver, "remain"));
+            pline(is_plural(uquiver) ? "%s remain readied."
+                                     : "%s remains readied.",
+                  upstart(owned_name(uquiver, simpleonames(uquiver))));
             return ECMD_OK;
         }
         /* wielding whole readied stack, so no longer quivered */
@@ -597,9 +614,9 @@ doquiver_core(const char *verb) /* "ready" or "fire" */
         }
         /* require confirmation to ready the main weapon */
         if (ynq(qbuf) != 'y') {
-            (void) Shk_Your(qbuf, uwep); /* replace qbuf[] contents */
-            pline("%s%s %s wielded.", qbuf,
-                  simpleonames(uwep), otense(uwep, "remain"));
+            pline(is_plural(uwep) ? "%s remain wielded."
+                                  : "%s remains wielded.",
+                  upstart(owned_name(uwep, simpleonames(uwep))));
             return ECMD_OK;
         }
         /* quivering main weapon, so no longer wielding it */
@@ -633,10 +650,12 @@ doquiver_core(const char *verb) /* "ready" or "fire" */
         }
         /* require confirmation to ready the alternate weapon */
         if (ynq(qbuf) != 'y') {
-            (void) Shk_Your(qbuf, uswapwep); /* replace qbuf[] contents */
-            pline("%s%s %s %s.", qbuf,
-                  simpleonames(uswapwep), otense(uswapwep, "remain"),
-                  u.twoweap ? "wielded" : "as secondary weapon");
+            pline(is_plural(uswapwep)
+                      ? (u.twoweap ? "%s remain wielded."
+                                   : "%s remain as secondary weapon.")
+                      : (u.twoweap ? "%s remains wielded."
+                                   : "%s remains as secondary weapon."),
+                  upstart(owned_name(uswapwep, simpleonames(uswapwep))));
             return ECMD_OK;
         }
         /* quivering alternate weapon, so no more uswapwep */
@@ -667,7 +686,7 @@ doquiver_core(const char *verb) /* "ready" or "fire" */
         You("are now %s.", empty_handed());
         res = 1;
     } else if (was_twoweap && !u.twoweap) {
-        You("%s.", are_no_longer_twoweap);
+        You1(are_no_longer_twoweap);
         res = 1;
     }
     return res ? ECMD_TIME : ECMD_OK;
@@ -901,7 +920,7 @@ void
 untwoweapon(void)
 {
     if (u.twoweap) {
-        You("%s.", can_no_longer_twoweap);
+        You1(can_no_longer_twoweap);
         set_twoweap(FALSE); /* u.twoweap = FALSE */
         update_inventory();
     }
@@ -922,18 +941,23 @@ chwepon(struct obj *otmp, int amount)
 
         if (amount >= 0 && uwep && will_weld(uwep)) { /* cursed tin opener */
             if (!Blind) {
-                Sprintf(buf, "%s with %s aura.",
-                        Yobjnam2(uwep, "glow"), an(hcolor(NH_AMBER)));
+                (void) NHL_SNPRINTF(buf, sizeof buf, "%s with %s aura.",
+                                         Yobjnam2(uwep, "glow"),
+                                         an(hcolor(NH_AMBER)));
                 uwep->bknown = !Hallucination; /* ok to bypass set_bknown() */
             } else {
                 /* cursed tin opener is wielded in right hand */
-                Sprintf(buf, "Your right %s tingles.", body_part(HAND));
+                (void) NHL_SNPRINTF(buf, sizeof buf,
+                                         "Your right %s tingles.",
+                                         body_part(HAND));
             }
             uncurse(uwep);
             update_inventory();
         } else {
-            Sprintf(buf, "Your %s %s.", makeplural(body_part(HAND)),
-                    (amount >= 0) ? "twitch" : "itch");
+            (void) NHL_SNPRINTF(buf, sizeof buf,
+                                     (amount >= 0) ? "Your %s twitch."
+                                                   : "Your %s itch.",
+                                     makeplural(body_part(HAND)));
         }
         strange_feeling(otmp, buf); /* pline()+docall()+useup() */
         exercise(A_DEX, (boolean) (amount >= 0));
@@ -998,7 +1022,8 @@ chwepon(struct obj *otmp, int amount)
                   Yobjnam2(uwep, "violently glow"), color,
                   otense(uwep, "evaporate"));
         else
-            pline("%s.", Yobjnam2(uwep, "evaporate"));
+            pline(is_plural(uwep) ? "%s evaporate." : "%s evaporates.",
+                  Yobjnam2(uwep, (char *) 0));
 
         useupall(uwep); /* let all of them disappear */
         return 1;

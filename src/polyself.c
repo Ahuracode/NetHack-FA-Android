@@ -681,8 +681,9 @@ polyself(int psflags)
                     mntmp = gy.youmonst.cham;
             }
             if (controllable_poly) {
-                Sprintf(buf, "Become %s?",
-                        an(pmname(&mons[mntmp], gvariant)));
+                (void) NHL_SNPRINTF(buf, sizeof buf, "Become %s?",
+                                         an(pmname(&mons[mntmp],
+                                                         gvariant)));
                 if (y_n(buf) != 'y')
                     return;
             }
@@ -1305,8 +1306,8 @@ staticfn void
 drop_weapon(int alone)
 {
     struct obj *otmp;
-    const char *what, *which, *whichtoo;
-    boolean candropwep, candropswapwep, updateinv = TRUE;
+    const char *which, *whichtoo;
+    boolean candropwep, candropswapwep, updateinv = TRUE, corpse;
 
     if (uwep) {
         /* !alone check below is currently superfluous but in the
@@ -1317,7 +1318,6 @@ drop_weapon(int alone)
             candropwep = canletgo(uwep, "");
             candropswapwep = !u.twoweap || canletgo(uswapwep, "");
             if (alone) {
-                what = (candropwep && candropswapwep) ? "drop" : "release";
                 which = is_sword(uwep) ? "sword" : weapon_descr(uwep);
                 if (u.twoweap) {
                     whichtoo =
@@ -1325,11 +1325,16 @@ drop_weapon(int alone)
                     if (strcmp(which, whichtoo))
                         which = "weapon";
                 }
+                corpse = !strncmp(which, "corpse", 6);
                 if (uwep->quan != 1L || u.twoweap)
                     which = makeplural(which);
 
-                You("find you must %s %s %s!", what,
-                    the_your[!!strncmp(which, "corpse", 6)], which);
+                if (candropwep && candropswapwep)
+                    You(corpse ? "find you must drop the %s!"
+                               : "find you must drop your %s!", which);
+                else
+                    You(corpse ? "find you must release the %s!"
+                               : "find you must release your %s!", which);
             }
             /* if either uwep or wielded uswapwep is flagged as 'in_use'
                then don't drop it or explicitly update inventory; leave

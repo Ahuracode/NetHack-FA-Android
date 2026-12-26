@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 
 staticfn boolean clear_fcorr(struct monst *, boolean) NONNULLARG1;
 staticfn void blackout(coordxy, coordxy);
@@ -426,7 +427,6 @@ invault(void)
            otherwise the hero wouldn't be able to push one to follow the
            guard out of the vault because that guard would be in its way */
         if ((otmp = sobj_at(BOULDER, guard->mx, guard->my)) != 0) {
-            void (*func)(const char *, ...) PRINTF_F_PTR(1, 2);
             const char *bname = simpleonames(otmp);
             int bcnt = 0;
 
@@ -435,10 +435,12 @@ invault(void)
                 fracture_rock(otmp);
                 otmp = sobj_at(BOULDER, guard->mx, guard->my);
             } while (otmp);
+            bname = (bcnt == 1) ? an(bname) : makeplural(bname);
             /* You_hear() will handle Deaf/!Deaf */
-            func = !Blind ? You_see : You_hear;
-            (*func)("%s shatter.",
-                    (bcnt == 1) ? an(bname) : makeplural(bname));
+            if (!Blind)
+                You_see("%s shatter.", bname);
+            else
+                You_hear("%s shatter.", bname);
         }
         spotted = canspotmon(guard);
         if (spotted) {
@@ -1224,9 +1226,11 @@ paygd(boolean silently)
             pline("%s remits your gold to the vault.", Monnam(grd));
         gdx = svr.rooms[EGD(grd)->vroom].lx + rn2(2);
         gdy = svr.rooms[EGD(grd)->vroom].ly + rn2(2);
-        Sprintf(buf, "To Croesus: here's the gold recovered from %s the %s.",
-                svp.plname,
-                pmname(&mons[u.umonster], flags.female ? FEMALE : MALE));
+        (void) NHL_SNPRINTF(buf, sizeof buf,
+                  "To Croesus: here's the gold recovered from %s the %s.",
+                  svp.plname,
+                  pmname(&mons[u.umonster],
+                               flags.female ? FEMALE : MALE));
         make_grave(gdx, gdy, buf);
     }
     for (coins = gi.invent; coins; coins = nextcoins) {
