@@ -3,6 +3,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "nhl10n.h"
 
 staticfn boolean throne_mon_sound(struct monst *);
 staticfn boolean beehive_mon_sound(struct monst *);
@@ -412,7 +413,8 @@ growl(struct monst *mtmp)
         growl_verb = growl_sound(mtmp);
     if (growl_verb) {
         if (canseemon(mtmp) || !Deaf) {
-            pline("%s %s!", Monnam(mtmp), vtense((char *) 0, growl_verb));
+            pline("%s %s!", Monnam(mtmp),
+                  NHL_(vtense((char *) 0, growl_verb)));
             iflags.last_msg = PLNMSG_GROWL;
             if (svc.context.run)
                 nomul(0);
@@ -463,7 +465,8 @@ yelp(struct monst *mtmp)
         }
     if (yelp_verb) {
         Soundeffect(se, 70);  /* Soundeffect() handles Deaf or not Deaf */
-        pline("%s %s!", Monnam(mtmp), vtense((char *) 0, yelp_verb));
+        pline("%s %s!", Monnam(mtmp),
+              NHL_(vtense((char *) 0, yelp_verb)));
         if (svc.context.run)
             nomul(0);
         wake_nearto(mtmp->mx, mtmp->my, mtmp->data->mlevel * 12);
@@ -1216,7 +1219,7 @@ domonnoise(struct monst *mtmp)
     } /* switch */
 
     if (pline_msg) {
-        pline("%s %s", Monnam(mtmp), pline_msg);
+        pline("%s %s", Monnam(mtmp), NHL_(pline_msg));
     } else if (mtmp->mcan && verbl_msg_mcan) {
         SetVoice(mtmp, 0, 80, 0);
         verbalize1(verbl_msg_mcan);

@@ -4285,7 +4285,7 @@ help_dir(
         if (!prefixhandling) {
             int selfi = gc.Cmd.num_pad ? NHKF_GETDIR_SELF2 : NHKF_GETDIR_SELF;
 
-            Sprintf(buf,   "       %4s  direct at yourself",
+            Sprintf(buf, NHL_FMT("       %4s  direct at yourself"),
                     visctrl(gc.Cmd.spkeys[selfi]));
             putstr(win, 0, buf);
         }

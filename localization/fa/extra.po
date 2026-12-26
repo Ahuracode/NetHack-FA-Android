@@ -3179,3 +3179,38 @@ msgstr "ماغ می‌کشد"
 
 msgid "screams"
 msgstr "جیغ می‌کشد"
+
+msgid "quivers"
+msgstr "می‌لرزد"
+
+msgid "howls"
+msgstr "زوزه می‌کشد"
+
+msgid "Character rerolling was not enabled."
+msgstr "امکان بازسازی شخصیت فعال نبود."
+
+msgid "Your character was not rerolled."
+msgstr "شخصیت تو بازسازی نشد."
+
+msgid "You had both energy points (spell power)."
+msgstr "تو امتیازهای انرژی (توان افسون) داشتی."
+
+#, c-format
+msgid "You weren't hungry <%d>."
+msgstr "تو گرسنه نبودی <%d>."
+
+#, c-format
+msgid "You were unencumbered <-%d>."
+msgstr "تو بار اضافی نداشتی <-%d>."
+
+#, c-format
+msgid "You were lucky (%d)."
+msgstr "تو دارای بخت بودی (%d)."
+
+#, c-format
+msgid "You were burdened <%d>; movement was slightly slowed."
+msgstr "تو زیر بار سنگین بودی <%d>؛ حرکتت کمی کُند شده بود."
+
+#, c-format
+msgid "You are burdened <%d>; movement is slightly slowed."
+msgstr "تو زیر بار سنگین هستی <%d>؛ حرکتت کمی کُند شده است."
