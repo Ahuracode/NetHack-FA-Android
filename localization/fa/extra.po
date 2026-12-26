@@ -3214,3 +3214,4966 @@ msgstr "تو زیر بار سنگین بودی <%d>؛ حرکتت کمی کُند
 #, c-format
 msgid "You are burdened <%d>; movement is slightly slowed."
 msgstr "تو زیر بار سنگین هستی <%d>؛ حرکتت کمی کُند شده است."
+
+#, c-format
+msgid "This %s tastes okay."
+msgstr "این %s طعم بدی ندارد."
+
+#, c-format
+msgid "This %s is stringy."
+msgstr "این %s رشته‌رشته است."
+
+#, c-format
+msgid "This %s is gamey."
+msgstr "این %s طعم گوشت شکار می‌دهد."
+
+#, c-format
+msgid "This %s is fatty."
+msgstr "این %s چرب است."
+
+#, c-format
+msgid "This %s is tough."
+msgstr "این %s سفت است."
+
+#, c-format
+msgid "This %s tastes terrible!"
+msgstr "این %1$s مزهٔ افتضاحی دارد!"
+
+#, c-format
+msgid "This %s tastes delicious!"
+msgstr "این %1$s مزهٔ خیلی خوبی می‌دهد!"
+
+#, c-format
+msgid "This %s is gr-r-reat!"
+msgstr "این %1$s فوق‌العاده است!"
+
+#, c-format
+msgid "This %s is copacetic."
+msgstr "این %1$s ردیف است."
+
+#, c-format
+msgid "The %s tastes okay."
+msgstr "این %1$s مزه‌اش بد نیست."
+
+#, c-format
+msgid "The %s is stringy."
+msgstr "این %1$s رشته‌رشته و کش‌سانه."
+
+#, c-format
+msgid "The %s is gamey."
+msgstr "این %1$s مزهٔ گوشت شکار می‌دهد."
+
+#, c-format
+msgid "The %s is fatty."
+msgstr "این %1$s چرب است."
+
+#, c-format
+msgid "The %s is tough."
+msgstr "این %1$s سفت و لاستیکی است."
+
+#, c-format
+msgid "The %s tastes terrible!"
+msgstr "این %1$s مزهٔ افتضاحی دارد!"
+
+#, c-format
+msgid "The %s tastes delicious!"
+msgstr "این %1$s مزهٔ خیلی خوبی می‌دهد!"
+
+#, c-format
+msgid "The %s is delicious!"
+msgstr "این %1$s خوشمزه است!"
+
+#, c-format
+msgid "The %s is gr-r-reat!"
+msgstr "این %1$s فوق‌العاده است!"
+
+#, c-format
+msgid "The %s is gnarly!"
+msgstr "این %1$s محشره!"
+
+#, c-format
+msgid "The %s is copacetic."
+msgstr "این %1$s ردیف است."
+
+#, c-format
+msgid "The %s is grody!"
+msgstr "این %1$s تهوع‌آوره!"
+
+#, c-format
+msgid "%s tastes okay."
+msgstr "%1$s مزه‌اش بد نیست."
+
+#, c-format
+msgid "%s is stringy."
+msgstr "%1$s رشته‌رشته و کش‌سانه."
+
+#, c-format
+msgid "%s is gamey."
+msgstr "%1$s مزهٔ گوشت شکار می‌دهد."
+
+#, c-format
+msgid "%s is fatty."
+msgstr "%1$s چرب است."
+
+#, c-format
+msgid "%s is tough."
+msgstr "%1$s سفت و لاستیکی است."
+
+#, c-format
+msgid "%s tastes terrible!"
+msgstr "%1$s مزهٔ افتضاحی دارد!"
+
+#, c-format
+msgid "%s tastes delicious!"
+msgstr "%1$s مزهٔ خیلی خوبی می‌دهد!"
+
+#, c-format
+msgid "%s is gr-r-reat!"
+msgstr "%1$s فوق‌العاده است!"
+
+#, c-format
+msgid "%s is gnarly!"
+msgstr "%1$s محشره!"
+
+#, c-format
+msgid "%s is copacetic."
+msgstr "%1$s ردیف است."
+
+#, c-format
+msgid "%s is grody!"
+msgstr "%1$s تهوع‌آوره!"
+
+#, c-format
+msgid "The leash won't fit onto your %s tail."
+msgstr "قلاده دور دم %1$s تو جا نمی‌شود."
+
+#, c-format
+msgid "The leash won't fit onto %s tail."
+msgstr "قلاده دور دم %1$s جا نمی‌شود."
+
+#, c-format
+msgid "%s are too far away to see %s in the dark."
+msgstr "%1$s خیلی دور است که بتواند %2$s را در تاریکی ببیند."
+
+#, c-format
+msgid "%s is too far away to see %s in the dark."
+msgstr "%1$s خیلی دور است که بتواند %2$s را در تاریکی ببیند."
+
+#, c-format
+msgid "%s admire %s in your %s."
+msgstr "%1$s %2$s را در %3$s تو تحسین می‌کنند."
+
+#, c-format
+msgid "%s admires %s in your %s."
+msgstr "%1$s %2$s را در %3$s تو تحسین می‌کند."
+
+#, c-format
+msgid "%s candles' flames are extinguished."
+msgstr "شعله‌های شمع‌های %1$s خاموش می‌شوند."
+
+#, c-format
+msgid "%s candle's flame is extinguished."
+msgstr "شعلهٔ شمع %1$s خاموش می‌شود."
+
+#, c-format
+msgid "%s candelabrum's candles' flames are extinguished."
+msgstr "شعله‌های شمع‌های شمعدان %1$s خاموش می‌شوند."
+
+#, c-format
+msgid "%s candelabrum's candle's flame is extinguished."
+msgstr "شعلهٔ شمع شمعدان %1$s خاموش می‌شود."
+
+#, c-format
+msgid "%s is now on."
+msgstr "%1$s حالا روشن شد."
+
+#, c-format
+msgid "%s is now off."
+msgstr "%1$s حالا خاموش شد."
+
+#, c-format
+msgid "You light %s."
+msgstr "%1$s را روشن می‌کنی."
+
+#, c-format
+msgid "You light %s.  It gives off a dim light."
+msgstr "%1$s را روشن می‌کنی. نور ضعیفی از خود ساطع می‌کند."
+
+#, c-format
+msgid "You sense a figurine transform into %s%s!"
+msgstr "حس می‌کنی که یک مجسمه به %1$s%2$s تبدیل می‌شود!"
+
+#, c-format
+msgid "You see %s %s out of %s pack%s!"
+msgstr "می‌بینی که %1$s %2$s از کوله‌پشتی %3$s%4$s بیرون می‌آید!"
+
+#, c-format
+msgid "You dream that you see %s %s out of %s pack%s!"
+msgstr "خواب می‌بینی که %1$s %2$s از کوله‌پشتی %3$s%4$s بیرون می‌آید!"
+
+#, c-format
+msgid "You sense %s %s out of %s pack%s!"
+msgstr "حس می‌کنی که %1$s %2$s از کوله‌پشتی %3$s%4$s بیرون می‌آید!"
+
+#, c-format
+msgid "You see %s %s out of empty water%s!"
+msgstr "می‌بینی که %1$s %2$s از آب خالی%3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You dream that you see %s %s out of empty water%s!"
+msgstr "خواب می‌بینی که %1$s %2$s از آب خالی%3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You sense %s %s out of empty water%s!"
+msgstr "حس می‌کنی که %1$s %2$s از آب خالی%3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You see %s %s out of thin air%s!"
+msgstr "می‌بینی که %1$s %2$s از هوای خالی%3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You dream that you see %s %s out of thin air%s!"
+msgstr "خواب می‌بینی که %1$s %2$s از هوای خالی%3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You sense %s %s out of thin air%s!"
+msgstr "حس می‌کنی که %1$s %2$s از هوای خالی%3$s بیرون می‌آید!"
+
+msgid "You make scratch marks on the stones."
+msgstr "روی سنگ‌ها علامت‌های خراش ایجاد می‌کنی."
+
+msgid "You make scratch marks on the stone."
+msgstr "روی سنگ علامت‌های خراش ایجاد می‌کنی."
+
+#, c-format
+msgid "You make %s scratch marks on the stones."
+msgstr "روی سنگ‌ها علامت‌های خراش %1$s ایجاد می‌کنی."
+
+#, c-format
+msgid "You make %s scratch marks on the stone."
+msgstr "روی سنگ علامت‌های خراش %1$s ایجاد می‌کنی."
+
+#, c-format
+msgid "You see %s streaks on the stones."
+msgstr "روی سنگ‌ها رگه‌های %1$s می‌بینی."
+
+#, c-format
+msgid "You dream that you see %s streaks on the stones."
+msgstr "خواب می‌بینی که روی سنگ‌ها رگه‌های %1$s می‌بینی."
+
+#, c-format
+msgid "You sense %s streaks on the stones."
+msgstr "حس می‌کنی که روی سنگ‌ها رگه‌های %1$s وجود دارد."
+
+#, c-format
+msgid "You sense %s streaks on the stone."
+msgstr "حس می‌کنی که روی سنگ رگه‌های %1$s وجود دارد."
+
+#, c-format
+msgid "You begin setting %s."
+msgstr "شروع به کار گذاشتن %1$s می‌کنی."
+
+#, c-format
+msgid "You resume setting %s."
+msgstr "کار گذاشتن %1$s را از سر می‌گیری."
+
+msgid "\"NetHack rumors file closed for renovation.\""
+msgstr "«فایل شایعات NetHack برای بازسازی بسته شده است.»"
+
+msgid "The ball pulls you out of the pit!"
+msgstr "گوی تو را از گودال بیرون می‌کشد!"
+
+msgid "The ball pulls you out of the web!"
+msgstr "گوی تو را از تار عنکبوت بیرون می‌کشد!"
+
+#, c-format
+msgid "The ball pulls you out of the %s!"
+msgstr "گوی تو را از %1$s بیرون می‌کشد!"
+
+msgid "The ball pulls you out of the bear trap!"
+msgstr "گوی تو را از تله خرس بیرون می‌کشد!"
+
+#, c-format
+msgid "Unable to write %s: %s."
+msgstr "نوشتن %1$s ممکن نیست: %2$s."
+
+#, c-format
+msgid "You dream that you see %s, %s."
+msgstr "خواب می‌بینی که %1$s، %2$s را می‌بینی."
+
+#, c-format
+msgid "You detect %d other unseen monsters!"
+msgstr "%d هیولای نادیده دیگر را شناسایی می‌کنی!"
+
+#, c-format
+msgid "You detect %d unseen monsters!"
+msgstr "%d هیولای نادیده را شناسایی می‌کنی!"
+
+#, c-format
+msgid "The %s altar falls into the %s!"
+msgstr "محراب %1$s به درون %2$s سقوط می‌کند!"
+
+msgid "The drawbridge's supporting structures remain intact."
+msgstr "سازه‌های نگهدارنده پل متحرک دست‌نخورده باقی می‌مانند."
+
+msgid "The stairs' supporting structures remain intact."
+msgstr "ساختار نگهدارنده پله‌ها دست‌نخورده باقی می‌ماند."
+
+msgid "The altar's supporting structures remain intact."
+msgstr "ساختار نگهدارنده محراب دست‌نخورده باقی می‌ماند."
+
+msgid "The throne's supporting structures remain intact."
+msgstr "ساختار نگهدارنده تخت پادشاهی دست‌نخورده باقی می‌ماند."
+
+msgid "The fountain's supporting structures remain intact."
+msgstr "ساختار نگهدارنده چشمه دست‌نخورده باقی می‌ماند."
+
+#, c-format
+msgid "What do you want to name %s?"
+msgstr "می‌خواهی نام %s را چه بگذاری؟"
+
+#, c-format
+msgid "You now wield %s in your bare %s."
+msgstr "حالا %s را با %s برهنه‌ات به دست گرفته‌ای."
+
+#, c-format
+msgid "You are wielding %s in your bare %s."
+msgstr "%s را با %s برهنه‌ات به دست داری."
+
+#, c-format
+msgid "Your %s slips from your left %s."
+msgstr "%s تو از %s چپ تو لیز می‌خورد."
+
+#, c-format
+msgid "Your %s slips from your right %s."
+msgstr "%s تو از %s راست تو لیز می‌خورد."
+
+#, c-format
+msgid "Your %s slip from your left %s."
+msgstr "%s تو از %s چپ تو لیز می‌خورند."
+
+#, c-format
+msgid "Your %s slip from your right %s."
+msgstr "%s تو از %s راست تو لیز می‌خورند."
+
+#, c-format
+msgid "Your %s also slips from your left %s."
+msgstr "%s تو همچنین از %s چپ تو لیز می‌خورد."
+
+#, c-format
+msgid "Your %s also slips from your right %s."
+msgstr "%s تو همچنین از %s راست تو لیز می‌خورد."
+
+#, c-format
+msgid "Your %s also slip from your left %s."
+msgstr "%s تو همچنین از %s چپ تو لیز می‌خورند."
+
+#, c-format
+msgid "Your %s also slip from your right %s."
+msgstr "%s تو همچنین از %s راست تو لیز می‌خورند."
+
+#, c-format
+msgid "Your other %s also slips from your left %s."
+msgstr "%s دیگر تو نیز از %s چپ تو لیز می‌خورد."
+
+#, c-format
+msgid "Your other %s also slips from your right %s."
+msgstr "%s دیگر تو نیز از %s راست تو لیز می‌خورد."
+
+#, c-format
+msgid "Your other %s also slip from your left %s."
+msgstr "%s دیگر تو نیز از %s چپ تو لیز می‌خورند."
+
+#, c-format
+msgid "Your other %s also slip from your right %s."
+msgstr "%s دیگر تو نیز از %s راست تو لیز می‌خورند."
+
+#, c-format
+msgid "Your %s slips from your %s."
+msgstr "%s تو از %s تو لیز می‌خورد."
+
+#, c-format
+msgid "Your %s slip from your %s."
+msgstr "%s تو از %s تو لیز می‌خورند."
+
+#, c-format
+msgid "Your %s also slips from your %s."
+msgstr "%s تو همچنین از %s تو لیز می‌خورد."
+
+#, c-format
+msgid "Your %s also slip from your %s."
+msgstr "%s تو همچنین از %s تو لیز می‌خورند."
+
+#, c-format
+msgid "The %s slips from your %s."
+msgstr "%s از %s تو لیز می‌خورد."
+
+#, c-format
+msgid "The %s slip from your %s."
+msgstr "%s از %s تو لیز می‌خورند."
+
+#, c-format
+msgid "The %s also slips from your %s."
+msgstr "%s همچنین از %s تو لیز می‌خورد."
+
+#, c-format
+msgid "The %s also slip from your %s."
+msgstr "%s همچنین از %s تو لیز می‌خورند."
+
+#, c-format
+msgid "You cannot free a weapon %s to remove the ring."
+msgstr "تو نمی‌توانی %s را برای درآوردن انگشتر آزاد کنی."
+
+#, c-format
+msgid "You cannot take off your slippery %s to remove the ring."
+msgstr "تو نمی‌توانی %s لیز خود را برای درآوردن انگشتر از دست درآوری."
+
+#, c-format
+msgid "You cannot take off your %s to remove the ring."
+msgstr "تو نمی‌توانی %s خود را برای درآوردن انگشتر از دست درآوری."
+
+#, c-format
+msgid "You cannot remove your %s to take off %s."
+msgstr "تو نمی‌توانی %1$s خود را برای درآوردن %2$s از تن درآوری."
+
+#, c-format
+msgid "You cannot remove your suit to take off %s."
+msgstr "تو نمی‌توانی لباس خود را برای درآوردن %s از تن درآوری."
+
+#, c-format
+msgid "You cannot release your sword to take off %s."
+msgstr "تو نمی‌توانی شمشیر خود را برای درآوردن %s رها کنی."
+
+#, c-format
+msgid "You cannot release your axe to take off %s."
+msgstr "تو نمی‌توانی تبر خود را برای درآوردن %s رها کنی."
+
+#, c-format
+msgid "You cannot release your weapon to take off %s."
+msgstr "تو نمی‌توانی سلاح خود را برای درآوردن %s رها کنی."
+
+#, c-format
+msgid "You need to take off %s and %s to dip %s."
+msgstr "تو باید %1$s و %2$s را برای فرو بردن %3$s درآوری."
+
+#, c-format
+msgid "You need to take off %s and %s to grease %s."
+msgstr "تو باید %1$s و %2$s را برای چرب کردن %3$s درآوری."
+
+#, c-format
+msgid "You need to take off %s to dip %s."
+msgstr "تو باید %1$s را برای فرو بردن %2$s درآوری."
+
+#, c-format
+msgid "You need to take off %s to grease %s."
+msgstr "تو باید %1$s را برای چرب کردن %2$s درآوری."
+
+msgid "\"Halt, thief!  You're under arrest!\""
+msgstr "«ایست، دزد! تو بازداشتی!»"
+
+#, c-format
+msgid "%s graciously accepts your gift."
+msgstr "%1$s با گشاده‌رویی هدیه‌ات را می‌پذیرد."
+
+#, c-format
+msgid "%s hesitatingly accepts your gift."
+msgstr "%1$s با تردید هدیه‌ات را می‌پذیرد."
+
+#, c-format
+msgid "%s gratefully accepts your gift."
+msgstr "%1$s با سپاسگزاری هدیه‌ات را می‌پذیرد."
+
+#, c-format
+msgid "%s is not interested in your junk."
+msgstr "%1$s علاقه‌ای به خرت‌وپرت‌های تو ندارد."
+
+msgid "      The castle (play 5-note tune to open or close drawbridge)."
+msgstr "      قلعه (برای باز یا بسته کردن پل متحرک، یک ملودی ۵ نتی بنواز)."
+
+#, c-format
+msgid "What do you want to call Home %d, %s?"
+msgstr "می‌خواهی نام خانه %1$d، %2$s را چه بگذاری؟"
+
+#, c-format
+msgid "What do you want to call level %d, %s?"
+msgstr "می‌خواهی نام طبقه %1$d، %2$s را چه بگذاری؟"
+
+#, c-format
+msgid "What do you want to call Home %d?"
+msgstr "می‌خواهی نام خانه %d را چه بگذاری؟"
+
+#, c-format
+msgid "What do you want to call level %d?"
+msgstr "می‌خواهی نام طبقه %d را چه بگذاری؟"
+
+#, c-format
+msgid "The castle (play notes \"%s\" to open or close drawbridge)."
+msgstr "قلعه (برای باز یا بسته کردن پل متحرک، نت‌های «%s» را بنواز)."
+
+#, c-format
+msgid "%s unfamiliar to you.  Eat it anyway?"
+msgstr "%1$s برایت ناآشناست. با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s unfamiliar to you.  Eat one anyway?"
+msgstr "%1$s برایت ناآشناست. با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s foul and unfamiliar to you.  Eat it anyway?"
+msgstr "%1$s بدبو و برایت ناآشناست. با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s foul and unfamiliar to you.  Eat one anyway?"
+msgstr "%1$s بدبو و برایت ناآشناست. با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s disgusting to you right now.  Eat it anyway?"
+msgstr "%1$s در حال حاضر برایت تهوع‌آور است. با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s disgusting to you right now.  Eat one anyway?"
+msgstr "%1$s در حال حاضر برایت تهوع‌آور است. با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s rather acidic.  Eat it anyway?"
+msgstr "%1$s بوی نسبتاً اسیدی می‌دهد. با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s rather acidic.  Eat one anyway?"
+msgstr "%1$s بوی نسبتاً اسیدی می‌دهد. با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s unhealthy.  Eat it anyway?"
+msgstr "%1$s بوی ناسالمی می‌دهد. با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s unhealthy.  Eat one anyway?"
+msgstr "%1$s بوی ناسالمی می‌دهد. با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s like it might have been poisoned.  Eat it anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که مسموم شده باشد. با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s like they might have been poisoned.  Eat one anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که مسموم شده باشند. با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s like it might be poisonous!  Eat it anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که سمی باشد! با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s like they might be poisonous!  Eat one anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که سمی باشند! با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s like it could be rotten!  Eat it anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که فاسد شده باشد! با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s like they could be rotten!  Eat one anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که فاسد شده باشند! با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s like it could be tainted.  Eat it anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که آلوده باشد. با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s like they could be tainted.  Eat one anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که آلوده باشند. با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s like it could be something very dangerous!  Eat it anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که چیزی بسیار خطرناک باشد! با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s like they could be something very dangerous!  Eat one anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که چیزی بسیار خطرناک باشند! با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "%s like it could be tainted!  Eat it anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که آلوده باشد! با این حال می‌خواهی آن را بخوری؟"
+
+#, c-format
+msgid "%s like they could be tainted!  Eat one anyway?"
+msgstr "از بوی %1$s به نظر می‌رسد که آلوده باشند! با این حال می‌خواهی یکی را بخوری؟"
+
+#, c-format
+msgid "You and %s"
+msgstr "تو و %s"
+
+msgid "Schroedinger's cat"
+msgstr "گربهٔ شرودینگر"
+
+#, c-format
+msgid "%8ld worthless piece of colored glass,"
+msgstr "%8ld تکه شیشه رنگی بی‌ارزش،"
+
+#, c-format
+msgid "%8ld worthless pieces of colored glass,"
+msgstr "%8ld تکه شیشه رنگی بی‌ارزش،"
+
+#, c-format
+msgid "What do you want to add to the scrawl on the %s here?"
+msgstr "می‌خواهی چه چیزی به نوشته روی %s در اینجا اضافه کنی؟"
+
+#, c-format
+msgid "What do you want to add to the graffiti on the %s here?"
+msgstr "می‌خواهی چه چیزی به گرافیتی روی %s در اینجا اضافه کنی؟"
+
+#, c-format
+msgid "What do you want to add to the text melted into the %s here?"
+msgstr "می‌خواهی چه چیزی به متن ذوب‌شده درون %s در اینجا اضافه کنی؟"
+
+#, c-format
+msgid "What do you want to add to the text burned into the %s here?"
+msgstr "می‌خواهی چه چیزی به متن سوخته روی %s در اینجا اضافه کنی؟"
+
+#, c-format
+msgid "What do you want to add to the engraving in the %s here?"
+msgstr "می‌خواهی چه چیزی به حکاکی روی %s در اینجا اضافه کنی؟"
+
+#, c-format
+msgid "What do you want to add to the epitaph on the %s here?"
+msgstr "می‌خواهی چه چیزی به سنگ‌نوشته روی %s در اینجا اضافه کنی؟"
+
+msgid "What do you want to add to the writing in the dust here?"
+msgstr "می‌خواهی چه چیزی به نوشته روی گرد و غبار در اینجا اضافه کنی؟"
+
+msgid "What do you want to add to the writing in the frost here?"
+msgstr "می‌خواهی چه چیزی به نوشتهٔ روی برفک در اینجا اضافه کنی؟"
+
+#, c-format
+msgid "What do you want to add to the weird writing on the %s here?"
+msgstr "می‌خواهی چه چیزی به نوشته عجیب روی %s در اینجا اضافه کنی؟"
+
+#, c-format
+msgid "%s crumbles."
+msgstr "%s فرو می‌ریزد."
+
+#, c-format
+msgid "You are trapped in the %s."
+msgstr "تو در %s گیر افتاده‌ای."
+
+#, c-format
+msgid "Type a '%s' or '%s' or '%s' or '%s' when you are at the right place."
+msgstr "وقتی به جای درست رسیدی، یک '%s' یا '%s' یا '%s' یا '%s' تایپ کن."
+
+#, c-format
+msgid "Pick %s%s for travel destination"
+msgstr "%s%s را برای مقصد سفر انتخاب کن"
+
+#, c-format
+msgid "Use '%s'/'%s' to move the cursor to next/previous monster%s."
+msgstr "از «%s»/«%s» برای بردن مکان‌نما به هیولای بعدی/قبلی%s استفاده کن."
+
+#, c-format
+msgid "Use '%s'/'%s' to get a menu of monsters%s."
+msgstr "از «%s»/«%s» برای دریافت فهرستی از هیولاها%s استفاده کن."
+
+msgid "an item"
+msgstr "یک شیء"
+
+#, c-format
+msgid "Use '%s'/'%s' to move the cursor to next/previous object%s."
+msgstr "از «%s»/«%s» برای بردن مکان‌نما به شیء بعدی/قبلی%s استفاده کن."
+
+#, c-format
+msgid "Use '%s'/'%s' to get a menu of objects%s."
+msgstr "از «%s»/«%s» برای دریافت فهرستی از اشیاء%s استفاده کن."
+
+#, c-format
+msgid "Use '%s'/'%s' to move the cursor to next/previous door or doorway%s."
+msgstr "از «%s»/«%s» برای بردن مکان‌نما به در یا ورودی بعدی/قبلی%s استفاده کن."
+
+#, c-format
+msgid "Use '%s'/'%s' to get a menu of doors or doorways%s."
+msgstr "از «%s»/«%s» برای دریافت فهرستی از درها یا ورودی‌ها%s استفاده کن."
+
+msgid "an unexplored area"
+msgstr "یک ناحیهٔ کاوش‌نشده"
+
+#, c-format
+msgid "Use '%s'/'%s' to move the cursor next to an unexplored location%s."
+msgstr "از «%s»/«%s» برای بردن مکان‌نما در کنار یک مکان کاوش‌نشده%s استفاده کن."
+
+#, c-format
+msgid "Use '%s'/'%s' to get a menu of locations next to unexplored locations%s."
+msgstr "از «%s»/«%s» برای دریافت فهرستی از مکان‌های مجاور مناطق کاوش‌نشده%s استفاده کن."
+
+msgid "an interesting thing"
+msgstr "یک چیز جالب"
+
+#, c-format
+msgid "Use '%s'/'%s' to move the cursor to anything interesting%s."
+msgstr "از «%s»/«%s» برای بردن مکان‌نما به هر چیز جالبی%s استفاده کن."
+
+#, c-format
+msgid "Use '%s'/'%s' to get a menu of anything interesting%s."
+msgstr "از «%s»/«%s» برای دریافت فهرستی از هر چیز جالبی%s استفاده کن."
+
+msgid "a valid location"
+msgstr "یک مکان معتبر"
+
+#, c-format
+msgid "Use '%s'/'%s' to move the cursor to valid location%s."
+msgstr "از «%s»/«%s» برای بردن مکان‌نما به مکان معتبر%s استفاده کن."
+
+#, c-format
+msgid "Use '%s'/'%s' to get a menu of valid locations%s."
+msgstr "از «%s»/«%s» برای دریافت فهرستی از مکان‌های معتبر%s استفاده کن."
+
+msgid " in area"
+msgstr " در ناحیه"
+
+#, c-format
+msgid "%s is caught in a bear trap."
+msgstr "%s در یک تلهٔ خرس گیر افتاده است."
+
+#, c-format
+msgid "%s is stuck to the web."
+msgstr "%s به تار عنکبوت چسبیده است."
+
+#, c-format
+msgid "%s is stuck in the lava."
+msgstr "%s در گدازه گیر افتاده است."
+
+#, c-format
+msgid "Name the %s"
+msgstr "نام‌گذاری %s"
+
+#, c-format
+msgid "Rename or un-name the %s"
+msgstr "تغییر نام یا برداشتن نام %s"
+
+#, c-format
+msgid "Name this specific %s"
+msgstr "نام‌گذاری این %s خاص"
+
+#, c-format
+msgid "Rename or un-name this specific %s"
+msgstr "تغییر نام یا برداشتن نام این %s خاص"
+
+#, c-format
+msgid "Name this stack of %s"
+msgstr "نام‌گذاری این پشته از %s"
+
+#, c-format
+msgid "Rename or un-name this stack of %s"
+msgstr "تغییر نام یا برداشتن نام این پشته از %s"
+
+#, c-format
+msgid "Call the type for %s"
+msgstr "نام‌گذاری نوع %s"
+
+#, c-format
+msgid "Re-call or un-call the type for %s"
+msgstr "تغییر نام یا برداشتن نام نوع %s"
+
+#, c-format
+msgid "Read this %s"
+msgstr "این %s را بخوان"
+
+msgid "Read this spellbook"
+msgstr "این کتاب افسون را بخوان"
+
+msgid "Examine this tome"
+msgstr "بررسی این کتاب"
+
+msgid "Study this spellbook"
+msgstr "مطالعه این کتاب افسون"
+
+#, c-format
+msgid "Quiver '%c' to un-ready these weapons"
+msgstr "قرار دادن «%c» در تیردان برای خارج کردن این سلاح‌ها از حالت آماده"
+
+#, c-format
+msgid "Quiver '%c' to un-ready these items"
+msgstr "قرار دادن «%c» در تیردان برای خارج کردن این آیتم‌ها از حالت آماده"
+
+#, c-format
+msgid "Quiver '%c' to un-ready this weapon"
+msgstr "قرار دادن «%c» در تیردان برای خارج کردن این سلاح از حالت آماده"
+
+#, c-format
+msgid "Quiver '%c' to un-ready this item"
+msgstr "قرار دادن «%c» در تیردان برای خارج کردن این آیتم از حالت آماده"
+
+#, c-format
+msgid "Wield '%c' to un-wield these weapons"
+msgstr "به دست گرفتن «%c» برای کنار گذاشتن این سلاح‌ها"
+
+#, c-format
+msgid "Wield '%c' to un-wield these items"
+msgstr "به دست گرفتن «%c» برای کنار گذاشتن این آیتم‌ها"
+
+#, c-format
+msgid "Wield '%c' to un-wield this weapon"
+msgstr "به دست گرفتن «%c» برای کنار گذاشتن این سلاح"
+
+#, c-format
+msgid "Wield '%c' to un-wield this item"
+msgstr "به دست گرفتن «%c» برای کنار گذاشتن این آیتم"
+
+msgid "Attach this to your candelabrum, or light it"
+msgstr "اتصال این به شمعدانت، یا روشن کردنش"
+
+msgid "Attach this to your candelabrum, or extinguish it"
+msgstr "اتصال این به شمعدانت، یا خاموش کردنش"
+
+#, c-format
+msgid "Light these %s"
+msgstr "روشن کردن این %s"
+
+#, c-format
+msgid "Light this %s"
+msgstr "روشن کردن این %s"
+
+#, c-format
+msgid "Extinguish these %s"
+msgstr "خاموش کردن این %s"
+
+#, c-format
+msgid "Extinguish this %s"
+msgstr "خاموش کردن این %s"
+
+#, c-format
+msgid "Engrave on the %s with one of these items"
+msgstr "حک کردن روی %1$s با یکی از این آیتم‌ها"
+
+#, c-format
+msgid "Write on the %s with one of these items"
+msgstr "نوشتن روی %1$s با یکی از این آیتم‌ها"
+
+#, c-format
+msgid "Engrave on the %s with this item"
+msgstr "حک کردن روی %1$s با این آیتم"
+
+#, c-format
+msgid "Write on the %s with this item"
+msgstr "نوشتن روی %1$s با این آیتم"
+
+#, c-format
+msgid "Shoot one of these with your wielded %s"
+msgstr "شلیک یکی از این‌ها با %1$s که در دست داری"
+
+#, c-format
+msgid "Shoot this with your wielded %s"
+msgstr "شلیک این با %1$s که در دست داری"
+
+msgid "Throw one of these"
+msgstr "پرتاب یکی از این‌ها"
+
+msgid "Throw this"
+msgstr "پرتاب این"
+
+msgid "Quiver this stack for easy shooting with 'f'ire"
+msgstr "قرار دادن این دسته در تیردان برای شلیک آسان با «f»"
+
+msgid "Quiver this item for easy shooting with 'f'ire"
+msgstr "قرار دادن این آیتم در تیردان برای شلیک آسان با «f»"
+
+msgid "Quiver this stack for easy throwing with 'f'ire"
+msgstr "این دسته را برای پرتاب آسان با 'f' در تیردان قرار بده"
+
+msgid "Quiver this item for easy throwing with 'f'ire"
+msgstr "این آیتم را برای پرتاب آسان با 'f' در تیردان قرار بده"
+
+msgid "Shoot this item (same as 'f')"
+msgstr "این آیتم را شلیک کن (مانند 'f')"
+
+msgid "Shoot this item"
+msgstr "این آیتم را شلیک کن"
+
+msgid "Shoot one of these (same as 'f')"
+msgstr "یکی از این‌ها را شلیک کن (مانند 'f')"
+
+msgid "Shoot one of these"
+msgstr "یکی از این‌ها را شلیک کن"
+
+msgid "Throw them"
+msgstr "آن‌ها را پرتاب کن"
+
+msgid "Throw this item (same as 'f')"
+msgstr "این آیتم را پرتاب کن (مانند 'f')"
+
+msgid "Throw this item"
+msgstr "این آیتم را پرتاب کن"
+
+msgid "Throw one of these (same as 'f')"
+msgstr "یکی از این‌ها را پرتاب کن (مانند 'f')"
+
+msgid " You are transformed."
+msgstr " تو تغییر شکل یافته‌ای."
+
+msgid " You were transformed."
+msgstr " تو تغییر شکل یافته بودی."
+
+msgid " You are transformed and feel dead inside."
+msgstr " تو تغییر شکل یافته‌ای و در درون احساس مرگ می‌کنی."
+
+msgid " You were transformed and felt dead inside."
+msgstr " تو تغییر شکل یافته بودی و در درون احساس مرگ می‌کردی."
+
+msgid " You are transformed and feel condemned inside."
+msgstr " تو تغییر شکل یافته‌ای و در درون احساس محکومیت می‌کنی."
+
+msgid " You were transformed and felt condemned inside."
+msgstr " تو تغییر شکل یافته بودی و در درون احساس محکومیت می‌کردی."
+
+msgid " You are transformed and feel empty inside."
+msgstr " تو تغییر شکل یافته‌ای و در درون احساس پوچی می‌کنی."
+
+msgid " You were transformed and felt empty inside."
+msgstr " تو تغییر شکل یافته بودی و در درون احساس پوچی می‌کردی."
+
+#, c-format
+msgid " You are currently a %s %s in %s form."
+msgstr " تو در حال حاضر یک %1$s %2$s در قالب %3$s هستی."
+
+#, c-format
+msgid " You were a %s %s in %s form."
+msgstr " تو یک %1$s %2$s در قالب %3$s بودی."
+
+#, c-format
+msgid " You are currently a %s in %s form."
+msgstr " تو در حال حاضر یک %1$s در قالب %2$s هستی."
+
+#, c-format
+msgid " You were a %s in %s form."
+msgstr " تو یک %1$s در قالب %2$s بودی."
+
+#, c-format
+msgid " You are currently in %s %s form."
+msgstr " تو در حال حاضر در قالب %1$s %2$s هستی."
+
+#, c-format
+msgid " You were in %s %s form."
+msgstr " تو در قالب %1$s %2$s بودی."
+
+#, c-format
+msgid " You are currently in %s form."
+msgstr " تو در حال حاضر در قالب %1$s هستی."
+
+#, c-format
+msgid " You were in %s form."
+msgstr " تو در قالب %1$s بودی."
+
+#, c-format
+msgid " You are actually %s."
+msgstr " تو در واقع %1$s هستی."
+
+#, c-format
+msgid " You were actually %s."
+msgstr " تو در واقع %1$s بودی."
+
+msgid " You started out female."
+msgstr " تو در ابتدا زن بودی."
+
+msgid " You started out male."
+msgstr " تو در ابتدا مرد بودی."
+
+#, c-format
+msgid " You started out %s."
+msgstr " تو در ابتدا %1$s بودی."
+
+#, c-format
+msgid " You started out female and %s."
+msgstr " تو در ابتدا زن و %1$s بودی."
+
+#, c-format
+msgid " You started out male and %s."
+msgstr " تو در ابتدا مرد و %1$s بودی."
+
+msgid " Autopickup is on, but temporarily disabled while inside the shop."
+msgstr " برداشتن خودکار فعال است، اما هنگام حضور در مغازه موقتاً غیرفعال شده است."
+
+msgid " Autopickup was on, but temporarily disabled while inside the shop."
+msgstr " برداشتن خودکار فعال بود، اما هنگام حضور در مغازه موقتاً غیرفعال شده بود."
+
+msgid " Autopickup is on for all types, with exceptions."
+msgstr " برداشتن خودکار برای همه انواع، با استثنائاتی، فعال است."
+
+msgid " Autopickup was on for all types, with exceptions."
+msgstr " جمع‌آوری خودکار برای همه انواع، با استثناهایی، فعال بود."
+
+#, c-format
+msgid " Autopickup is on for %s."
+msgstr " جمع‌آوری خودکار برای %s فعال است."
+
+#, c-format
+msgid " Autopickup was on for %s."
+msgstr " جمع‌آوری خودکار برای %s فعال بود."
+
+#, c-format
+msgid " Autopickup is on for %s plus thrown."
+msgstr " جمع‌آوری خودکار برای %s به علاوه پرتاب‌شده‌ها فعال است."
+
+#, c-format
+msgid " Autopickup was on for %s plus thrown."
+msgstr " جمع‌آوری خودکار برای %s به علاوه پرتاب‌شده‌ها فعال بود."
+
+#, c-format
+msgid " Autopickup is on for %s, with exceptions."
+msgstr " جمع‌آوری خودکار برای %s، با استثناهایی، فعال است."
+
+#, c-format
+msgid " Autopickup was on for %s, with exceptions."
+msgstr " جمع‌آوری خودکار برای %s، با استثناهایی، فعال بود."
+
+#, c-format
+msgid " Autopickup is on for %s plus thrown, with exceptions."
+msgstr " جمع‌آوری خودکار برای %s به علاوه پرتاب‌شده‌ها، با استثناهایی، فعال است."
+
+#, c-format
+msgid " Autopickup was on for %s plus thrown, with exceptions."
+msgstr " جمع‌آوری خودکار برای %s به علاوه پرتاب‌شده‌ها، با استثناهایی، فعال بود."
+
+#, c-format
+msgid " You are riding %s."
+msgstr " تو در حال سواری بر %1$s هستی."
+
+#, c-format
+msgid " You were riding %s."
+msgstr " تو در حال سواری بر %1$s بودی."
+
+#, c-format
+msgid " You and %s are levitating."
+msgstr " تو و %1$s در هوا معلق هستید."
+
+#, c-format
+msgid " You and %s were levitating."
+msgstr " تو و %1$s در هوا معلق بودید."
+
+#, c-format
+msgid " You and %s are flying."
+msgstr " تو و %1$s در حال پرواز هستید."
+
+#, c-format
+msgid " You and %s were flying."
+msgstr " تو و %1$s در حال پرواز بودید."
+
+msgid " You could cling to the ceiling if you weren't underwater."
+msgstr " اگر زیر آب نبودی، می‌توانستی به سقف بچسبی."
+
+msgid " You could have clung to the ceiling if you weren't underwater."
+msgstr " اگر زیر آب نبودی، می‌توانستی به سقف بچسبی."
+
+msgid " You could cling to the ceiling if there was one and you weren't underwater."
+msgstr " اگر سقفی وجود داشت و تو زیر آب نبودی، می‌توانستی به آن بچسبی."
+
+msgid " You could have clung to the ceiling if there was one and you weren't underwater."
+msgstr " اگر سقفی وجود داشت و تو زیر آب نبودی، می‌توانستی به آن بچسبی."
+
+#, c-format
+msgid " You are swallowed by %s and are being digested."
+msgstr " تو توسط %1$s بلعیده شده‌ای و در حال هضم شدن هستی."
+
+#, c-format
+msgid " You were swallowed by %s and were being digested."
+msgstr " تو توسط %1$s بلعیده شده بودی و در حال هضم شدن بودی."
+
+#, c-format
+msgid " You were swallowed by %s and got totally digested."
+msgstr " تو توسط %1$s بلعیده شدی و کاملاً هضم شدی."
+
+#, c-format
+msgid " You are engulfed by %s."
+msgstr " تو توسط %1$s احاطه شده‌ای."
+
+#, c-format
+msgid " You were engulfed by %s."
+msgstr " تو توسط %1$s احاطه شده بودی."
+
+#, c-format
+msgid " You are holding %s (%s)."
+msgstr " تو %1$s (%2$s) را نگه داشته‌ای."
+
+#, c-format
+msgid " You were holding %s (%s)."
+msgstr " تو %1$s (%2$s) را نگه داشته بودی."
+
+#, c-format
+msgid " You are held by %s (%s)."
+msgstr " تو توسط %1$s (%2$s) نگه داشته شده‌ای."
+
+#, c-format
+msgid " You were held by %s (%s)."
+msgstr " تو توسط %1$s (%2$s) نگه داشته شده بودی."
+
+#, c-format
+msgid " You are stuck to %s."
+msgstr " تو به %1$s چسبیده‌ای."
+
+#, c-format
+msgid " You were stuck to %s."
+msgstr " تو به %1$s چسبیده بودی."
+
+#, c-format
+msgid " You have slippery %s."
+msgstr " تو %1$s لیز داری."
+
+#, c-format
+msgid " You had slippery %s."
+msgstr " تو %1$s لیز داشتی."
+
+msgid " You fall asleep uncontrollably."
+msgstr " تو بی‌اختیار به خواب می‌روی."
+
+msgid " You fell asleep uncontrollably."
+msgstr " تو بی‌اختیار به خواب رفتی."
+
+#, c-format
+msgid " Your skill in %s is limited by being %s with two weapons."
+msgstr " مهارت تو در %1$s به دلیل %2$s بودن با دو سلاح محدود شده است."
+
+#, c-format
+msgid " Your skill in %s is also limited by being %s with two weapons."
+msgstr " مهارت تو در %1$s همچنین به دلیل %2$s بودن با دو سلاح محدود شده است."
+
+#, c-format
+msgid " Your skill in %s was limited by being %s with two weapons."
+msgstr " مهارت تو در %1$s به دلیل %2$s بودن با دو سلاح محدود شده بود."
+
+#, c-format
+msgid " Your skill in %s was also limited by being %s with two weapons."
+msgstr " مهارت تو در %1$s همچنین به دلیل %2$s بودن با دو سلاح محدود شده بود."
+
+#, c-format
+msgid " Your two weapon skill is limited by being %s with %s."
+msgstr " مهارت تو در استفاده از دو سلاح به دلیل %1$s بودن با %2$s محدود شده است."
+
+#, c-format
+msgid " Your two weapon skill is also limited by being %s with %s."
+msgstr " مهارت تو در استفاده از دو سلاح همچنین به دلیل %1$s بودن با %2$s محدود شده است."
+
+#, c-format
+msgid " Your two weapon skill was limited by being %s with %s."
+msgstr " مهارت تو در استفاده از دو سلاح به دلیل %1$s بودن با %2$s محدود شده بود."
+
+#, c-format
+msgid " Your two weapon skill was also limited by being %s with %s."
+msgstr " مهارت تو در استفاده از دو سلاح همچنین به دلیل %1$s بودن با %2$s محدود شده بود."
+
+#, c-format
+msgid " Your two weapon skill is limited by having no skill with %s."
+msgstr " مهارت تو در استفاده از دو سلاح به دلیل نداشتن مهارت در %1$s محدود شده است."
+
+#, c-format
+msgid " Your two weapon skill is also limited by having no skill with %s."
+msgstr " مهارت تو در استفاده از دو سلاح همچنین به دلیل نداشتن مهارت در %1$s محدود شده است."
+
+#, c-format
+msgid " Your two weapon skill was limited by having no skill with %s."
+msgstr " مهارت تو در استفاده از دو سلاح به دلیل نداشتن مهارت در %1$s محدود شده بود."
+
+#, c-format
+msgid " Your two weapon skill was also limited by having no skill with %s."
+msgstr " مهارت تو در استفاده از دو سلاح همچنین به دلیل نداشتن مهارت در %1$s محدود شده بود."
+
+#, c-format
+msgid " You have %s skill with %s and two weapons."
+msgstr " تو مهارت %1$s در %2$s و استفاده از دو سلاح داری."
+
+#, c-format
+msgid " You also have %s skill with %s and two weapons."
+msgstr " تو همچنین مهارت %1$s در %2$s و استفاده از دو سلاح داری."
+
+#, c-format
+msgid " You had %s skill with %s and two weapons."
+msgstr " تو مهارت %1$s در %2$s و استفاده از دو سلاح داشتی."
+
+#, c-format
+msgid " You also had %s skill with %s and two weapons."
+msgstr " تو همچنین مهارت %1$s در %2$s و استفاده از دو سلاح داشتی."
+
+#, c-format
+msgid " You are %s in %s and two weapons."
+msgstr " تو در %2$s و استفاده از دو سلاح %1$s هستی."
+
+#, c-format
+msgid " You also are %s in %s and two weapons."
+msgstr " تو همچنین در %2$s و استفاده از دو سلاح %1$s هستی."
+
+#, c-format
+msgid " You were %s in %s and two weapons."
+msgstr " تو در %2$s و استفاده از دو سلاح %1$s بودی."
+
+#, c-format
+msgid " You also were %s in %s and two weapons."
+msgstr " تو همچنین در %2$s و استفاده از دو سلاح %1$s بودی."
+
+#, c-format
+msgid " You can enhance skills with %s, %s, and two weapons."
+msgstr " تو می‌توانی مهارت‌هایت را با %1$s، %2$s و استفاده از دو سلاح ارتقا دهی."
+
+#, c-format
+msgid " You could have enhanced skills with %s, %s, and two weapons."
+msgstr " تو می‌توانستی مهارت‌هایت را با %1$s، %2$s و استفاده از دو سلاح ارتقا دهی."
+
+#, c-format
+msgid " You can enhance skills with %s and also with %s."
+msgstr " تو می‌توانی مهارت‌هایت را با %1$s و همچنین با %2$s ارتقا دهی."
+
+#, c-format
+msgid " You could have enhanced skills with %s and also with %s."
+msgstr " تو می‌توانستی مهارت‌هایت را با %1$s و همچنین با %2$s ارتقا دهی."
+
+#, c-format
+msgid " You can enhance skills with %s and also with two weapons."
+msgstr " تو می‌توانی مهارت‌هایت را با %1$s و همچنین با استفاده از دو سلاح ارتقا دهی."
+
+#, c-format
+msgid " You could have enhanced skills with %s and also with two weapons."
+msgstr " تو می‌توانستی مهارت‌هایت را با %1$s و همچنین با استفاده از دو سلاح ارتقا دهی."
+
+#, c-format
+msgid " You can enhance skill with %s."
+msgstr " تو می‌توانی مهارتت را با %1$s ارتقا دهی."
+
+#, c-format
+msgid " You could have enhanced skill with %s."
+msgstr " تو می‌توانستی مهارتت را با %1$s ارتقا دهی."
+
+msgid " You can enhance skill with two weapons."
+msgstr " تو می‌توانی مهارتت را در استفاده از دو سلاح ارتقا دهی."
+
+msgid " You could have enhanced skill with two weapons."
+msgstr " تو می‌توانستی مهارتت را در استفاده از دو سلاح ارتقا دهی."
+
+msgid " Your items are protected from fire."
+msgstr " وسایل تو در برابر آتش محافظت شده‌اند."
+
+msgid " Your items are protected from cold."
+msgstr " وسایل تو در برابر سرما محافظت شده‌اند."
+
+msgid " Your items are protected from disintegration."
+msgstr " وسایل تو در برابر متلاشی شدن محافظت شده‌اند."
+
+msgid " Your items are protected from electric shocks."
+msgstr " وسایل تو در برابر شوک‌های الکتریکی محافظت شده‌اند."
+
+msgid " Your items are protected from acid."
+msgstr " وسایل تو در برابر اسید محافظت شده‌اند."
+
+msgid " Your items are somewhat protected from fire."
+msgstr " وسایل تو تا حدی در برابر آتش محافظت شده‌اند."
+
+msgid " Your items are somewhat protected from cold."
+msgstr " وسایل تو تا حدی در برابر سرما محافظت شده‌اند."
+
+msgid " Your items are somewhat protected from disintegration."
+msgstr " وسایل تو تا حدی در برابر متلاشی شدن محافظت شده‌اند."
+
+msgid " Your items are somewhat protected from electric shocks."
+msgstr " وسایل تو تا حدی در برابر شوک‌های الکتریکی محافظت شده‌اند."
+
+msgid " Your items are somewhat protected from acid."
+msgstr " وسایل تو تا حدی در برابر اسید محافظت شده‌اند."
+
+msgid " Your items were protected from fire."
+msgstr " وسایل تو در برابر آتش محافظت شده بودند."
+
+msgid " Your items were protected from cold."
+msgstr " وسایل تو در برابر سرما محافظت شده بودند."
+
+msgid " Your items were protected from disintegration."
+msgstr " وسایل تو در برابر متلاشی شدن محافظت شده بودند."
+
+msgid " Your items were protected from electric shocks."
+msgstr " وسایل تو در برابر شوک‌های الکتریکی محافظت شده بودند."
+
+msgid " Your items were protected from acid."
+msgstr " وسایل تو در برابر اسید محافظت شده بودند."
+
+msgid " Your items were somewhat protected from fire."
+msgstr " وسایل تو تا حدی در برابر آتش محافظت شده بودند."
+
+msgid " Your items were somewhat protected from cold."
+msgstr " وسایل تو تا حدی در برابر سرما محافظت شده بودند."
+
+msgid " Your items were somewhat protected from disintegration."
+msgstr " وسایل تو تا حدی در برابر متلاشی شدن محافظت شده بودند."
+
+msgid " Your items were somewhat protected from electric shocks."
+msgstr " وسایل تو تا حدی در برابر شوک‌های الکتریکی محافظت شده بودند."
+
+msgid " Your items were somewhat protected from acid."
+msgstr " وسایل تو تا حدی در برابر اسید محافظت شده بودند."
+
+msgid " You would levitate if surroundings permitted."
+msgstr " اگر محیط اجازه می‌داد، معلق می‌شدی."
+
+msgid " You would have levitated if surroundings permitted."
+msgstr " اگر محیط اجازه می‌داد، معلق شده بودی."
+
+msgid " You would levitate if not trapped and if surroundings permitted."
+msgstr " اگر در تله نبودی و محیط اجازه می‌داد، معلق می‌شدی."
+
+msgid " You would have levitated if not trapped and if surroundings permitted."
+msgstr " اگر در تله نبودی و محیط اجازه می‌داد، معلق شده بودی."
+
+#, c-format
+msgid " You are aware of the presence of %s."
+msgstr " تو از حضور %1$s آگاهی."
+
+#, c-format
+msgid " You were aware of the presence of %s."
+msgstr " تو از حضور %1$s آگاه بودی."
+
+msgid " You could be clairvoyant."
+msgstr " ممکن بود روشن‌بین باشی."
+
+msgid " You could have been clairvoyant."
+msgstr " ممکن بود روشن‌بین بوده باشی."
+
+msgid " increasing your suit's penalty"
+msgstr " که جریمه زره تو را افزایش می‌دهد"
+
+msgid " partly offsetting your suit's penalty"
+msgstr " که تا حدی جریمه زره تو را جبران می‌کند"
+
+msgid " nearly offsetting your suit's penalty"
+msgstr " که تقریباً جریمه زره تو را جبران می‌کند"
+
+msgid " overcoming your suit's penalty"
+msgstr " که بر جریمه زره تو غلبه می‌کند"
+
+#, c-format
+msgid " You are polymorphed into %s."
+msgstr " تو به %1$s تغییر شکل داده‌ای."
+
+#, c-format
+msgid " You were polymorphed into %s."
+msgstr " تو به %1$s تغییر شکل داده بودی."
+
+#, c-format
+msgid " You are polymorphed into %s in %s form."
+msgstr " تو به %1$s در قالب %2$s تغییر شکل داده‌ای."
+
+#, c-format
+msgid " You were polymorphed into %s in %s form."
+msgstr " تو به %1$s در قالب %2$s تغییر شکل داده بودی."
+
+#, c-format
+msgid " You are %s in beast form."
+msgstr " تو در قالب جانور، %1$s هستی."
+
+#, c-format
+msgid " You were %s in beast form."
+msgstr " تو در قالب جانور، %1$s بودی."
+
+#, c-format
+msgid " You were %s."
+msgstr " تو %1$s بودی."
+
+msgid " You would levitate if not trapped."
+msgstr " اگر در تله نبودی، معلق می‌شدی."
+
+msgid " You would have levitated if not trapped."
+msgstr " اگر در تله نبودی، معلق شده بودی."
+
+msgid " You could cling to the ceiling if there was one."
+msgstr " اگر سقفی وجود داشت، می‌توانستی به آن بچسبی."
+
+msgid " You could have clung to the ceiling if there was one."
+msgstr " اگر سقفی وجود داشت، می‌توانستی به آن چسبیده باشی."
+
+msgid " You could cling to the ceiling if you weren't in the water."
+msgstr " اگر در آب نبودی، می‌توانستی به سقف بچسبی."
+
+msgid " You could have clung to the ceiling if you weren't in the water."
+msgstr " اگر در آب نبودی، می‌توانستی به سقف چسبیده باشی."
+
+msgid " You could cling to the ceiling if there was one and you weren't in the water."
+msgstr " اگر سقفی وجود داشت و در آب نبودی، می‌توانستی به آن بچسبی."
+
+msgid " You could have clung to the ceiling if there was one and you weren't in the water."
+msgstr " اگر سقفی وجود داشت و در آب نبودی، می‌توانستی به آن چسبیده باشی."
+
+msgid " You would polymorph periodically if not locked into your current form."
+msgstr " اگر در قالب فعلی‌ات قفل نشده بودی، به طور دوره‌ای تغییر شکل می‌دادی."
+
+msgid " You would have polymorphed periodically if not locked into your current form."
+msgstr " اگر در قالب فعلی‌ات قفل نشده بودی، به طور دوره‌ای تغییر شکل داده بودی."
+
+msgid " You would change shape periodically if not locked into your current form."
+msgstr " اگر در قالب فعلی‌ات قفل نشده بودی، به طور دوره‌ای تغییر شکل می‌دادی."
+
+msgid " You would have changed shape periodically if not locked into your current form."
+msgstr " اگر در قالب فعلی‌ات قفل نشده بودی، به طور دوره‌ای تغییر شکل داده بودی."
+
+#, c-format
+msgid "You are already mimicking%s."
+msgstr "تو همین حالا هم داری %1$s را تقلید می‌کنی."
+
+#, c-format
+msgid "You are now mimicking%s."
+msgstr "تو حالا داری %1$s را تقلید می‌کنی."
+
+#, c-format
+msgid "You are already hiding%s."
+msgstr "تو همین حالا هم داری %1$s پنهان می‌شوی."
+
+#, c-format
+msgid "You are now hiding%s."
+msgstr "تو حالا داری %1$s پنهان می‌شوی."
+
+#, c-format
+msgid " You have attained the rank of %s."
+msgstr " تو به درجه %1$s رسیده‌ای."
+
+#, c-format
+msgid " You attained the rank of %s."
+msgstr " تو به درجه %1$s رسیدی."
+
+#, c-format
+msgid " You have a %s bonus to hit%s%s."
+msgstr " تو %1$s پاداش برای ضربه زدن%2$s%3$s داری."
+
+#, c-format
+msgid " You had a %s bonus to hit%s%s."
+msgstr " تو %1$s پاداش برای ضربه زدن%2$s%3$s داشتی."
+
+#, c-format
+msgid " You have a %s penalty to hit%s%s."
+msgstr " تو %1$s جریمه برای ضربه زدن%2$s%3$s داری."
+
+#, c-format
+msgid " You had a %s penalty to hit%s%s."
+msgstr " تو %1$s جریمه برای ضربه زدن%2$s%3$s داشتی."
+
+#, c-format
+msgid " You have a %s damage bonus%s."
+msgstr " تو %1$s پاداش آسیب%2$s داری."
+
+#, c-format
+msgid " You had a %s damage bonus%s."
+msgstr " تو %1$s پاداش آسیب%2$s داشتی."
+
+#, c-format
+msgid " You have a %s damage penalty%s."
+msgstr " تو %1$s جریمه آسیب%2$s داری."
+
+#, c-format
+msgid " You had a %s damage penalty%s."
+msgstr " تو %1$s جریمه آسیب%2$s داشتی."
+
+#, c-format
+msgid " You have a %s defense bonus%s."
+msgstr " تو %1$s پاداش دفاع%2$s داری."
+
+#, c-format
+msgid " You had a %s defense bonus%s."
+msgstr " تو %1$s پاداش دفاع%2$s داشتی."
+
+#, c-format
+msgid " You have a %s defense penalty%s."
+msgstr " تو %1$s جریمه دفاع%2$s داری."
+
+#, c-format
+msgid " You had a %s defense penalty%s."
+msgstr " تو %1$s جریمه دفاع%2$s داشتی."
+
+#, c-format
+msgid " You and %s are tethered to something buried."
+msgstr " تو و %1$s به چیزی دفن‌شده بسته شده‌اید."
+
+#, c-format
+msgid " You and %s were tethered to something buried."
+msgstr " تو و %1$s به چیزی دفن‌شده بسته شده بودید."
+
+msgid " You are tethered to something buried."
+msgstr " تو به چیزی دفن‌شده بسته‌ای."
+
+msgid " You were tethered to something buried."
+msgstr " تو به چیزی دفن‌شده بسته بودی."
+
+#, c-format
+msgid " %s is sinking into %s."
+msgstr " %1$s در حال فرو رفتن در %2$s است."
+
+#, c-format
+msgid " %s was sinking into %s."
+msgstr " %1$s در حال فرو رفتن در %2$s بود."
+
+#, c-format
+msgid " You are sinking into %s."
+msgstr " تو در حال فرو رفتن در %1$s هستی."
+
+#, c-format
+msgid " You were sinking into %s."
+msgstr " تو در حال فرو رفتن در %1$s بودی."
+
+#, c-format
+msgid " %s is stuck in %s."
+msgstr " %1$s در %2$s گیر کرده است."
+
+#, c-format
+msgid " %s was stuck in %s."
+msgstr " %1$s در %2$s گیر کرده بود."
+
+#, c-format
+msgid " You are stuck in %s."
+msgstr " تو در %1$s گیر کرده‌ای."
+
+#, c-format
+msgid " You were stuck in %s."
+msgstr " تو در %1$s گیر کرده بودی."
+
+#, c-format
+msgid " %s is trapped in %s."
+msgstr " %1$s در %2$s گرفتار شده است."
+
+#, c-format
+msgid " %s was trapped in %s."
+msgstr " %1$s در %2$s گرفتار شده بود."
+
+#, c-format
+msgid "What do you want to dip %s into?"
+msgstr "می‌خواهی %1$s را در چه چیزی فرو ببری؟"
+
+#, c-format
+msgid "You don't have anything to dip %s into."
+msgstr "تو چیزی برای فرو بردن %1$s در آن نداری."
+
+#, c-format
+msgid "You don't have anything else to dip %s into."
+msgstr "تو چیز دیگری برای فرو بردن %1$s در آن نداری."
+
+#, c-format
+msgid "You cannot dip %s into gold."
+msgstr "تو نمی‌توانی %1$s را در طلا فرو ببری."
+
+#, c-format
+msgid "That is a silly thing to dip %s into."
+msgstr "فرو بردن %1$s در آن کار احمقانه‌ای است."
+
+#, c-format
+msgid "What do you want to dip into %s?"
+msgstr "می‌خواهی چه چیزی را در %1$s فرو ببری؟"
+
+#, c-format
+msgid "You cannot dip into %s gold."
+msgstr "تو نمی‌توانی طلا را در %1$s فرو ببری."
+
+#, c-format
+msgid "What do you want to dip into one of %s?"
+msgstr "می‌خواهی چه چیزی را در یکی از %1$s فرو ببری؟"
+
+#, c-format
+msgid "You cannot dip into one of %s gold."
+msgstr "تو نمی‌توانی طلا را در یکی از %1$s فرو ببری."
+
+#, c-format
+msgid "You mime %s something."
+msgstr "تو ادای %1$s چیزی را در می‌آوری."
+
+#, c-format
+msgid "You mime dipping %s into something."
+msgstr "تو ادای فرو بردن %1$s در چیزی را در می‌آوری."
+
+#, c-format
+msgid "What do you want to stash in %s?"
+msgstr "می‌خواهی چه چیزی را در %1$s پنهان کنی؟"
+
+#, c-format
+msgid "What kinds of thing do you want to %s?"
+msgstr "چه انواعی از چیزها را می‌خواهی %s؟"
+
+msgid "Items known to be blessed:"
+msgstr "آیتم‌هایی که می‌دانیم متبرک هستند:"
+
+msgid "Items known to be uncursed:"
+msgstr "آیتم‌هایی که می‌دانیم بی‌نفرین هستند:"
+
+msgid "Items known to be cursed:"
+msgstr "آیتم‌هایی که می‌دانیم نفرین‌شده هستند:"
+
+msgid "Items whose blessed/uncursed/cursed status is unknown:"
+msgstr "آیتم‌هایی که وضعیت متبرک/بی‌نفرین/نفرین‌شده بودنشان نامشخص است:"
+
+msgid "Items that were just picked up:"
+msgstr "آیتم‌هایی که تازه برداشته شده‌اند:"
+
+msgid "You feel:"
+msgstr "حس می‌کنی:"
+
+#, c-format
+msgid "Adjust letter to what [%s] (? see used letters)?"
+msgstr "حرف را به چه تغییر دهی [%s] (? برای دیدن حروف استفاده‌شده)؟"
+
+#, c-format
+msgid "Adjust letter to what [%s]?"
+msgstr "حرف را به چه تغییر دهی [%s]؟"
+
+#, c-format
+msgid "Split %ld to what [%s] (? see used letters)?"
+msgstr "%1$ld تا را به چه حرفی جدا کنی [%2$s] (? برای دیدن حروف استفاده‌شده)؟"
+
+#, c-format
+msgid "Split %ld to what [%s]?"
+msgstr "%1$ld تا را به چه حرفی جدا کنی [%2$s]؟"
+
+msgid "Unlock it?"
+msgstr "قفلش را باز کنی؟"
+
+msgid "Lock it?"
+msgstr "قفلش کنی؟"
+
+msgid "\"Gangway!\""
+msgstr "«راه بدهید!»"
+
+msgid "\"Look out!\""
+msgstr "«مراقب باش!»"
+
+msgid "\"Pardon me!\""
+msgstr "«ببخشید!»"
+
+#, c-format
+msgid "It reads:  \"Report bugs to <%s>.\""
+msgstr "روی آن نوشته شده:  «باگ‌ها را به <%s> گزارش بده.»"
+
+msgid "It reads:  \"Please disregard previous letter.\""
+msgstr "روی آن نوشته شده:  «لطفاً نامهٔ قبلی را نادیده بگیر.»"
+
+msgid "It reads:  \"Welcome to NetHack.\""
+msgstr "روی آن نوشته شده:  «به نت‌هک خوش آمدی.»"
+
+msgid "It reads:  \"Only Amiga makes it possible.\""
+msgstr "روی آن نوشته شده:  «فقط آمیگا آن را ممکن می‌سازد.»"
+
+msgid "It reads:  \"CATS have all the answers.\""
+msgstr "روی آن نوشته شده:  «گربه‌ها همه پاسخ‌ها را دارند.»"
+
+msgid "It reads:  \"This mail complies with the Yendorian Anti-Spam Act (YASA)\""
+msgstr "روی آن نوشته شده:  «این نامه مطابق با قانون ضد اسپم یندوری (YASA) است»"
+
+msgid "It reads:  \"Please find enclosed a small token to represent your Owlbear\""
+msgstr "روی آن نوشته شده:  «لطفاً نشان کوچکی را که نمایانگر جغدخرس توست، در پیوست مشاهده کن»"
+
+msgid "It reads:  \"**FR33 P0T10N 0F FULL H34L1NG**\""
+msgstr "روی آن نوشته شده:  «**مـعـجـون رایـگـان بـهـبـود کـامـل**»"
+
+msgid "It reads:  \"Please return to sender (Asmodeus)\""
+msgstr "روی آن نوشته شده:  «لطفاً به فرستنده بازگردانده شود (آسمودیوس)»"
+
+msgid "It reads:  \"Buy a potion of gain level for only $19.99!  Guaranteed to be blessed!\""
+msgstr "روی آن نوشته شده:  «یک معجون ارتقای سطح فقط ۱۹٫۹۹ دلار!  متبرک بودنش تضمینی است!»"
+
+#, c-format
+msgid "It reads:  \"Invitation: Visit the NetHack web site at %s\""
+msgstr "روی آن نوشته شده:  «دعوت‌نامه: از وب‌سایت نت‌هک در %s دیدن کن»"
+
+#, c-format
+msgid "%s casts at a clump of sticks, but nothing happens."
+msgstr "%s به دسته‌ای از چوب‌ها افسون می‌خواند، اما هیچ اتفاقی نمی‌افتد."
+
+#, c-format
+msgid "%.99s %s attempt fails to hold %.94s tail!"
+msgstr "تلاش %1$s برای %2$s نمی‌تواند دم %3$s را نگه دارد!"
+
+#, c-format
+msgid "Your %s attempt passes right through %.99s!"
+msgstr "تلاش %1$s تو مستقیماً از میان %2$s عبور می‌کند!"
+
+#, c-format
+msgid "%.99s %s attempt passes right through you!"
+msgstr "تلاش %1$s برای %2$s مستقیماً از میان تو عبور می‌کند!"
+
+#, c-format
+msgid "%.99s %s attempt passes right through %.99s!"
+msgstr "تلاش %1$s برای %2$s مستقیماً از میان %3$s عبور می‌کند!"
+
+#, c-format
+msgid "%s %s sears %s flesh!"
+msgstr "%1$s %2$s گوشت %3$s را می‌سوزاند!"
+
+#, c-format
+msgid "%s appears from nowhere!"
+msgstr "%s از هیچ‌جا پدیدار می‌شود!"
+
+#, c-format
+msgid "%s looks quite %s."
+msgstr "%1$s کاملاً %2$s به نظر می‌رسد."
+
+#, c-format
+msgid "%s looks a bit %s."
+msgstr "%1$s کمی %2$s به نظر می‌رسد."
+
+#, c-format
+msgid "%s looks somewhat %s."
+msgstr "%1$s تا حدودی %2$s به نظر می‌رسد."
+
+#, c-format
+msgid "\"Well, then you owe me %s and eleven more pairs of gloves!\""
+msgstr "«خب، پس تو %s و یازده جفت دستکش دیگر به من بدهکار هستی!»"
+
+msgid "\"Well, then you owe me twelve pairs of gloves!\""
+msgstr "«خب، پس تو دوازده جفت دستکش به من بدهکار هستی!»"
+
+#, c-format
+msgid "You dream that %s reconstitutes and rises as %s!"
+msgstr "خواب می‌بینی که %1$s دوباره شکل می‌گیرد و به عنوان %2$s برمی‌خیزد!"
+
+#, c-format
+msgid "You dream that %s transforms and rises as %s!"
+msgstr "خواب می‌بینی که %1$s تغییر شکل می‌دهد و به عنوان %2$s برمی‌خیزد!"
+
+#, c-format
+msgid "%s suddenly reconstitutes and rises as %s!"
+msgstr "%1$s ناگهان دوباره شکل می‌گیرد و به عنوان %2$s برمی‌خیزد!"
+
+#, c-format
+msgid "%s suddenly transforms and rises as %s!"
+msgstr "%1$s ناگهان تغییر شکل می‌دهد و به عنوان %2$s برمی‌خیزد!"
+
+#, c-format
+msgid "%s exclaims \"%s\" then shrugs."
+msgstr "%1$s فریاد می‌زند «%2$s» و سپس شانه‌هایش را بالا می‌اندازد."
+
+#, c-format
+msgid "%s gasps then shrugs."
+msgstr "%1$s نفس‌نفس می‌زند و سپس شانه‌هایش را بالا می‌اندازد."
+
+#, c-format
+msgid "%s exclaims \"%s\" and then turns to flee."
+msgstr "%1$s فریاد می‌زند «%2$s» و سپس برای فرار برمی‌گردد."
+
+#, c-format
+msgid "%s gasps and then turns to flee."
+msgstr "%1$s نفس‌نفس می‌زند و سپس برای فرار برمی‌گردد."
+
+#, c-format
+msgid "You sense %s %s under %s."
+msgstr "تو حس می‌کنی %1$s %2$s زیر %3$s است."
+
+#, c-format
+msgid "%s appear from nowhere!"
+msgstr "%1$s از ناکجا ظاهر می‌شوند!"
+
+#, c-format
+msgid "The lapidifying %s coalesces on the %s!"
+msgstr "%1$s در حال سنگ شدن، روی %2$s به هم می‌پیوندد!"
+
+#, c-format
+msgid "The lapidifying %s drops to the %s!"
+msgstr "%1$s در حال سنگ شدن، روی %2$s می‌افتد!"
+
+#, c-format
+msgid "The lapidifying %s writhes on the %s!"
+msgstr "%1$s در حال سنگ شدن، روی %2$s می‌پیچد!"
+
+msgid "\"Hey, stop picking that lock!\""
+msgstr "«هی، دست از باز کردن آن قفل بردار!»"
+
+#, c-format
+msgid "The silver sears %s flesh!"
+msgstr "نقره گوشت %1$s را می‌سوزاند!"
+
+#, c-format
+msgid "%s zap %s with %s!"
+msgstr "%1$s با %3$s به %2$s شلیک می‌کنند!"
+
+#, c-format
+msgid "%s zaps %s with %s!"
+msgstr "%1$s با %3$s به %2$s شلیک می‌کند!"
+
+#, c-format
+msgid "%s play a %s directed at %s!"
+msgstr "%1$s با یک %2$s به سوی %3$s می‌دمند!"
+
+#, c-format
+msgid "%s plays a %s directed at %s!"
+msgstr "%1$s با یک %2$s به سوی %3$s می‌دمد!"
+
+#, c-format
+msgid "You barely hear %s attempting to incant %s."
+msgstr "تو به سختی می‌شنوی که %1$s تلاش می‌کند %2$s را وردخوانی کند."
+
+#, c-format
+msgid "You dream that you hear %s attempting to incant %s."
+msgstr "تو خواب می‌بینی که می‌شنوی %1$s تلاش می‌کند %2$s را وردخوانی کند."
+
+#, c-format
+msgid "You barely hear %s incant %s."
+msgstr "تو به سختی می‌شنوی که %1$s %2$s را وردخوانی می‌کند."
+
+#, c-format
+msgid "You dream that you hear %s incant %s."
+msgstr "تو خواب می‌بینی که می‌شنوی %1$s %2$s را وردخوانی می‌کند."
+
+#, c-format
+msgid "You hear %s reading %s."
+msgstr "تو می‌شنوی که %1$s %2$s را می‌خواند."
+
+#, c-format
+msgid "You barely hear %s reading %s."
+msgstr "تو به سختی می‌شنوی که %1$s %2$s را می‌خواند."
+
+#, c-format
+msgid "You dream that you hear %s reading %s."
+msgstr "تو خواب می‌بینی که می‌شنوی %1$s %2$s را می‌خواند."
+
+#, c-format
+msgid "%s gaze is reflected by %s %s."
+msgstr "نگاه %1$s توسط %2$s %3$s بازتاب می‌یابد."
+
+#, c-format
+msgid "%s quaffs a burning %s."
+msgstr "%1$s یک %2$s سوزان را می‌نوشد."
+
+#, c-format
+msgid "%s breathe fire on %s."
+msgstr "%1$s روی %2$s آتش می‌دمد."
+
+#, c-format
+msgid "%s breathes fire on %s."
+msgstr "%1$s روی %2$s آتش می‌دمد."
+
+#, c-format
+msgid "%s trills a familiar tune."
+msgstr "%1$s آهنگی آشنا را چهچهه‌وار می‌نوازد."
+
+#, c-format
+msgid "%s trills."
+msgstr "%1$s چهچهه می‌زند."
+
+#, c-format
+msgid "%s toots a familiar tune."
+msgstr "%1$s آهنگی آشنا را می‌نوازد."
+
+#, c-format
+msgid "%s vibrates."
+msgstr "%1$s می‌لرزد."
+
+#, c-format
+msgid "%s produces very attractive and familiar music."
+msgstr "%1$s موسیقی بسیار جذاب و آشنایی تولید می‌کند."
+
+#, c-format
+msgid "%s produces very attractive music."
+msgstr "%1$s موسیقی بسیار جذابی تولید می‌کند."
+
+#, c-format
+msgid "You butcher %s."
+msgstr "تو %1$s را خراب می‌کنی."
+
+#, c-format
+msgid "You manage %s."
+msgstr "تو از عهده %1$s برمی‌آیی."
+
+#, c-format
+msgid "You pull off %s."
+msgstr "%1$s را به انجام می‌رسانی."
+
+msgid "a stepper"
+msgstr "یک استپر"
+
+msgid "a one drop"
+msgstr "یک وان دراپ"
+
+msgid "a slow two"
+msgstr "یک اسلو تو"
+
+msgid "a triple stroke roll"
+msgstr "یک تریپل استروک رول"
+
+msgid "a double shuffle"
+msgstr "یک دابل شافل"
+
+msgid "a half-time shuffle"
+msgstr "یک هاف‌تایم شافل"
+
+msgid "a second line"
+msgstr "یک سکند لاین"
+
+msgid "a train"
+msgstr "یک ترِین"
+
+msgid "Unique items or relics"
+msgstr "آیتم‌های منحصربه‌فرد یا یادگارها"
+
+#, c-format
+msgid "Discovered %s in 'sortloot' order"
+msgstr "کشف %s به ترتیب «sortloot»"
+
+#, c-format
+msgid " You are mimicking%s."
+msgstr " تو در حال تقلید از %1$s هستی."
+
+#, c-format
+msgid " You were mimicking%s."
+msgstr " تو داشتی از %1$s تقلید می‌کردی."
+
+#, c-format
+msgid " You are hiding%s."
+msgstr " تو در حال پنهان شدن %1$s هستی."
+
+#, c-format
+msgid " You were hiding%s."
+msgstr " تو پنهان می‌شدی %1$s."
+
+#, c-format
+msgid " You are trapped in %s."
+msgstr " تو در %1$s گیر افتاده‌ای."
+
+#, c-format
+msgid " You were trapped in %s."
+msgstr " تو در %1$s گیر افتاده بودی."
+
+#, c-format
+msgid " %s is trapped."
+msgstr " %1$s در تله است."
+
+#, c-format
+msgid " %s was trapped."
+msgstr " %1$s در تله بود."
+
+msgid " You are trapped."
+msgstr " تو در تله افتاده‌ای."
+
+msgid " You were trapped."
+msgstr " تو در تله افتاده بودی."
+
+#, c-format
+msgid "More info about \"%.108s\"?"
+msgstr "اطلاعات بیشتر دربارهٔ «%.108s»؟"
+
+#, c-format
+msgid "Monsters currently shown near %s:"
+msgstr "هیولاهای نشان‌داده‌شده در نزدیکی %1$s:"
+
+#, c-format
+msgid "Objects currently shown near %s:"
+msgstr "اشیای نشان‌داده‌شده در نزدیکی %1$s:"
+
+msgid "Monsters currently shown near your position:"
+msgstr "هیولاهای نشان‌داده‌شده در نزدیکی موقعیت تو:"
+
+msgid "Objects currently shown near your position:"
+msgstr "اشیای نشان‌داده‌شده در نزدیکی موقعیت تو:"
+
+msgid "Monsters currently shown near you:"
+msgstr "هیولاهای نشان‌داده‌شده در نزدیکی تو:"
+
+msgid "Objects currently shown near you:"
+msgstr "اشیای نشان‌داده‌شده در نزدیکی تو:"
+
+#, c-format
+msgid "%s, obscured by %s"
+msgstr "%1$s، پنهان‌شده توسط %2$s"
+
+msgid "Nearby seen or remembered traps:"
+msgstr "تله‌های دیده‌شده یا به‌یادمانده در این اطراف:"
+
+msgid "Seen or remembered traps on this level:"
+msgstr "تله‌های دیده‌شده یا به‌یادمانده در این طبقه:"
+
+msgid "Nearby seen or remembered engravings:"
+msgstr "حکاکی‌های دیده یا به‌یادمانده در این نزدیکی:"
+
+msgid "Seen or remembered engravings on this level:"
+msgstr "حکاکی‌های دیده یا به‌یادمانده در این طبقه:"
+
+#, c-format
+msgid "Put what type of objects into %s?"
+msgstr "چه نوع اشیایی را می‌خواهی در %s بگذاری؟"
+
+#, c-format
+msgid "Take what type of objects out of %s?"
+msgstr "چه نوع اشیایی را می‌خواهی از %s برداری؟"
+
+#, c-format
+msgid "Put what into %s?"
+msgstr "چه چیزی را می‌خواهی در %s بگذاری؟"
+
+#, c-format
+msgid "Take what out of %s?"
+msgstr "چه چیزی را می‌خواهی از %s برداری؟"
+
+msgid "You can't tip it while carrying so much."
+msgstr "وقتی این‌قدر بار همراه داری، نمی‌توانی آن را واژگون کنی."
+
+#, c-format
+msgid "What kinds of thing do you want to put into %s? [%s]"
+msgstr "چه نوع چیزهایی را می‌خواهی در %s بگذاری؟ [%s]"
+
+#, c-format
+msgid "What kinds of thing do you want to take out of %s? [%s]"
+msgstr "چه نوع چیزهایی را می‌خواهی از %s برداری؟ [%s]"
+
+#, c-format
+msgid "Dip %s into the fountain?"
+msgstr "%s را در چشمه فرو کنی؟"
+
+#, c-format
+msgid "Dip %s into the sink?"
+msgstr "%s را در سینک فرو کنی؟"
+
+#, c-format
+msgid "Dip %s into the %s?"
+msgstr "%1$s را در %2$s فرو کنی؟"
+
+#, c-format
+msgid "%s glow with %s aura."
+msgstr "%s با هاله‌ای %s می‌درخشند."
+
+#, c-format
+msgid "%s glows with %s aura."
+msgstr "%s با هاله‌ای %s می‌درخشد."
+
+#, c-format
+msgid "The %s crashes on %s saddle and breaks into shards."
+msgstr "%1$s روی زین %2$s می‌کوبد و به تکه‌هایی خرد می‌شود."
+
+#, c-format
+msgid "The %s crashes on %s body and breaks into shards."
+msgstr "%1$s روی بدن %2$s می‌کوبد و به تکه‌هایی خرد می‌شود."
+
+#, c-format
+msgid "The %s crashes on %s head and breaks into shards."
+msgstr "%1$s روی سر %2$s می‌کوبد و به تکه‌هایی خرد می‌شود."
+
+#, c-format
+msgid "%s evaporates."
+msgstr "%s تبخیر می‌شود."
+
+#, c-format
+msgid "%ld of the %s mix with one of %s..."
+msgstr "%1$ld تا از %2$s با یکی از %3$s مخلوط می‌شوند..."
+
+#, c-format
+msgid "%ld of the %s mix with %s..."
+msgstr "%1$ld تا از %2$s با %3$s مخلوط می‌شوند..."
+
+#, c-format
+msgid "The %s mix with one of %s..."
+msgstr "%1$s با یکی از %2$s مخلوط می‌شوند..."
+
+#, c-format
+msgid "The %s mix with %s..."
+msgstr "%1$s با %2$s مخلوط می‌شوند..."
+
+#, c-format
+msgid "The %s mixes with one of %s..."
+msgstr "%1$s با یکی از %2$s مخلوط می‌شود..."
+
+#, c-format
+msgid "The %s mixes with %s..."
+msgstr "%1$s با %2$s مخلوط می‌شود..."
+
+#, c-format
+msgid "%s %s less corroded and rusty."
+msgstr "%1$s اکنون %2$s کمتر خورده‌شده و زنگ‌زده است."
+
+#, c-format
+msgid "%s %s less rusty."
+msgstr "%1$s اکنون %2$s کمتر زنگ‌زده است."
+
+#, c-format
+msgid "%s %s less corroded."
+msgstr "%1$s اکنون %2$s کمتر خورده‌شده است."
+
+#, c-format
+msgid "The %s potion that you dipped into clears."
+msgstr "معجون %s که در آن فرو بردی، شفاف می‌شود."
+
+#, c-format
+msgid "The %s potion that you dipped into turns %s."
+msgstr "معجون %1$s که در آن فرو بردی، به رنگ %2$s در می‌آید."
+
+#, c-format
+msgid "The %s potion turns %s."
+msgstr "معجون %1$s به رنگ %2$s در می‌آید."
+
+msgid "The potion that you dipped into clears."
+msgstr "معجونی که در آن فرو بردی، شفاف می‌شود."
+
+#, c-format
+msgid "The potion that you dipped into turns %s."
+msgstr "معجونی که در آن فرو بردی، به رنگ %s در می‌آید."
+
+#, c-format
+msgid "The potion turns %s."
+msgstr "معجون به رنگ %s در می‌آید."
+
+#, c-format
+msgid "Your %s %s better and you can hear again."
+msgstr "%1$s %2$s بهتر شده و دوباره می‌توانی بشنوی."
+
+#, c-format
+msgid "%s softly glow %s and are now as good as new."
+msgstr "%1$s به آرامی به رنگ %2$s می‌درخشند و حالا مثل روز اول نو شده‌اند."
+
+#, c-format
+msgid "%s softly glows %s and is now as good as new."
+msgstr "%1$s به آرامی به رنگ %2$s می‌درخشد و حالا مثل روز اول نو شده است."
+
+#, c-format
+msgid "%s softly glow with %s aura and are now as good as new."
+msgstr "%1$s به آرامی با هاله‌ای %2$s می‌درخشند و حالا مثل روز اول نو شده‌اند."
+
+#, c-format
+msgid "%s softly glows with %s aura and is now as good as new."
+msgstr "%1$s به آرامی با هاله‌ای %2$s می‌درخشد و حالا مثل روز اول نو شده است."
+
+#, c-format
+msgid "%s softly glow with %s aura."
+msgstr "%1$s به آرامی با هاله‌ای %2$s می‌درخشند."
+
+#, c-format
+msgid "%s softly glows with %s aura."
+msgstr "%1$s به آرامی با هاله‌ای %2$s می‌درخشد."
+
+msgid "You feel an urge to return to the surface."
+msgstr "احساس می‌کنی که باید به سطح زمین برگردی."
+
+msgid "You dream that you feel an urge to return to the surface."
+msgstr "خواب می‌بینی که احساس می‌کنی باید به سطح زمین برگردی."
+
+msgid "You feel ashamed."
+msgstr "احساس شرم می‌کنی."
+
+msgid "You dream that you feel ashamed."
+msgstr "خواب می‌بینی که احساس شرم می‌کنی."
+
+msgid "The blood coagulates."
+msgstr "خون لخته می‌شود."
+
+msgid "The cloud dissipates."
+msgstr "ابر پراکنده می‌شود."
+
+msgid "\"Thou wouldst have words, eh?  I'll give thee a word or two!\""
+msgstr "«حرف می‌خواهی، هان؟ یکی دو کلمه هم من به تو می‌گویم!»"
+
+msgid "\"Talk?  Here is what I have to say!\""
+msgstr "«حرف زدن؟ این چیزی است که من برای گفتن دارم!»"
+
+msgid "\"Pilgrim, I would speak no longer with thee.\""
+msgstr "«ای زائر، دیگر نمی‌خواهم با تو صحبت کنم.»"
+
+#, c-format
+msgid "That shirt is obscured by %s."
+msgstr "آن پیراهن توسط %s پوشانده شده است."
+
+#, c-format
+msgid "Your shirt is obscured by %s."
+msgstr "پیراهنت توسط %s پوشانده شده است."
+
+#, c-format
+msgid "%s violently vibrates for a while, then evaporates."
+msgstr "%s برای مدتی به شدت می‌لرزد، سپس تبخیر می‌شود."
+
+#, c-format
+msgid "%s violently glows for a while, then evaporates."
+msgstr "%s برای مدتی به شدت می‌درخشد، سپس تبخیر می‌شود."
+
+#, c-format
+msgid "%s violently vibrates for a moment."
+msgstr "%s برای لحظه‌ای به شدت می‌لرزد."
+
+#, c-format
+msgid "%s vibrates for a while."
+msgstr "%s برای مدتی می‌لرزد."
+
+#, c-format
+msgid "%s violently glows for a moment."
+msgstr "%s برای لحظه‌ای به شدت می‌درخشد."
+
+#, c-format
+msgid "%s glows for a while."
+msgstr "%s برای مدتی می‌درخشد."
+
+#, c-format
+msgid "%s glows for a moment."
+msgstr "%s برای لحظه‌ای می‌درخشد."
+
+msgid "Asidonhopo once said: the namesake of my enemy is my enemy"
+msgstr "آسیدونهوپو زمانی گفت: همنام دشمن من، دشمن من است"
+
+#, c-format
+msgid "You return to level %d in %s while in debug mode."
+msgstr "در حالت اشکال‌زدایی به طبقهٔ %1$d در %2$s برمی‌گردی."
+
+#, c-format
+msgid "You return to level %d in %s while in explore mode."
+msgstr "در حالت کاوش به طبقهٔ %1$d در %2$s برمی‌گردی."
+
+#, c-format
+msgid "You return to level %d in %s."
+msgstr "به طبقهٔ %1$d در %2$s برمی‌گردی."
+
+#, c-format
+msgid "You owe %s %ld %s!"
+msgstr "به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You owe %s %ld %s for it!"
+msgstr "بابت آن، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You owe %s %ld %s for them!"
+msgstr "بابت آن‌ها، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You owe %s %ld %s for its contents!"
+msgstr "بابت محتویاتش، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You owe %s %ld %s for some of its contents!"
+msgstr "بابت بخشی از محتویاتش، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You owe %s %ld %s for it and its contents!"
+msgstr "بابت آن و محتویاتش، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You owe %s %ld %s for it and some of its contents!"
+msgstr "بابت آن و بخشی از محتویاتش، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You still owe %s %ld %s!"
+msgstr "هنوز به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You still owe %s %ld %s for it!"
+msgstr "هنوز بابت آن، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You still owe %s %ld %s for them!"
+msgstr "هنوز بابت آن‌ها، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You still owe %s %ld %s for its contents!"
+msgstr "هنوز بابت محتویاتش، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You still owe %s %ld %s for some of its contents!"
+msgstr "هنوز بابت بخشی از محتویاتش، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You still owe %s %ld %s for it and its contents!"
+msgstr "هنوز بابت آن و محتویاتش، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "You still owe %s %ld %s for it and some of its contents!"
+msgstr "هنوز بابت آن و بخشی از محتویاتش، به %1$s مبلغ %2$ld %3$s بدهکاری!"
+
+#, c-format
+msgid "\"Cad!  You did %ld %s worth of damage!\"  Pay?"
+msgstr "«پست‌فطرت! به ارزش %1$ld %2$s خسارت زدی!»  می‌پردازی؟"
+
+#, c-format
+msgid "\"Minx!  You did %ld %s worth of damage!\"  Pay?"
+msgstr "«دخترک بی‌حیا! به ارزش %1$ld %2$s خسارت زدی!»  می‌پردازی؟"
+
+#, c-format
+msgid "\"Beast!  You did %ld %s worth of damage!\"  Pay?"
+msgstr "«هیولا! به ارزش %1$ld %2$s خسارت زدی!»  می‌پردازی؟"
+
+#, c-format
+msgid "\"Fiend!  You did %ld %s worth of damage!\"  Pay?"
+msgstr "«دیوصفت! به ارزش %1$ld %2$s خسارت زدی!»  می‌پردازی؟"
+
+#, c-format
+msgid "%s is %s that you decided to burn away %s door!"
+msgstr "%1$s %2$s است چون تصمیم گرفتی در %3$s را بسوزانی!"
+
+#, c-format
+msgid "%s is %s that someone decided to burn away %s door!"
+msgstr "%1$s %2$s است چون کسی تصمیم گرفت در %3$s را بسوزاند!"
+
+#, c-format
+msgid "\"Hey!  Ahem.  Usage fee, %ld %s.\""
+msgstr "«هی! اهم. هزینه استفاده، %1$ld %2$s.»"
+
+#, c-format
+msgid "\"Hey!  Usage fee, %ld %s.\""
+msgstr "«هی! هزینه استفاده، %1$ld %2$s.»"
+
+#, c-format
+msgid "\"Ahem.  Usage fee, %ld %s.\""
+msgstr "«اهم. هزینه استفاده، %1$ld %2$s.»"
+
+#, c-format
+msgid "\"Usage fee, %ld %s.\""
+msgstr "«هزینه استفاده، %1$ld %2$s.»"
+
+#, c-format
+msgid "\"Watch it!  Emptying that will cost you %ld %s.\""
+msgstr "«مواظب باش! خالی کردن آن برایت %1$ld %2$s هزینه دارد.»"
+
+#, c-format
+msgid "\"Whoa!  Emptying that will cost you %ld %s.\""
+msgstr "«اوه! خالی کردن آن برایت %1$ld %2$s هزینه دارد.»"
+
+#, c-format
+msgid "\"Emptying that will cost you %ld %s.\""
+msgstr "«خالی کردن آن برایت %1$ld %2$s هزینه دارد.»"
+
+#, c-format
+msgid "\"That will cost you %ld %s (Yendorian Fuel Tax).\""
+msgstr "«این برایت %1$ld %2$s هزینه دارد (مالیات سوخت یندوری).»"
+
+#, c-format
+msgid "\"You owe an additional %ld %s.\""
+msgstr "«تو %1$ld %2$s اضافی بدهکاری.»"
+
+#, c-format
+msgid "\"You owe %ld %s.\""
+msgstr "«تو %1$ld %2$s بدهکاری.»"
+
+#, c-format
+msgid "\"This is no free library, cad!  You owe an additional %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، عوضی! تو %1$ld %2$s اضافی بدهکاری.»"
+
+#, c-format
+msgid "\"This is no free library, cad!  You owe %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، عوضی! تو %1$ld %2$s بدهکاری.»"
+
+#, c-format
+msgid "\"This is no free library, minx!  You owe an additional %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، دخترکِ لج‌باز! تو %1$ld %2$s دیگر بدهکار هستی.»"
+
+#, c-format
+msgid "\"This is no free library, minx!  You owe %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، دخترکِ لج‌باز! تو %1$ld %2$s بدهکار هستی.»"
+
+#, c-format
+msgid "\"This is no free library, beast!  You owe an additional %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، هیولا! تو %1$ld %2$s دیگر بدهکار هستی.»"
+
+#, c-format
+msgid "\"This is no free library, beast!  You owe %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، هیولا! تو %1$ld %2$s بدهکار هستی.»"
+
+#, c-format
+msgid "\"This is no free library, fiend!  You owe an additional %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، اهریمن! تو %1$ld %2$s دیگر بدهکار هستی.»"
+
+#, c-format
+msgid "\"This is no free library, fiend!  You owe %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، اهریمن! تو %1$ld %2$s بدهکار هستی.»"
+
+#, c-format
+msgid "\"This is no free library, thing!  You owe an additional %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، موجودِ عجیب! تو %1$ld %2$s دیگر بدهکار هستی.»"
+
+#, c-format
+msgid "\"This is no free library, thing!  You owe %ld %s.\""
+msgstr "«اینجا کتابخانه رایگان نیست، موجودِ عجیب! تو %1$ld %2$s بدهکار هستی.»"
+
+#, c-format
+msgid "%s commotions!"
+msgstr "%s سر و صدا به پا می‌کند!"
+
+#, c-format
+msgid "%s staggers."
+msgstr "%s تلوتلو می‌خورد."
+
+#, c-format
+msgid "%s wobbles."
+msgstr "%s لق‌لق می‌خورد."
+
+#, c-format
+msgid "%s flutters."
+msgstr "%s بال‌بال می‌زند."
+
+#, c-format
+msgid "%s falters."
+msgstr "%s سست می‌شود."
+
+#, c-format
+msgid "%s trembles."
+msgstr "%s می‌لرزد."
+
+#, c-format
+msgid "%s pulsates."
+msgstr "%s می‌تپد."
+
+#, c-format
+msgid "%s boings!"
+msgstr "%s بالا و پایین می‌پرد!"
+
+#, c-format
+msgid "%s belches!"
+msgstr "%s آروغ می‌زند!"
+
+#, c-format
+msgid "%s creaks!"
+msgstr "%s جیرجیر می‌کند!"
+
+#, c-format
+msgid "%s rattles!"
+msgstr "%s تلق‌تلق می‌کند!"
+
+#, c-format
+msgid "%s ululates!"
+msgstr "%s زوزه می‌کشد!"
+
+#, c-format
+msgid "%s jingles!"
+msgstr "%s زنگ‌زنگ می‌کند!"
+
+#, c-format
+msgid "%s sniffles!"
+msgstr "%s فین‌فین می‌کند!"
+
+#, c-format
+msgid "%s tinkles!"
+msgstr "%s جرینگ‌جرینگ می‌کند!"
+
+#, c-format
+msgid "%s clatters!"
+msgstr "%s ترق‌تروق می‌کند!"
+
+#, c-format
+msgid "%s sizzles!"
+msgstr "%s جزجز می‌کند!"
+
+#, c-format
+msgid "%s twitters!"
+msgstr "%s جیک‌جیک می‌کند!"
+
+#, c-format
+msgid "%s wheezes!"
+msgstr "%s خس‌خس می‌کند!"
+
+#, c-format
+msgid "%s rustles!"
+msgstr "%s خش‌خش می‌کند!"
+
+#, c-format
+msgid "%s yodels!"
+msgstr "%s آواز یودل سر می‌دهد!"
+
+#, c-format
+msgid "%s murmurs!"
+msgstr "%s زمزمه می‌کند!"
+
+#, c-format
+msgid "%s quacks!"
+msgstr "%s کواک‌کواک می‌کند!"
+
+#, c-format
+msgid "%s rumbles!"
+msgstr "%s غرش می‌کند!"
+
+#, c-format
+msgid "%s gargles!"
+msgstr "%s غرغره می‌کند!"
+
+#, c-format
+msgid "%s warbles!"
+msgstr "%s چهچهه می‌زند!"
+
+#, c-format
+msgid "%s boings."
+msgstr "%s بالا و پایین می‌پرد."
+
+#, c-format
+msgid "%s belches."
+msgstr "%s آروغ می‌زند."
+
+#, c-format
+msgid "%s creaks."
+msgstr "%s جیرجیر می‌کند."
+
+#, c-format
+msgid "%s rattles."
+msgstr "%s تلق‌تلق می‌کند."
+
+#, c-format
+msgid "%s ululates."
+msgstr "%s زوزه می‌کشد."
+
+#, c-format
+msgid "%s jingles."
+msgstr "%s زنگ‌زنگ می‌کند."
+
+#, c-format
+msgid "%s sniffles."
+msgstr "%s فین‌فین می‌کند."
+
+#, c-format
+msgid "%s tinkles."
+msgstr "%s جرینگ‌جرینگ می‌کند."
+
+#, c-format
+msgid "%s clatters."
+msgstr "%s ترق‌تروق می‌کند."
+
+#, c-format
+msgid "%s sizzles."
+msgstr "%s جزجز می‌کند."
+
+#, c-format
+msgid "%s twitters."
+msgstr "%s جیک‌جیک می‌کند."
+
+#, c-format
+msgid "%s wheezes."
+msgstr "%s خس‌خس می‌کند."
+
+#, c-format
+msgid "%s rustles."
+msgstr "%s خش‌خش می‌کند."
+
+#, c-format
+msgid "%s yodels."
+msgstr "%s آواز یودل سر می‌دهد."
+
+#, c-format
+msgid "%s murmurs."
+msgstr "%s پچ‌پچ می‌کند."
+
+#, c-format
+msgid "%s quacks."
+msgstr "%s کواک‌کواک می‌کند."
+
+#, c-format
+msgid "%s rumbles."
+msgstr "%s غرش می‌کند."
+
+#, c-format
+msgid "%s gargles."
+msgstr "%s غرغره می‌کند."
+
+#, c-format
+msgid "%s warbles."
+msgstr "%s چهچهه می‌زند."
+
+#, c-format
+msgid "%s is busy reading a copy of Sandman #8."
+msgstr "%s مشغول خواندن نسخه‌ای از سندمن شماره ۸ است."
+
+#, c-format
+msgid "%s seems to mutter a cantrip."
+msgstr "%s به نظر می‌رسد در حال زمزمه کردن یک افسون کوچک است."
+
+#, c-format
+msgid "%s cajoles you."
+msgstr "%s تو را چاپلوسی می‌کند."
+
+#, c-format
+msgid "%s comes on to you."
+msgstr "%s با تو لاس می‌زند."
+
+#, c-format
+msgid "%s discusses dungeon exploration."
+msgstr "%s درباره اکتشاف سیاه‌چال صحبت می‌کند."
+
+#, c-format
+msgid "%s describes a recent article in \"Spelunker Today\" magazine."
+msgstr "%s مقاله‌ای تازه در مجله «غارنورد امروز» را توصیف می‌کند."
+
+#, c-format
+msgid "%s complains about unpleasant dungeon conditions."
+msgstr "%s از شرایط ناخوشایند سیاه‌چال شکایت می‌کند."
+
+#, c-format
+msgid "%s asks you about the One Ring."
+msgstr "%s درباره حلقه یگانه از تو می‌پرسد."
+
+#, c-format
+msgid "%s discusses hunting."
+msgstr "%s درباره شکار صحبت می‌کند."
+
+#, c-format
+msgid "%s talks about spellcraft."
+msgstr "%s درباره جادوگری صحبت می‌کند."
+
+#, c-format
+msgid "%s talks about mining."
+msgstr "%1$s دربارهٔ معدن‌کاری صحبت می‌کند."
+
+#, c-format
+msgid "%s curses orcs."
+msgstr "%1$s اورک‌ها را لعنت می‌کند."
+
+#, c-format
+msgid "%s asks for a potion of healing."
+msgstr "%1$s یک معجون درمان می‌خواهد."
+
+#, c-format
+msgid "%s wants nothing to do with you."
+msgstr "%1$s نمی‌خواهد هیچ سروکاری با تو داشته باشد."
+
+#, c-format
+msgid "%s threatens you."
+msgstr "%1$s تو را تهدید می‌کند."
+
+#, c-format
+msgid "%s shouts \"Fee Fie Foe Foo!\" and guffaws."
+msgstr "%1$s فریاد می‌زند «فی فی فو فو!» و قهقهه می‌زند."
+
+#, c-format
+msgid "%s complains about a diet of mutton."
+msgstr "%1$s از رژیم غذایی گوشت گوسفند شکایت می‌کند."
+
+#, c-format
+msgid "%s gurgles."
+msgstr "%1$s غرغر می‌کند."
+
+#, c-format
+msgid "%s grunts."
+msgstr "%1$s خرخر می‌کند."
+
+#, c-format
+msgid "%s mumbles incomprehensibly."
+msgstr "%1$s نامفهوم زیر لب غر می‌زند."
+
+#, c-format
+msgid "%s giggles."
+msgstr "%1$s ریزریز می‌خندد."
+
+#, c-format
+msgid "Ah, so you have a copy of /%s/.  I may have been misquoted there."
+msgstr "آه، پس یک نسخه از /%s/ را داری. شاید آنجا نقل‌قول من تحریف شده باشد."
+
+#, c-format
+msgid "%s rouses %s!"
+msgstr "%1$s تکانی به %2$s می‌دهد!"
+
+msgid "You find yourself back on the surface."
+msgstr "می‌بینی که دوباره روی سطح زمین هستی."
+
+msgid "You float gently down to earth."
+msgstr "به آرامی به سمت زمین شناور می‌شوی."
+
+msgid "You feel nostalgic for the Great Smoky Mountains."
+msgstr "احساس دلتنگی برای کوه‌های اسموکی بزرگ داری."
+
+msgid "You are at Death's door.  He is inviting you in."
+msgstr "تو در آستانهٔ مرگ هستی. او تو را به داخل دعوت می‌کند."
+
+msgid "You are at Death's door.  She is inviting you in."
+msgstr "تو در آستانهٔ مرگ هستی. او تو را به داخل دعوت می‌کند."
+
+msgid "You are at Death's door.  It is inviting you in."
+msgstr "تو در آستانهٔ مرگ هستی. آن تو را به داخل دعوت می‌کند."
+
+msgid "You are at Death's door.  They are inviting you in."
+msgstr "تو در آستانهٔ مرگ هستی. آن‌ها تو را به داخل دعوت می‌کنند."
+
+#, c-format
+msgid "Its %s sounds like \"mommy.\""
+msgstr "%1$s آن شبیه «مامان» به نظر می‌رسد."
+
+#, c-format
+msgid "Its %s sounds like \"mommy?\""
+msgstr "%1$s آن شبیه «مامان؟» به نظر می‌رسد."
+
+#, c-format
+msgid "Its %s sounds like \"daddy.\""
+msgstr "%1$s آن شبیه «بابا» به نظر می‌رسد."
+
+#, c-format
+msgid "Its %s sounds like \"daddy?\""
+msgstr "%1$s آن شبیه «بابا؟» به نظر می‌رسد."
+
+#, c-format
+msgid "Its %s seems like \"mommy.\""
+msgstr "%1$s آن مثل «مامان» به نظر می‌رسد."
+
+#, c-format
+msgid "Its %s seems like \"mommy?\""
+msgstr "%1$s آن مثل «مامان؟» به نظر می‌رسد."
+
+#, c-format
+msgid "Its %s seems like \"daddy.\""
+msgstr "%1$s آن مثل «بابا» به نظر می‌رسد."
+
+#, c-format
+msgid "Its %s seems like \"daddy?\""
+msgstr "%1$s آن مثل «بابا؟» به نظر می‌رسد."
+
+#, c-format
+msgid "Their %s sounds like \"mommy.\""
+msgstr "%1$s آن‌ها شبیه «مامان» به نظر می‌رسد."
+
+#, c-format
+msgid "Their %s sounds like \"mommy?\""
+msgstr "%1$s آن‌ها شبیه «مامان؟» به نظر می‌رسد."
+
+#, c-format
+msgid "Their %s sounds like \"daddy.\""
+msgstr "%1$s آن‌ها شبیه «بابا» به نظر می‌رسد."
+
+#, c-format
+msgid "Their %s sounds like \"daddy?\""
+msgstr "%1$s آن‌ها شبیه «بابا؟» به نظر می‌رسد."
+
+#, c-format
+msgid "Their %s seems like \"mommy.\""
+msgstr "%1$s آن‌ها مثل «مامان» به نظر می‌رسد."
+
+#, c-format
+msgid "Their %s seems like \"mommy?\""
+msgstr "%1$s آن‌ها مثل «مامان؟» به نظر می‌رسد."
+
+#, c-format
+msgid "Their %s seems like \"daddy.\""
+msgstr "%1$s آن‌ها مثل «بابا» به نظر می‌رسد."
+
+#, c-format
+msgid "Their %s seems like \"daddy?\""
+msgstr "%1$s آن‌ها مثل «بابا؟» به نظر می‌رسد."
+
+#, c-format
+msgid "You sense some %s %s out of your pack!"
+msgstr "حس می‌کنی که %1$s %2$s از کوله‌پشتی‌ات بیرون می‌آید!"
+
+#, c-format
+msgid "You sense %s %s out of your pack!"
+msgstr "حس می‌کنی %1$s %2$s از کوله‌پشتی‌ات بیرون می‌آید!"
+
+#, c-format
+msgid "You see some %s %s out of %s pack!"
+msgstr "می‌بینی که %1$s %2$s از کوله‌پشتی %3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You dream that you see some %s %s out of %s pack!"
+msgstr "خواب می‌بینی که می‌بینی %1$s %2$s از کوله‌پشتی %3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You sense some %s %s out of %s pack!"
+msgstr "حس می‌کنی که %1$s %2$s از کوله‌پشتی %3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You see %s %s out of %s pack!"
+msgstr "می‌بینی %1$s %2$s از کوله‌پشتی %3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You dream that you see %s %s out of %s pack!"
+msgstr "خواب می‌بینی که می‌بینی %1$s %2$s از کوله‌پشتی %3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You sense %s %s out of %s pack!"
+msgstr "حس می‌کنی %1$s %2$s از کوله‌پشتی %3$s بیرون می‌آید!"
+
+#, c-format
+msgid "You sense some %s %s out of empty water!"
+msgstr "حس می‌کنی که %1$s %2$s از آب خالی بیرون می‌آید!"
+
+#, c-format
+msgid "You sense %s %s out of empty water!"
+msgstr "حس می‌کنی %1$s %2$s از آب خالی بیرون می‌آید!"
+
+#, c-format
+msgid "You sense some %s %s out of thin air!"
+msgstr "حس می‌کنی که %1$s %2$s از هوای رقیق بیرون می‌آید!"
+
+#, c-format
+msgid "You sense %s %s out of thin air!"
+msgstr "حس می‌کنی %1$s %2$s از هوای رقیق بیرون می‌آید!"
+
+#, c-format
+msgid "You sense %s %s out of your pack%s!"
+msgstr "حس می‌کنی %1$s %2$s از کوله‌پشتی‌ات بیرون می‌آید%3$s!"
+
+#, c-format
+msgid "You %s into your spider web!"
+msgstr "تو به درون تار عنکبوت خودت %1$s!"
+
+#, c-format
+msgid "You %s into a spider web!"
+msgstr "تو به درون یک تار عنکبوت %1$s!"
+
+#, c-format
+msgid "You %s onto a polymorph trap!"
+msgstr "تو روی یک تله تغییر شکل %1$s!"
+
+#, c-format
+msgid "You %s over an %s."
+msgstr "روی یک %2$s %1$s می‌روی."
+
+msgid "You feel momentarily lethargic!"
+msgstr "لحظه‌ای احساس سستی می‌کنی!"
+
+msgid "You dream that you feel momentarily lethargic!"
+msgstr "خواب می‌بینی که لحظه‌ای احساس سستی می‌کنی!"
+
+msgid "You feel momentarily lethargic."
+msgstr "لحظه‌ای احساس سستی می‌کنی."
+
+msgid "You dream that you feel momentarily lethargic."
+msgstr "خواب می‌بینی که لحظه‌ای احساس سستی می‌کنی."
+
+msgid "You feel your magical energy drain away!"
+msgstr "حس می‌کنی انرژی جادویی‌ات در حال تخلیه شدن است!"
+
+msgid "You dream that you feel your magical energy drain away!"
+msgstr "خواب می‌بینی که حس می‌کنی انرژی جادویی‌ات در حال تخلیه شدن است!"
+
+msgid "You feel your magical energy drain away."
+msgstr "حس می‌کنی انرژی جادویی‌ات در حال تخلیه شدن است."
+
+msgid "You dream that you feel your magical energy drain away."
+msgstr "خواب می‌بینی که حس می‌کنی انرژی جادویی‌ات در حال تخلیه شدن است."
+
+#, c-format
+msgid "You find yourself over %s."
+msgstr "خودت را بالای %1$s می‌یابی."
+
+#, c-format
+msgid "You are back in %s."
+msgstr "دوباره به %1$s برگشته‌ای."
+
+#, c-format
+msgid "You are back over %s."
+msgstr "دوباره بالای %1$s برگشته‌ای."
+
+#, c-format
+msgid "You are back on %s."
+msgstr "دوباره روی %1$s هستی."
+
+#, c-format
+msgid "Back in %s."
+msgstr "دوباره در %1$s."
+
+#, c-format
+msgid "Back over %s."
+msgstr "دوباره بالای %1$s."
+
+#, c-format
+msgid "Back on %s."
+msgstr "دوباره روی %1$s."
+
+#, c-format
+msgid "There is a container and %s here.  Remove %s?"
+msgstr "یک صندوق و %1$s اینجا هستند. آیا می‌خواهی %2$s را برداری؟"
+
+#, c-format
+msgid "There are containers and %s here.  Remove %s?"
+msgstr "چندین صندوق و %1$s اینجا هستند. آیا می‌خواهی %2$s را برداری؟"
+
+#, c-format
+msgid "There are %s and a container here but you can't reach them while mounted."
+msgstr "%1$s و یک صندوق اینجا هستند، اما در حال سوارکاری نمی‌توانی به آن‌ها دسترسی پیدا کنی."
+
+#, c-format
+msgid "There are %s and a container here but you can't reach them."
+msgstr "%1$s و یک صندوق اینجا هستند، اما نمی‌توانی به آن‌ها دسترسی پیدا کنی."
+
+#, c-format
+msgid "There are %s and containers here but you can't reach them while mounted."
+msgstr "%1$s و چند صندوق اینجا هستند، اما در حال سوارکاری نمی‌توانی به آن‌ها دسترسی پیدا کنی."
+
+#, c-format
+msgid "There are %s and containers here but you can't reach them."
+msgstr "%1$s و چند صندوق اینجا هستند، اما نمی‌توانی به آن‌ها دسترسی پیدا کنی."
+
+#, c-format
+msgid "There is %s here but you can't reach it while mounted."
+msgstr "%1$s اینجاست، اما در حال سوارکاری نمی‌توانی به آن دسترسی پیدا کنی."
+
+#, c-format
+msgid "There is %s here but you can't reach it."
+msgstr "%1$s اینجاست، اما نمی‌توانی به آن دسترسی پیدا کنی."
+
+#, c-format
+msgid "There is %s there but you can't reach it while mounted."
+msgstr "%1$s آنجاست، اما در حال سوارکاری نمی‌توانی به آن دسترسی پیدا کنی."
+
+#, c-format
+msgid "There is %s there but you can't reach it."
+msgstr "%1$s آنجاست، اما نمی‌توانی به آن دسترسی پیدا کنی."
+
+msgid "There is a container here but you can't reach it while mounted."
+msgstr "یک صندوق اینجاست، اما در حال سوارکاری نمی‌توانی به آن دسترسی پیدا کنی."
+
+msgid "There is a container here but you can't reach it."
+msgstr "یک صندوق اینجاست، اما نمی‌توانی به آن دسترسی پیدا کنی."
+
+msgid "There are containers here but you can't reach them while mounted."
+msgstr "چندین صندوق اینجاست، اما در حال سوارکاری نمی‌توانی به آن‌ها دسترسی پیدا کنی."
+
+msgid "There are containers here but you can't reach them."
+msgstr "چندین صندوق اینجاست، اما نمی‌توانی به آن‌ها دسترسی پیدا کنی."
+
+#, c-format
+msgid "You are released from %s."
+msgstr "تو از %1$s آزاد شدی."
+
+#, c-format
+msgid "You and %s are released from %s."
+msgstr "تو و %1$s از %2$s آزاد شدید."
+
+#, c-format
+msgid "%s is released from %s."
+msgstr "%1$s از %2$s آزاد شد."
+
+#, c-format
+msgid "You %s and get dizzy..."
+msgstr "تو %1$s و سرت گیج می‌رود..."
+
+#, c-format
+msgid "You %s and your vision blurs..."
+msgstr "تو %1$s و چشمانت تار می‌شوند..."
+
+#, c-format
+msgid "%s shatter from the force of your blow!"
+msgstr "%1$s از شدت ضربه‌ات خرد می‌شود!"
+
+#, c-format
+msgid "%s shatters from the force of your blow!"
+msgstr "%1$s از شدت ضربه‌ات خرد می‌شود!"
+
+#, c-format
+msgid "%s weapons shatter from the force of your blow!"
+msgstr "سلاح‌های %1$s از شدت ضربه‌ات خرد می‌شوند!"
+
+#, c-format
+msgid "%s weapon shatters from the force of your blow!"
+msgstr "سلاح %1$s از شدت ضربه‌ات خرد می‌شود!"
+
+#, c-format
+msgid "%s flesh is seared!"
+msgstr "گوشت %1$s می‌سوزد!"
+
+#, c-format
+msgid "Your silver ring sears %s flesh!"
+msgstr "انگشتر نقره‌ات گوشت %1$s را می‌سوزاند!"
+
+#, c-format
+msgid "The attack passes harmlessly through %s."
+msgstr "حمله بی‌حاصل از میان %1$s می‌گذرد."
+
+#, c-format
+msgid "%s passes harmlessly through %s."
+msgstr "%1$s بی‌حاصل از میان %2$s می‌گذرد."
+
+#, c-format
+msgid "%s pass harmlessly through %s."
+msgstr "%1$s بی‌حاصل از میان %2$s می‌گذرند."
+
+#, c-format
+msgid "%s is blinded by %s radiance."
+msgstr "%1$s از درخشش %2$s کور شده است."
+
+#, c-format
+msgid "%s snickers."
+msgstr "%1$s پوزخند می‌زند."
+
+#, c-format
+msgid "%s laughs."
+msgstr "%1$s می‌خندد."
+
+#, c-format
+msgid "%s imitates you."
+msgstr "%1$s از تو تقلید می‌کند."
+
+#, c-format
+msgid "%s trumpets!"
+msgstr "%1$s شیپور می‌زند!"
+
+#, c-format
+msgid "%s burbles."
+msgstr "%1$s قل‌قل می‌کند."
+
+#, c-format
+msgid "%s wails mournfully."
+msgstr "%s غمگین زاری می‌کند."
+
+#, c-format
+msgid "%s chirps."
+msgstr "%s جیک‌جیک می‌کند."
+
+#, c-format
+msgid "%s whickers."
+msgstr "%s شیههٔ آرامی می‌کشد."
+
+#, c-format
+msgid "%s whinnies."
+msgstr "%s شیهه می‌کشد."
+
+#, c-format
+msgid "%s drones."
+msgstr "%s وزوز می‌کند."
+
+#, c-format
+msgid "%s buzzes angrily."
+msgstr "%s خشمگین وزوز می‌کند."
+
+#, c-format
+msgid "%s squawks."
+msgstr "%s جیغ گوش‌خراشی می‌کشد."
+
+#, c-format
+msgid "%s squeaks."
+msgstr "%s جیغ‌جیغ می‌کند."
+
+#, c-format
+msgid "%s whispers inaudibly.  All you can make out is \"moon\"."
+msgstr "%s نامفهوم زمزمه می‌کند. تنها چیزی که می‌توانی تشخیص دهی «ماه» است."
+
+msgid "\"I hate this job!\""
+msgstr "«از این کار متنفرم!»"
+
+msgid "\"Who do you think you are, War?\""
+msgstr "«خودت را چه فرض کرده‌ای، جنگ؟»"
+
+msgid "\"What lousy pay we're getting here!\""
+msgstr "«چه حقوق مزخرفی اینجا به ما می‌دهند!»"
+
+msgid "\"The food's not fit for Orcs!\""
+msgstr "«این غذا حتی برای اورک‌ها هم مناسب نیست!»"
+
+msgid "\"My feet hurt, I've been on them all day!\""
+msgstr "«پاهایم درد می‌کند، تمام روز روی آن‌ها بوده‌ام!»"
+
+msgid "\"Resistance is useless!\""
+msgstr "«مقاومت بی‌فایده است!»"
+
+msgid "\"You're dog meat!\""
+msgstr "«تو طعمهٔ سگ‌ها شده‌ای!»"
+
+msgid "\"Surrender!\""
+msgstr "«تسلیم شو!»"
+
+msgid "\"Please undress so I can examine you.\""
+msgstr "«لطفاً لباس‌هایت را درآور تا معاینه‌ات کنم.»"
+
+msgid "\"Put that weapon away before you hurt someone!\""
+msgstr "«پیش از آنکه به کسی آسیب برسانی، آن سلاح را کنار بگذار!»"
+
+msgid "\"We're all doomed.\""
+msgstr "«همه‌مان محکوم به فنا هستیم.»"
+
+msgid "\"It's not too late.\""
+msgstr "«هنوز خیلی دیر نشده است.»"
+
+msgid "\"Anything you say can be used against you.\""
+msgstr "«هر چه بگویی می‌تواند علیه تو استفاده شود.»"
+
+msgid "\"You're under arrest!\""
+msgstr "«تو بازداشتی!»"
+
+msgid "\"Stop in the name of the Law!\""
+msgstr "«به نام قانون بایست!»"
+
+msgid "\"Hello, sailor.\""
+msgstr "«سلام، ملوان.»"
+
+msgid "\"Many enter the dungeon, and few return to the sunlit lands.\""
+msgstr "«بسیاری وارد سیاه‌چال می‌شوند، و عدهٔ کمی به سرزمین‌های آفتاب‌رو بازمی‌گردند.»"
+
+msgid "\"Phase one, collect underpants.\""
+msgstr "«فاز اول، جمع‌آوری لباس زیر.»"
+
+msgid "\"Phase three, profit!\""
+msgstr "«فاز سوم، سود!»"
+
+msgid "\"I'm trapped!\""
+msgstr "«در تله افتاده‌ام!»"
+
+msgid "\"I can't see!\""
+msgstr "«نمی‌توانم ببینم!»"
+
+msgid "\"Get me out of here.\""
+msgstr "«مرا از اینجا بیرون ببر.»"
+
+msgid "\"This will teach you not to disturb me!\""
+msgstr "«این درس عبرتی می‌شود که دیگر مزاحم من نشوی!»"
+
+msgid "\"I'm free!\""
+msgstr "«آزاد شدم!»"
+
+msgid "\"Sorry, I'm all out of wishes.\""
+msgstr "«متأسفم، دیگر آرزویی در بساط ندارم.»"
+
+msgid "\"Nevermore!\""
+msgstr "«هرگز دیگر!»"
+
+msgid "\"Fool!  Your silver sheen does not frighten me!\""
+msgstr "«احمق! درخشش نقره‌ای‌ات مرا نمی‌ترساند!»"
+
+msgid "\"Young Fool!  Your silver sheen does not frighten me!\""
+msgstr "«احمق جوان! درخشش نقره‌ای‌ات مرا نمی‌ترساند!»"
+
+msgid "\"This is my hunting ground that you dare to prowl!\""
+msgstr "«این قلمرو شکار من است که جرات کرده‌ای در آن پرسه بزنی!»"
+
+msgid "\"I only drink... potions.\""
+msgstr "«من فقط... معجون می‌نوشم.»"
+
+msgid "\"How nice to hear you, child of the night!\""
+msgstr "«چه خوب است که صدای تو را می‌شنوم، ای فرزند شب!»"
+
+msgid "\"Good feeding sister!\""
+msgstr "«شکار خوشی داشته باشی، خواهرم!»"
+
+msgid "\"Good feeding brother!\""
+msgstr "«شکار خوشی داشته باشی، برادرم!»"
+
+msgid "\"I can stand this craving no longer!\""
+msgstr "«دیگر نمی‌توانم این اشتیاق را تحمل کنم!»"
+
+msgid "\"I beg you, help me satisfy this growing craving!\""
+msgstr "«التماست می‌کنم، کمکم کن این اشتیاق فزاینده را ارضا کنم!»"
+
+msgid "\"I find myself growing a little weary.\""
+msgstr "«می‌بینم که کمی خسته شده‌ام.»"
+
+msgid "\"Child of the night, I can stand this craving no longer!\""
+msgstr "«ای فرزند شب، دیگر نمی‌توانم این اشتیاق را تحمل کنم!»"
+
+msgid "\"Child of the night, I beg you, help me satisfy this growing craving!\""
+msgstr "«ای فرزند شب، التماست می‌کنم، کمکم کن این اشتیاق فزاینده را ارضا کنم!»"
+
+msgid "\"Child of the night, I find myself growing a little weary.\""
+msgstr "«ای فرزند شب، می‌بینم که کمی خسته شده‌ام.»"
+
+msgid "\"Good evening to you Master!\""
+msgstr "«عصر بخیر، سرورم!»"
+
+msgid "\"Good day to you Master.  Why do we not rest?\""
+msgstr "«روز بخیر، سرورم. چرا استراحت نمی‌کنیم؟»"
+
+#, c-format
+msgid "%s looks rather numb."
+msgstr "%1$s نسبتاً بی‌حس به نظر می‌رسد."
+
+#, c-format
+msgid "%s looks numb."
+msgstr "%1$s بی‌حس به نظر می‌رسد."
+
+#, c-format
+msgid "%s looks rather stupefied."
+msgstr "%1$s نسبتاً گیج و منگ به نظر می‌رسد."
+
+#, c-format
+msgid "%s looks stupefied."
+msgstr "%1$s گیج و منگ به نظر می‌رسد."
+
+#, c-format
+msgid "You see %s shatter."
+msgstr "می‌بینی که %1$s خرد می‌شود."
+
+#, c-format
+msgid "You dream that you see %s shatter."
+msgstr "در خواب می‌بینی که %1$s خرد می‌شود."
+
+#, c-format
+msgid "You sense %s shatter."
+msgstr "حس می‌کنی که %1$s خرد می‌شود."
+
+#, c-format
+msgid "You barely hear %s shatter."
+msgstr "صدای خرد شدن %1$s را به زور می‌شنوی."
+
+#, c-format
+msgid "You dream that you hear %s shatter."
+msgstr "در خواب می‌شنوی که %1$s خرد می‌شود."
+
+msgid "\"Relax, this won't hurt a bit.\""
+msgstr "«آرام باش، این اصلاً درد ندارد.»"
+
+msgid "\"Take off your shirt, please.\""
+msgstr "«لطفاً پیراهنت را درآور.»"
+
+#, c-format
+msgid "Your %s sears %s flesh!"
+msgstr "%1$s گوشت %2$s را می‌سوزاند!"
+
+#, c-format
+msgid "Your %s sears %s!"
+msgstr "%1$s %2$s را می‌سوزاند!"
+
+#, c-format
+msgid "Your silver %s sear %s flesh!"
+msgstr "%1$s نقره‌ای‌ات گوشت %2$s را می‌سوزانند!"
+
+#, c-format
+msgid "Your silver %s sear %s!"
+msgstr "%1$s نقره‌ای‌ات %2$s را می‌سوزانند!"
+
+#, c-format
+msgid "Your silver %s sears %s flesh!"
+msgstr "%1$s نقره‌ای‌ات گوشت %2$s را می‌سوزاند!"
+
+#, c-format
+msgid "Your silver %s sears %s!"
+msgstr "%1$s نقره‌ای‌ات %2$s را می‌سوزاند!"
+
+#, c-format
+msgid "%s radiance penetrates deep into %s flesh!"
+msgstr "درخشش %1$s عمیقاً در گوشت %2$s نفوذ می‌کند!"
+
+#, c-format
+msgid "%s radiance penetrates deep into %s!"
+msgstr "درخشش %1$s عمیقاً در وجود %2$s نفوذ می‌کند!"
+
+#, c-format
+msgid "The light sears %s flesh!"
+msgstr "نور گوشت %s را می‌سوزاند!"
+
+#, c-format
+msgid "Your silver rings sear %s flesh!"
+msgstr "انگشترهای نقره‌ای‌ات گوشت %s را می‌سوزانند!"
+
+#, c-format
+msgid "%s themselves to your %s!"
+msgstr "%s به %s تو جوش می‌خورند!"
+
+#, c-format
+msgid "%s themselves to your dominant right %s!"
+msgstr "%s به %s راست تو، که دست اصلی‌ات است، جوش می‌خورند!"
+
+#, c-format
+msgid "%s themselves to your dominant left %s!"
+msgstr "%s به %s چپ تو، که دست اصلی‌ات است، جوش می‌خورند!"
+
+msgid "You are no longer using two weapons at once."
+msgstr "تو دیگر از دو سلاح هم‌زمان استفاده نمی‌کنی."
+
+msgid "You can no longer wield two weapons at once."
+msgstr "تو دیگر نمی‌توانی دو سلاح را هم‌زمان به دست بگیری."
+
+#, c-format
+msgid "%s remain readied."
+msgstr "%s آماده باقی می‌مانند."
+
+#, c-format
+msgid "%s remains readied."
+msgstr "%s آماده باقی می‌ماند."
+
+#, c-format
+msgid "%s remain wielded."
+msgstr "%s به دست‌گرفته باقی می‌مانند."
+
+#, c-format
+msgid "%s remains wielded."
+msgstr "%s به دست‌گرفته باقی می‌ماند."
+
+#, c-format
+msgid "%s remain as secondary weapon."
+msgstr "%s به عنوان سلاح دوم باقی می‌مانند."
+
+#, c-format
+msgid "%s remains as secondary weapon."
+msgstr "%s به عنوان سلاح دوم باقی می‌ماند."
+
+msgid "You are still turning into slime."
+msgstr "تو هنوز داری به لجن تبدیل می‌شوی."
+
+msgid "You are still turning into stone."
+msgstr "تو هنوز داری به سنگ تبدیل می‌شوی."
+
+#, c-format
+msgid "%s turns to flesh!"
+msgstr "%s به گوشت تبدیل می‌شود!"
+
+#, c-format
+msgid "%s seems fleshier..."
+msgstr "%s گوشتی‌تر به نظر می‌رسد..."
+
+#, c-format
+msgid "%s looks rather fleshy for a moment."
+msgstr "%s برای لحظه‌ای نسبتاً گوشتی به نظر می‌رسد."
+
+#, c-format
+msgid "One of %s glows iridescently."
+msgstr "یکی از %s با بازتاب‌های رنگین‌کمانی می‌درخشد."
+
+msgid "It suddenly comes alive!"
+msgstr "آن ناگهان زنده می‌شود!"
+
+msgid "It suddenly reanimates!"
+msgstr "آن ناگهان دوباره جان می‌گیرد!"
+
+#, c-format
+msgid "It suddenly comes alive as %s!"
+msgstr "آن ناگهان به عنوان %s زنده می‌شود!"
+
+#, c-format
+msgid "It suddenly reanimates as %s!"
+msgstr "آن ناگهان به عنوان %s دوباره جان می‌گیرد!"
+
+#, c-format
+msgid "%s suddenly comes alive as %s!"
+msgstr "%1$s ناگهان به عنوان %2$s زنده می‌شود!"
+
+#, c-format
+msgid "%s suddenly reanimates as %s!"
+msgstr "%1$s ناگهان به عنوان %2$s دوباره جان می‌گیرد!"
+
+#, c-format
+msgid "One of %s suddenly comes alive!"
+msgstr "یکی از %s ناگهان زنده می‌شود!"
+
+#, c-format
+msgid "One of %s suddenly reanimates!"
+msgstr "یکی از %s ناگهان دوباره جان می‌گیرد!"
+
+#, c-format
+msgid "One of %s suddenly comes alive as %s!"
+msgstr "یکی از %1$s ناگهان به عنوان %2$s زنده می‌شود!"
+
+#, c-format
+msgid "One of %s suddenly reanimates as %s!"
+msgstr "یکی از %1$s ناگهان به عنوان %2$s دوباره جان می‌گیرد!"
+
+msgid "You probe beneath it."
+msgstr "زیر آن را بررسی می‌کنی."
+
+#, c-format
+msgid "%s hits it but doesn't hurt."
+msgstr "%s به آن ضربه می‌زند اما آسیبی نمی‌رساند."
+
+#, c-format
+msgid "%s hit it but doesn't hurt."
+msgstr "%s به آن ضربه زد اما آسیبی نرساند."
+
+#, c-format
+msgid "%s hits %s but passes harmlessly through %s."
+msgstr "%1$s به %2$s ضربه می‌زند اما بی‌ضرر از میان %3$s عبور می‌کند."
+
+#, c-format
+msgid "%s hit %s but passes harmlessly through %s."
+msgstr "%1$s به %2$s ضربه زد اما بی‌ضرر از میان %3$s عبور کرد."
+
+#, c-format
+msgid "%s hits it but passes harmlessly through %s."
+msgstr "%1$s به آن ضربه می‌زند اما بی‌ضرر از میان %2$s عبور می‌کند."
+
+#, c-format
+msgid "%s hit it but passes harmlessly through %s."
+msgstr "%1$s به آن ضربه زد اما بی‌ضرر از میان %2$s عبور کرد."
+
+#, c-format
+msgid "%s skips again."
+msgstr "%s دوباره می‌جهد."
+
+msgid "If you specify an unrecognized object name one more time,"
+msgstr "اگر یک بار دیگر نام شیئی ناشناخته را مشخص کنی،"
+
+msgid "If you specify an unrecognized object name two more times,"
+msgstr "اگر دو بار دیگر نام شیئی ناشناخته را مشخص کنی،"
+
+msgid "If you specify an unrecognized object name three more times,"
+msgstr "اگر سه بار دیگر نام شیئی ناشناخته را مشخص کنی،"
+
+msgid "If you specify an unrecognized object name four more times,"
+msgstr "اگر چهار بار دیگر نام شیئی ناشناخته را مشخص کنی،"
+
+msgid "If you specify an unrecognized object name five times,"
+msgstr "اگر پنج بار نام شیئی ناشناخته را مشخص کنی،"
+
+#, c-format
+msgid "You are in %s room."
+msgstr "تو در اتاقی %s هستی."
+
+#, c-format
+msgid "You are in %s area."
+msgstr "تو در محوطه‌ای %s هستی."
+
+#, c-format
+msgid "You remember this as %s room."
+msgstr "اینجا را اتاقی %s به یاد می‌آوری."
+
+#, c-format
+msgid "You remember this as %s area."
+msgstr "اینجا را محوطه‌ای %s به یاد می‌آوری."
+
+#, c-format
+msgid "You remember that as %s room."
+msgstr "آنجا را اتاقی %s به یاد می‌آوری."
+
+#, c-format
+msgid "You remember that as %s area."
+msgstr "آنجا را محوطه‌ای %s به یاد می‌آوری."
+
+msgid "It shines much brighter."
+msgstr "آن بسیار درخشان‌تر می‌تابد."
+
+msgid "It shines much less brightly."
+msgstr "آن بسیار کم‌نورتر می‌تابد."
+
+#, c-format
+msgid "%s %s next to you."
+msgstr "%1$s در کنار تو %2$s."
+
+#, c-format
+msgid "%s %s closer."
+msgstr "%1$s %2$s نزدیک‌تر می‌شود."
+
+#, c-format
+msgid "%s %s further away."
+msgstr "%1$s %2$s دورتر می‌شود."
+
+#, c-format
+msgid "%s attack passes harmlessly through %s."
+msgstr "حمله %1$s بدون هیچ آسیبی از میان %2$s می‌گذرد."
+
+#, c-format
+msgid "%s %s passes harmlessly through %s."
+msgstr "%2$s %1$s بدون هیچ آسیبی از میان %3$s می‌گذرد."
+
+#, c-format
+msgid "%s %s pass harmlessly through %s."
+msgstr "%2$s %1$s بدون هیچ آسیبی از میان %3$s می‌گذرند."
+
+#, c-format
+msgid "Wait!  That %s is really %s!"
+msgstr "صبر کن! آن %1$s در واقع %2$s است!"
+
+#, c-format
+msgid "That %s is %s!"
+msgstr "آن %1$s %2$s است!"
+
+#, c-format
+msgid "That %s actually is %s!"
+msgstr "آن %1$s در واقع %2$s است!"
+
+#, c-format
+msgid "You haven't discovered any %s yet."
+msgstr "تو هنوز هیچ %1$sای کشف نکرده‌ای."
+
+msgid "\"Pilgrim, you enter a desecrated place!\""
+msgstr "«ای زائر، تو وارد مکانی بی‌حرمت شده‌ای!»"
+
+msgid "\"Pilgrim, you enter a sacred place!\""
+msgstr "«ای زائر، تو وارد مکانی مقدس شده‌ای!»"
+
+msgid "\"You desecrate this place by your presence!\""
+msgstr "«تو با حضورت این مکان را بی‌حرمت می‌کنی!»"
+
+msgid "\"Infidel, you have entered Moloch's Sanctum!\""
+msgstr "«ای کافر، تو وارد حرم مولوخ شده‌ای!»"
+
+msgid "\"Be gone!\""
+msgstr "«دور شو!»"
+
+msgid "You experience a sense of peace."
+msgstr "تو احساس آرامش می‌کنی."
+
+msgid "You experience an unusual sense of peace."
+msgstr "تو احساس آرامش غیرمعمولی می‌کنی."
+
+msgid "You have a forbidding feeling..."
+msgstr "تو احساسی شوم داری..."
+
+msgid "You have a strange forbidding feeling..."
+msgstr "تو احساس شوم عجیبی داری..."
+
+msgid "You can't cast that spell."
+msgstr "تو نمی‌توانی آن افسون را بخوانی."
+
+msgid "You are not able to teleport at will."
+msgstr "تو قادر نیستی به اراده خود تله‌پورت کنی."
+
+msgid "You lack the energy for a teleport spell."
+msgstr "تو برای خواندن افسون تله‌پورت انرژی کافی نداری."
+
+msgid "You lack the energy to teleport."
+msgstr "تو برای تله‌پورت کردن انرژی کافی نداری."
+
+msgid "You lack the strength for a teleport spell."
+msgstr "تو برای خواندن افسون تله‌پورت قدرت کافی نداری."
+
+msgid "You lack the strength to teleport."
+msgstr "تو برای تله‌پورت کردن قدرت کافی نداری."
+
+msgid "You are too weak from hunger for a teleport spell."
+msgstr "تو به خاطر گرسنگی برای خواندن افسون تله‌پورت بیش از حد ضعیف هستی."
+
+msgid "You are too weak from hunger to teleport."
+msgstr "تو به خاطر گرسنگی برای تله‌پورت کردن بیش از حد ضعیف هستی."
+
+#, c-format
+msgid "You %s onto a level teleport trap!"
+msgstr "تو روی یک تلهٔ تله‌پورت طبقه %1$s!"
+
+msgid "Note that your AC changed because your armor has been removed for the tutorial."
+msgstr "توجه کن که AC تو تغییر کرد زیرا زره‌ات برای آموزش برداشته شده است."
+
+#, c-format
+msgid "#%.60s: unknown extended command."
+msgstr "#%.60s: فرمان گسترده ناشناخته."
+
+#, c-format
+msgid "Cannot open %s.  Sorry."
+msgstr "نمی‌توان %s را باز کرد. متأسفم."
+
+#, c-format
+msgid "an irregularly shaped %d by %d"
+msgstr "%d در %d با شکل نامنظم"
+
+#, c-format
+msgid "a square %d by %d"
+msgstr "%d در %d مربعی"
+
+#, c-format
+msgid "a rectangular %d by %d"
+msgstr "%d در %d مستطیلی"
+
+#, c-format
+msgid "%s shines less brightly."
+msgstr "%s کم‌نورتر می‌تابد."
+
+#, c-format
+msgid "%s shines brighter."
+msgstr "%s درخشان‌تر می‌تابد."
+
+#, c-format
+msgid "%s shines much less brightly."
+msgstr "%s بسیار کم‌نورتر می‌تابد."
+
+#, c-format
+msgid "%s shines much brighter."
+msgstr "%s بسیار درخشان‌تر می‌تابد."
+
+#, c-format
+msgid "%s shine less brightly."
+msgstr "%s کم‌نورتر می‌تابند."
+
+#, c-format
+msgid "%s shine brighter."
+msgstr "%s درخشان‌تر می‌تابند."
+
+#, c-format
+msgid "%s shine much less brightly."
+msgstr "%s بسیار کم‌نورتر می‌تابند."
+
+#, c-format
+msgid "%s shine much brighter."
+msgstr "%s بسیار درخشان‌تر می‌تابند."
+
+msgid "It shines less brightly."
+msgstr "آن کم‌نورتر می‌تابد."
+
+msgid "It shines brighter."
+msgstr "آن درخشان‌تر می‌تابد."
+
+msgid "They shine less brightly."
+msgstr "آن‌ها کم‌نورتر می‌تابند."
+
+msgid "They shine brighter."
+msgstr "آن‌ها درخشان‌تر می‌تابند."
+
+msgid "They shine much less brightly."
+msgstr "آن‌ها بسیار کم‌نورتر می‌تابند."
+
+msgid "They shine much brighter."
+msgstr "آن‌ها بسیار درخشان‌تر می‌تابند."
+
+#, c-format
+msgid "The adjacent %s coalesce inside your pack."
+msgstr "%s مجاور درون کوله‌پشتی‌ات به هم می‌پیوندند."
+
+#, c-format
+msgid "%s stop."
+msgstr "%s می‌ایستند."
+
+#, c-format
+msgid "%s stops."
+msgstr "%s می‌ایستد."
+
+#, c-format
+msgid "%s crumble."
+msgstr "%s فرو می‌ریزند."
+
+msgid "There are iron bars here but you cannot eat them."
+msgstr "اینجا میله‌های آهنی هست، اما نمی‌توانی آن‌ها را بخوری."
+
+msgid "There are iron bars here but you are too full to eat them."
+msgstr "اینجا میله‌های آهنی هست، اما سیرتر از آنی که آن‌ها را بخوری."
+
+msgid "There are iron bars here; eat them?"
+msgstr "اینجا میله‌های آهنی هست؛ آن‌ها را بخوری؟"
+
+msgid "There are iron bars here; resume eating them?"
+msgstr "اینجا میله‌های آهنی هست؛ خوردنشان را از سر بگیری؟"
+
+#, c-format
+msgid "%s passes through the iron bars."
+msgstr "%s از میان میله‌های آهنی رد می‌شود."
+
+#, c-format
+msgid "%s passes between the iron bars."
+msgstr "%s از لای میله‌های آهنی رد می‌شود."
+
+#, c-format
+msgid "You feel %s trill."
+msgstr "حس می‌کنی %s چهچهه می‌زند."
+
+#, c-format
+msgid "You feel %s toot."
+msgstr "حس می‌کنی %s صدا می‌دهد."
+
+#, c-format
+msgid "%s toots."
+msgstr "%s صدا می‌دهد."
+
+#, c-format
+msgid "%s itself to your %s!"
+msgstr "%s به %s تو جوش می‌خورد!"
+
+#, c-format
+msgid "%s itself to your dominant right %s!"
+msgstr "%s به %s راست تو، که دست اصلی‌ات است، جوش می‌خورد!"
+
+#, c-format
+msgid "%s itself to your dominant left %s!"
+msgstr "%s به %s چپ تو، که دست اصلی‌ات است، جوش می‌خورد!"
+
+#, c-format
+msgid "Lock it with %s?"
+msgstr "با %s قفلش کنی؟"
+
+msgid "You feel something drop from your pack!"
+msgstr "حس می‌کنی چیزی از کوله‌پشتی‌ات بیرون می‌افتد!"
+
+#, c-format
+msgid "You see %s drop out of your pack!"
+msgstr "می‌بینی %s از کوله‌پشتی‌ات بیرون می‌افتد!"
+
+#, c-format
+msgid "You see %s drop out of %s pack!"
+msgstr "می‌بینی %1$s از کوله‌پشتی %2$s بیرون می‌افتد!"
+
+#, c-format
+msgid "You see %s drop out of empty water!"
+msgstr "می‌بینی %s از دل آب بیرون می‌افتد!"
+
+#, c-format
+msgid "You see %s drop out of thin air!"
+msgstr "می‌بینی %s از هوا بیرون می‌افتد!"
+
+#, c-format
+msgid "%s violently glows %s for a while, then evaporates."
+msgstr "%1$s مدتی به شدت به رنگ %2$s می‌درخشد، سپس تبخیر می‌شود."
+
+#, c-format
+msgid "%s vibrates for a moment."
+msgstr "%s لحظه‌ای می‌لرزد."
+
+#, c-format
+msgid "%s violently glows %s for a moment."
+msgstr "%1$s لحظه‌ای به شدت به رنگ %2$s می‌درخشد."
+
+#, c-format
+msgid "%s glows %s for a while."
+msgstr "%1$s مدتی به رنگ %2$s می‌درخشد."
+
+#, c-format
+msgid "%s glows %s for a moment."
+msgstr "%1$s لحظه‌ای به رنگ %2$s می‌درخشد."
+
+#, c-format
+msgid "%sThe castle."
+msgstr "%sقلعه."
+
+#, c-format
+msgid "%sThe castle (play notes \"%s\" to open or close drawbridge)."
+msgstr "%sقلعه (برای باز یا بسته کردن پل متحرک، نت‌های «%s» را بنواز)."
+
+#, c-format
+msgid "%sThe castle (play 5-note tune to open or close drawbridge)."
+msgstr "%sقلعه (برای باز یا بسته کردن پل متحرک، آهنگ ۵ نتی را بنواز)."
+
+#, c-format
+msgid "%s, %s, and %s"
+msgstr "%s، %s و %s"
+
+#, c-format
+msgid "%s, %s, %s, and %s"
+msgstr "%s، %s، %s و %s"
+
+msgid "You are transformed."
+msgstr "تو تغییر شکل یافته‌ای."
+
+msgid "You were transformed."
+msgstr "تو تغییر شکل یافته بودی."
+
+msgid "You are transformed and feel dead inside."
+msgstr "تو تغییر شکل یافته‌ای و در درون احساس مرگ می‌کنی."
+
+msgid "You were transformed and felt dead inside."
+msgstr "تو تغییر شکل یافته بودی و در درون احساس مرگ می‌کردی."
+
+msgid "You are transformed and feel condemned inside."
+msgstr "تو تغییر شکل یافته‌ای و در درون احساس محکومیت می‌کنی."
+
+msgid "You were transformed and felt condemned inside."
+msgstr "تو تغییر شکل یافته بودی و در درون احساس محکومیت می‌کردی."
+
+msgid "You are transformed and feel empty inside."
+msgstr "تو تغییر شکل یافته‌ای و در درون احساس پوچی می‌کنی."
+
+msgid "You were transformed and felt empty inside."
+msgstr "تو تغییر شکل یافته بودی و در درون احساس پوچی می‌کردی."
+
+#, c-format
+msgid "You are currently a %s %s in %s form."
+msgstr "تو در حال حاضر یک %1$s %2$s در قالب %3$s هستی."
+
+#, c-format
+msgid "You were a %s %s in %s form."
+msgstr "تو یک %1$s %2$s در قالب %3$s بودی."
+
+#, c-format
+msgid "You are currently a %s in %s form."
+msgstr "تو در حال حاضر یک %1$s در قالب %2$s هستی."
+
+#, c-format
+msgid "You were a %s in %s form."
+msgstr "تو یک %1$s در قالب %2$s بودی."
+
+#, c-format
+msgid "You are currently in %s %s form."
+msgstr "تو در حال حاضر در قالب %1$s %2$s هستی."
+
+#, c-format
+msgid "You were in %s %s form."
+msgstr "تو در قالب %1$s %2$s بودی."
+
+#, c-format
+msgid "You are currently in %s form."
+msgstr "تو در حال حاضر در قالب %1$s هستی."
+
+#, c-format
+msgid "You were in %s form."
+msgstr "تو در قالب %1$s بودی."
+
+#, c-format
+msgid "You are actually %s."
+msgstr "تو در واقع %1$s هستی."
+
+#, c-format
+msgid "You were actually %s."
+msgstr "تو در واقع %1$s بودی."
+
+msgid "You started out female."
+msgstr "تو در ابتدا زن بودی."
+
+msgid "You started out male."
+msgstr "تو در ابتدا مرد بودی."
+
+#, c-format
+msgid "You started out %s."
+msgstr "تو در ابتدا %1$s بودی."
+
+#, c-format
+msgid "You started out female and %s."
+msgstr "تو در ابتدا زن و %1$s بودی."
+
+#, c-format
+msgid "You started out male and %s."
+msgstr "تو در ابتدا مرد و %1$s بودی."
+
+#, c-format
+msgid "You are riding %s."
+msgstr "تو در حال سواری بر %1$s هستی."
+
+#, c-format
+msgid "You were riding %s."
+msgstr "تو در حال سواری بر %1$s بودی."
+
+#, c-format
+msgid "You and %s are levitating."
+msgstr "تو و %1$s در هوا معلق هستید."
+
+#, c-format
+msgid "You and %s were levitating."
+msgstr "تو و %1$s در هوا معلق بودید."
+
+#, c-format
+msgid "You and %s are flying."
+msgstr "تو و %1$s در حال پرواز هستید."
+
+#, c-format
+msgid "You and %s were flying."
+msgstr "تو و %1$s در حال پرواز بودید."
+
+msgid "You could cling to the ceiling if you weren't underwater."
+msgstr "اگر زیر آب نبودی، می‌توانستی به سقف بچسبی."
+
+msgid "You could have clung to the ceiling if you weren't underwater."
+msgstr "اگر زیر آب نبودی، می‌توانستی به سقف بچسبی."
+
+msgid "You could cling to the ceiling if there was one and you weren't underwater."
+msgstr "اگر سقفی وجود داشت و تو زیر آب نبودی، می‌توانستی به آن بچسبی."
+
+msgid "You could have clung to the ceiling if there was one and you weren't underwater."
+msgstr "اگر سقفی وجود داشت و تو زیر آب نبودی، می‌توانستی به آن بچسبی."
+
+#, c-format
+msgid "You are swallowed by %s and are being digested."
+msgstr "تو توسط %1$s بلعیده شده‌ای و در حال هضم شدن هستی."
+
+#, c-format
+msgid "You were swallowed by %s and were being digested."
+msgstr "تو توسط %1$s بلعیده شده بودی و در حال هضم شدن بودی."
+
+#, c-format
+msgid "You were swallowed by %s and got totally digested."
+msgstr "تو توسط %1$s بلعیده شدی و کاملاً هضم شدی."
+
+#, c-format
+msgid "You are engulfed by %s."
+msgstr "تو توسط %1$s احاطه شده‌ای."
+
+#, c-format
+msgid "You were engulfed by %s."
+msgstr "تو توسط %1$s احاطه شده بودی."
+
+#, c-format
+msgid "You are holding %s (%s)."
+msgstr "تو %1$s (%2$s) را نگه داشته‌ای."
+
+#, c-format
+msgid "You were holding %s (%s)."
+msgstr "تو %1$s (%2$s) را نگه داشته بودی."
+
+#, c-format
+msgid "You are held by %s (%s)."
+msgstr "تو توسط %1$s (%2$s) نگه داشته شده‌ای."
+
+#, c-format
+msgid "You were held by %s (%s)."
+msgstr "تو توسط %1$s (%2$s) نگه داشته شده بودی."
+
+#, c-format
+msgid "You are stuck to %s."
+msgstr "تو به %1$s چسبیده‌ای."
+
+#, c-format
+msgid "You were stuck to %s."
+msgstr "تو به %1$s چسبیده بودی."
+
+#, c-format
+msgid "You have slippery %s."
+msgstr "تو %1$s لیز داری."
+
+#, c-format
+msgid "You had slippery %s."
+msgstr "تو %1$s لیز داشتی."
+
+#, c-format
+msgid "Your skill in %s is limited by being %s with two weapons."
+msgstr "مهارت تو در %1$s به دلیل %2$s بودن با دو سلاح محدود شده است."
+
+#, c-format
+msgid "Your skill in %s is also limited by being %s with two weapons."
+msgstr "مهارت تو در %1$s همچنین به دلیل %2$s بودن با دو سلاح محدود شده است."
+
+#, c-format
+msgid "Your skill in %s was limited by being %s with two weapons."
+msgstr "مهارت تو در %1$s به دلیل %2$s بودن با دو سلاح محدود شده بود."
+
+#, c-format
+msgid "Your skill in %s was also limited by being %s with two weapons."
+msgstr "مهارت تو در %1$s همچنین به دلیل %2$s بودن با دو سلاح محدود شده بود."
+
+#, c-format
+msgid "Your two weapon skill is limited by being %s with %s."
+msgstr "مهارت تو در استفاده از دو سلاح به دلیل %1$s بودن با %2$s محدود شده است."
+
+#, c-format
+msgid "Your two weapon skill is also limited by being %s with %s."
+msgstr "مهارت تو در استفاده از دو سلاح همچنین به دلیل %1$s بودن با %2$s محدود شده است."
+
+#, c-format
+msgid "Your two weapon skill was limited by being %s with %s."
+msgstr "مهارت تو در استفاده از دو سلاح به دلیل %1$s بودن با %2$s محدود شده بود."
+
+#, c-format
+msgid "Your two weapon skill was also limited by being %s with %s."
+msgstr "مهارت تو در استفاده از دو سلاح همچنین به دلیل %1$s بودن با %2$s محدود شده بود."
+
+#, c-format
+msgid "Your two weapon skill is limited by having no skill with %s."
+msgstr "مهارت تو در استفاده از دو سلاح به دلیل نداشتن مهارت در %1$s محدود شده است."
+
+#, c-format
+msgid "Your two weapon skill is also limited by having no skill with %s."
+msgstr "مهارت تو در استفاده از دو سلاح همچنین به دلیل نداشتن مهارت در %1$s محدود شده است."
+
+#, c-format
+msgid "Your two weapon skill was limited by having no skill with %s."
+msgstr "مهارت تو در استفاده از دو سلاح به دلیل نداشتن مهارت در %1$s محدود شده بود."
+
+#, c-format
+msgid "Your two weapon skill was also limited by having no skill with %s."
+msgstr "مهارت تو در استفاده از دو سلاح همچنین به دلیل نداشتن مهارت در %1$s محدود شده بود."
+
+#, c-format
+msgid "You have %s skill with %s and two weapons."
+msgstr "تو مهارت %1$s در %2$s و استفاده از دو سلاح داری."
+
+#, c-format
+msgid "You also have %s skill with %s and two weapons."
+msgstr "تو همچنین مهارت %1$s در %2$s و استفاده از دو سلاح داری."
+
+#, c-format
+msgid "You had %s skill with %s and two weapons."
+msgstr "تو مهارت %1$s در %2$s و استفاده از دو سلاح داشتی."
+
+#, c-format
+msgid "You also had %s skill with %s and two weapons."
+msgstr "تو همچنین مهارت %1$s در %2$s و استفاده از دو سلاح داشتی."
+
+#, c-format
+msgid "You are %s in %s and two weapons."
+msgstr "تو در %2$s و استفاده از دو سلاح %1$s هستی."
+
+#, c-format
+msgid "You also are %s in %s and two weapons."
+msgstr "تو همچنین در %2$s و استفاده از دو سلاح %1$s هستی."
+
+#, c-format
+msgid "You were %s in %s and two weapons."
+msgstr "تو در %2$s و استفاده از دو سلاح %1$s بودی."
+
+#, c-format
+msgid "You also were %s in %s and two weapons."
+msgstr "تو همچنین در %2$s و استفاده از دو سلاح %1$s بودی."
+
+#, c-format
+msgid "You can enhance skills with %s, %s, and two weapons."
+msgstr "تو می‌توانی مهارت‌هایت را با %1$s، %2$s و استفاده از دو سلاح ارتقا دهی."
+
+#, c-format
+msgid "You could have enhanced skills with %s, %s, and two weapons."
+msgstr "تو می‌توانستی مهارت‌هایت را با %1$s، %2$s و استفاده از دو سلاح ارتقا دهی."
+
+#, c-format
+msgid "You can enhance skills with %s and also with %s."
+msgstr "تو می‌توانی مهارت‌هایت را با %1$s و همچنین با %2$s ارتقا دهی."
+
+#, c-format
+msgid "You could have enhanced skills with %s and also with %s."
+msgstr "تو می‌توانستی مهارت‌هایت را با %1$s و همچنین با %2$s ارتقا دهی."
+
+#, c-format
+msgid "You can enhance skills with %s and also with two weapons."
+msgstr "تو می‌توانی مهارت‌هایت را با %1$s و همچنین با استفاده از دو سلاح ارتقا دهی."
+
+#, c-format
+msgid "You could have enhanced skills with %s and also with two weapons."
+msgstr "تو می‌توانستی مهارت‌هایت را با %1$s و همچنین با استفاده از دو سلاح ارتقا دهی."
+
+#, c-format
+msgid "You can enhance skill with %s."
+msgstr "تو می‌توانی مهارتت را با %1$s ارتقا دهی."
+
+#, c-format
+msgid "You could have enhanced skill with %s."
+msgstr "تو می‌توانستی مهارتت را با %1$s ارتقا دهی."
+
+msgid "You can enhance skill with two weapons."
+msgstr "تو می‌توانی مهارتت را در استفاده از دو سلاح ارتقا دهی."
+
+msgid "You could have enhanced skill with two weapons."
+msgstr "تو می‌توانستی مهارتت را در استفاده از دو سلاح ارتقا دهی."
+
+msgid "Your items are protected from fire."
+msgstr "وسایل تو در برابر آتش محافظت شده‌اند."
+
+msgid "Your items are protected from cold."
+msgstr "وسایل تو در برابر سرما محافظت شده‌اند."
+
+msgid "Your items are protected from disintegration."
+msgstr "وسایل تو در برابر متلاشی شدن محافظت شده‌اند."
+
+msgid "Your items are protected from electric shocks."
+msgstr "وسایل تو در برابر شوک‌های الکتریکی محافظت شده‌اند."
+
+msgid "Your items are protected from acid."
+msgstr "وسایل تو در برابر اسید محافظت شده‌اند."
+
+msgid "Your items are somewhat protected from fire."
+msgstr "وسایل تو تا حدی در برابر آتش محافظت شده‌اند."
+
+msgid "Your items are somewhat protected from cold."
+msgstr "وسایل تو تا حدی در برابر سرما محافظت شده‌اند."
+
+msgid "Your items are somewhat protected from disintegration."
+msgstr "وسایل تو تا حدی در برابر متلاشی شدن محافظت شده‌اند."
+
+msgid "Your items are somewhat protected from electric shocks."
+msgstr "وسایل تو تا حدی در برابر شوک‌های الکتریکی محافظت شده‌اند."
+
+msgid "Your items are somewhat protected from acid."
+msgstr "وسایل تو تا حدی در برابر اسید محافظت شده‌اند."
+
+msgid "Your items were protected from fire."
+msgstr "وسایل تو در برابر آتش محافظت شده بودند."
+
+msgid "Your items were protected from cold."
+msgstr "وسایل تو در برابر سرما محافظت شده بودند."
+
+msgid "Your items were protected from disintegration."
+msgstr "وسایل تو در برابر متلاشی شدن محافظت شده بودند."
+
+msgid "Your items were protected from electric shocks."
+msgstr "وسایل تو در برابر شوک‌های الکتریکی محافظت شده بودند."
+
+msgid "Your items were protected from acid."
+msgstr "وسایل تو در برابر اسید محافظت شده بودند."
+
+msgid "Your items were somewhat protected from fire."
+msgstr "وسایل تو تا حدی در برابر آتش محافظت شده بودند."
+
+msgid "Your items were somewhat protected from cold."
+msgstr "وسایل تو تا حدی در برابر سرما محافظت شده بودند."
+
+msgid "Your items were somewhat protected from disintegration."
+msgstr "وسایل تو تا حدی در برابر متلاشی شدن محافظت شده بودند."
+
+msgid "Your items were somewhat protected from electric shocks."
+msgstr "وسایل تو تا حدی در برابر شوک‌های الکتریکی محافظت شده بودند."
+
+msgid "Your items were somewhat protected from acid."
+msgstr "وسایل تو تا حدی در برابر اسید محافظت شده بودند."
+
+msgid "You would levitate if surroundings permitted."
+msgstr "اگر محیط اجازه می‌داد، معلق می‌شدی."
+
+msgid "You would have levitated if surroundings permitted."
+msgstr "اگر محیط اجازه می‌داد، معلق شده بودی."
+
+msgid "You would levitate if not trapped and if surroundings permitted."
+msgstr "اگر در تله نبودی و محیط اجازه می‌داد، معلق می‌شدی."
+
+msgid "You would have levitated if not trapped and if surroundings permitted."
+msgstr "اگر در تله نبودی و محیط اجازه می‌داد، معلق شده بودی."
+
+#, c-format
+msgid "You are aware of the presence of %s."
+msgstr "تو از حضور %1$s آگاهی."
+
+#, c-format
+msgid "You were aware of the presence of %s."
+msgstr "تو از حضور %1$s آگاه بودی."
+
+#, c-format
+msgid "You are polymorphed into %s."
+msgstr "تو به %1$s تغییر شکل داده‌ای."
+
+#, c-format
+msgid "You were polymorphed into %s."
+msgstr "تو به %1$s تغییر شکل داده بودی."
+
+#, c-format
+msgid "You are polymorphed into %s in %s form."
+msgstr "تو به %1$s در قالب %2$s تغییر شکل داده‌ای."
+
+#, c-format
+msgid "You were polymorphed into %s in %s form."
+msgstr "تو به %1$s در قالب %2$s تغییر شکل داده بودی."
+
+#, c-format
+msgid "You are %s in beast form."
+msgstr "تو در قالب جانور، %1$s هستی."
+
+#, c-format
+msgid "You were %s in beast form."
+msgstr "تو در قالب جانور، %1$s بودی."
+
+msgid "You would levitate if not trapped."
+msgstr "اگر در تله نبودی، معلق می‌شدی."
+
+msgid "You would have levitated if not trapped."
+msgstr "اگر در تله نبودی، معلق شده بودی."
+
+msgid "You could cling to the ceiling if there was one."
+msgstr "اگر سقفی وجود داشت، می‌توانستی به آن بچسبی."
+
+msgid "You could have clung to the ceiling if there was one."
+msgstr "اگر سقفی وجود داشت، می‌توانستی به آن چسبیده باشی."
+
+msgid "You could cling to the ceiling if you weren't in the water."
+msgstr "اگر در آب نبودی، می‌توانستی به سقف بچسبی."
+
+msgid "You could have clung to the ceiling if you weren't in the water."
+msgstr "اگر در آب نبودی، می‌توانستی به سقف چسبیده باشی."
+
+msgid "You could cling to the ceiling if there was one and you weren't in the water."
+msgstr "اگر سقفی وجود داشت و در آب نبودی، می‌توانستی به آن بچسبی."
+
+msgid "You could have clung to the ceiling if there was one and you weren't in the water."
+msgstr "اگر سقفی وجود داشت و در آب نبودی، می‌توانستی به آن چسبیده باشی."
+
+msgid "You would polymorph periodically if not locked into your current form."
+msgstr "اگر در قالب فعلی‌ات قفل نشده بودی، به طور دوره‌ای تغییر شکل می‌دادی."
+
+msgid "You would have polymorphed periodically if not locked into your current form."
+msgstr "اگر در قالب فعلی‌ات قفل نشده بودی، به طور دوره‌ای تغییر شکل داده بودی."
+
+msgid "You would change shape periodically if not locked into your current form."
+msgstr "اگر در قالب فعلی‌ات قفل نشده بودی، به طور دوره‌ای تغییر شکل می‌دادی."
+
+msgid "You would have changed shape periodically if not locked into your current form."
+msgstr "اگر در قالب فعلی‌ات قفل نشده بودی، به طور دوره‌ای تغییر شکل داده بودی."
+
+#, c-format
+msgid "You have attained the rank of %s."
+msgstr "تو به درجه %1$s رسیده‌ای."
+
+#, c-format
+msgid "You attained the rank of %s."
+msgstr "تو به درجه %1$s رسیدی."
+
+#, c-format
+msgid "You have a %s bonus to hit%s%s."
+msgstr "تو %1$s پاداش برای ضربه زدن%2$s%3$s داری."
+
+#, c-format
+msgid "You had a %s bonus to hit%s%s."
+msgstr "تو %1$s پاداش برای ضربه زدن%2$s%3$s داشتی."
+
+#, c-format
+msgid "You have a %s penalty to hit%s%s."
+msgstr "تو %1$s جریمه برای ضربه زدن%2$s%3$s داری."
+
+#, c-format
+msgid "You had a %s penalty to hit%s%s."
+msgstr "تو %1$s جریمه برای ضربه زدن%2$s%3$s داشتی."
+
+#, c-format
+msgid "You have a %s damage bonus%s."
+msgstr "تو %1$s پاداش آسیب%2$s داری."
+
+#, c-format
+msgid "You had a %s damage bonus%s."
+msgstr "تو %1$s پاداش آسیب%2$s داشتی."
+
+#, c-format
+msgid "You have a %s damage penalty%s."
+msgstr "تو %1$s جریمه آسیب%2$s داری."
+
+#, c-format
+msgid "You had a %s damage penalty%s."
+msgstr "تو %1$s جریمه آسیب%2$s داشتی."
+
+#, c-format
+msgid "You have a %s defense bonus%s."
+msgstr "تو %1$s پاداش دفاع%2$s داری."
+
+#, c-format
+msgid "You had a %s defense bonus%s."
+msgstr "تو %1$s پاداش دفاع%2$s داشتی."
+
+#, c-format
+msgid "You have a %s defense penalty%s."
+msgstr "تو %1$s جریمه دفاع%2$s داری."
+
+#, c-format
+msgid "You had a %s defense penalty%s."
+msgstr "تو %1$s جریمه دفاع%2$s داشتی."
+
+#, c-format
+msgid "You and %s are tethered to something buried."
+msgstr "تو و %1$s به چیزی دفن‌شده بسته شده‌اید."
+
+#, c-format
+msgid "You and %s were tethered to something buried."
+msgstr "تو و %1$s به چیزی دفن‌شده بسته شده بودید."
+
+msgid "You are tethered to something buried."
+msgstr "تو به چیزی دفن‌شده بسته‌ای."
+
+msgid "You were tethered to something buried."
+msgstr "تو به چیزی دفن‌شده بسته بودی."
+
+#, c-format
+msgid "%s is sinking into %s."
+msgstr "%1$s در حال فرو رفتن در %2$s است."
+
+#, c-format
+msgid "%s was sinking into %s."
+msgstr "%1$s در حال فرو رفتن در %2$s بود."
+
+#, c-format
+msgid "You are sinking into %s."
+msgstr "تو در حال فرو رفتن در %1$s هستی."
+
+#, c-format
+msgid "You were sinking into %s."
+msgstr "تو در حال فرو رفتن در %1$s بودی."
+
+#, c-format
+msgid "%s is stuck in %s."
+msgstr "%1$s در %2$s گیر کرده است."
+
+#, c-format
+msgid "%s was stuck in %s."
+msgstr "%1$s در %2$s گیر کرده بود."
+
+#, c-format
+msgid "You are stuck in %s."
+msgstr "تو در %1$s گیر کرده‌ای."
+
+#, c-format
+msgid "You were stuck in %s."
+msgstr "تو در %1$s گیر کرده بودی."
+
+#, c-format
+msgid "%s is trapped in %s."
+msgstr "%1$s در %2$s گرفتار شده است."
+
+#, c-format
+msgid "%s was trapped in %s."
+msgstr "%1$s در %2$s گرفتار شده بود."
+
+#, c-format
+msgid "You are mimicking%s."
+msgstr "تو در حال تقلید از %1$s هستی."
+
+#, c-format
+msgid "You were mimicking%s."
+msgstr "تو داشتی از %1$s تقلید می‌کردی."
+
+#, c-format
+msgid "You are hiding%s."
+msgstr "تو در حال پنهان شدن %1$s هستی."
+
+#, c-format
+msgid "You were hiding%s."
+msgstr "تو پنهان می‌شدی %1$s."
+
+#, c-format
+msgid "You are trapped in %s."
+msgstr "تو در %1$s گیر افتاده‌ای."
+
+#, c-format
+msgid "You were trapped in %s."
+msgstr "تو در %1$s گیر افتاده بودی."
+
+#, c-format
+msgid "%s is trapped."
+msgstr "%1$s در تله است."
+
+#, c-format
+msgid "%s was trapped."
+msgstr "%1$s در تله بود."
+
+msgid "You are trapped."
+msgstr "تو در تله افتاده‌ای."
+
+msgid "You were trapped."
+msgstr "تو در تله افتاده بودی."
+
+#, c-format
+msgid "%s bellows!"
+msgstr "%s نعره می‌کشد!"
+
+#, c-format
+msgid "%s bellows."
+msgstr "%s نعره می‌کشد."
+
+#, c-format
+msgid "%s buzzes!"
+msgstr "%s وزوز می‌کند!"
+
+#, c-format
+msgid "%s buzzes."
+msgstr "%s وزوز می‌کند."
+
+#, c-format
+msgid "%s commotions."
+msgstr "%s سر و صدا به پا می‌کند."
+
+#, c-format
+msgid "%s groans!"
+msgstr "%s ناله می‌کند!"
+
+#, c-format
+msgid "%s groans."
+msgstr "%s ناله می‌کند."
+
+#, c-format
+msgid "%s growls!"
+msgstr "%s می‌غرد!"
+
+#, c-format
+msgid "%s growls."
+msgstr "%s می‌غرد."
+
+#, c-format
+msgid "%s hisses!"
+msgstr "%s فش‌فش می‌کند!"
+
+#, c-format
+msgid "%s hisses."
+msgstr "%s فش‌فش می‌کند."
+
+#, c-format
+msgid "%s lows!"
+msgstr "%s ماغ می‌کشد!"
+
+#, c-format
+msgid "%s lows."
+msgstr "%s ماغ می‌کشد."
+
+#, c-format
+msgid "%s neighs!"
+msgstr "%s شیهه می‌کشد!"
+
+#, c-format
+msgid "%s neighs."
+msgstr "%s شیهه می‌کشد."
+
+#, c-format
+msgid "%s roars!"
+msgstr "%s می‌غرّد!"
+
+#, c-format
+msgid "%s roars."
+msgstr "%s می‌غرّد."
+
+#, c-format
+msgid "%s screams!"
+msgstr "%s فریاد می‌کشد!"
+
+#, c-format
+msgid "%s screams."
+msgstr "%s فریاد می‌کشد."
+
+#, c-format
+msgid "%s screeches!"
+msgstr "%s جیغ می‌کشد!"
+
+#, c-format
+msgid "%s screeches."
+msgstr "%s جیغ می‌کشد."
+
+#, c-format
+msgid "%s squeals!"
+msgstr "%s جیغ می‌کشد!"
+
+#, c-format
+msgid "%s squeals."
+msgstr "%s جیغ می‌کشد."
+
+#, c-format
+msgid "%s wails!"
+msgstr "%s شیون می‌کند!"
+
+#, c-format
+msgid "%s wails."
+msgstr "%s شیون می‌کند."
+
+#, c-format
+msgid "%s arches!"
+msgstr "%s کمرش را قوس می‌دهد!"
+
+#, c-format
+msgid "%s arches."
+msgstr "%s کمرش را قوس می‌دهد."
+
+#, c-format
+msgid "%s bluffs!"
+msgstr "%s بلوف می‌زند!"
+
+#, c-format
+msgid "%s bluffs."
+msgstr "%s بلوف می‌زند."
+
+#, c-format
+msgid "%s cringes!"
+msgstr "%s خودش را جمع می‌کند!"
+
+#, c-format
+msgid "%s cringes."
+msgstr "%s خودش را جمع می‌کند."
+
+#, c-format
+msgid "%s quivers!"
+msgstr "%s می‌لرزد!"
+
+#, c-format
+msgid "%s quivers."
+msgstr "%s می‌لرزد."
+
+#, c-format
+msgid "%s recoils!"
+msgstr "%s عقب می‌کشد!"
+
+#, c-format
+msgid "%s recoils."
+msgstr "%s عقب می‌کشد."
+
+#, c-format
+msgid "%s screaks!"
+msgstr "%s جیغ گوش‌خراشی می‌کشد!"
+
+#, c-format
+msgid "%s screaks."
+msgstr "%s جیغ گوش‌خراشی می‌کشد."
+
+#, c-format
+msgid "%s snarls!"
+msgstr "%s خرناس می‌کشد!"
+
+#, c-format
+msgid "%s snarls."
+msgstr "%s خرناس می‌کشد."
+
+#, c-format
+msgid "%s thrashes!"
+msgstr "%s دست و پا می‌زند!"
+
+#, c-format
+msgid "%s thrashes."
+msgstr "%s دست و پا می‌زند."
+
+#, c-format
+msgid "%s whimpers!"
+msgstr "%s ناله می‌کند!"
+
+#, c-format
+msgid "%s whimpers."
+msgstr "%s ناله می‌کند."
+
+#, c-format
+msgid "%s whines!"
+msgstr "%s زوزهٔ نالانی می‌کشد!"
+
+#, c-format
+msgid "%s whines."
+msgstr "%s زوزهٔ نالانی می‌کشد."
+
+#, c-format
+msgid "%s yelps!"
+msgstr "%s جیغ کوتاهی می‌کشد!"
+
+#, c-format
+msgid "%s yelps."
+msgstr "%s جیغ کوتاهی می‌کشد."
+
+#, c-format
+msgid "%s yowls!"
+msgstr "%s زوزه می‌کشد!"
+
+#, c-format
+msgid "%s yowls."
+msgstr "%s زوزه می‌کشد."
+
+#, c-format
+msgid "%s beeps!"
+msgstr "%s بیب‌بیب می‌کند!"
+
+#, c-format
+msgid "%s beeps."
+msgstr "%s بیب‌بیب می‌کند."
+
+#, c-format
+msgid "%s sings!"
+msgstr "%s آواز می‌خواند!"
+
+#, c-format
+msgid "%s sings."
+msgstr "%s آواز می‌خواند."
+
+#, c-format
+msgid "%s pops!"
+msgstr "%s تق صدا می‌دهد!"
+
+#, c-format
+msgid "%s pops."
+msgstr "%s تق صدا می‌دهد."
+
+#, c-format
+msgid "%s eeps!"
+msgstr "%s جیغ کوچکی می‌کشد!"
+
+#, c-format
+msgid "%s eeps."
+msgstr "%s جیغ کوچکی می‌کشد."
+
+#, c-format
+msgid "%s hums!"
+msgstr "%s هوم‌هوم می‌کند!"
+
+#, c-format
+msgid "%s hums."
+msgstr "%s هوم‌هوم می‌کند."
+
+#, c-format
+msgid "%s honks!"
+msgstr "%s بوق می‌زند!"
+
+#, c-format
+msgid "%s honks."
+msgstr "%s بوق می‌زند."
+
+#, c-format
+msgid "%s lisps!"
+msgstr "%s نوک‌زبانی حرف می‌زند!"
+
+#, c-format
+msgid "%s lisps."
+msgstr "%s نوک‌زبانی حرف می‌زند."
+
+#, c-format
+msgid "%s coos!"
+msgstr "%s بقبقو می‌کند!"
+
+#, c-format
+msgid "%s coos."
+msgstr "%s بقبقو می‌کند."
+
+#, c-format
+msgid "%s burps!"
+msgstr "%s آروغ می‌زند!"
+
+#, c-format
+msgid "%s burps."
+msgstr "%s آروغ می‌زند."
+
+#, c-format
+msgid "%s moos!"
+msgstr "%s ماغ می‌کشد!"
+
+#, c-format
+msgid "%s moos."
+msgstr "%s ماغ می‌کشد."
+
+#, c-format
+msgid "%s booms!"
+msgstr "%s بوم صدا می‌دهد!"
+
+#, c-format
+msgid "%s booms."
+msgstr "%s بوم صدا می‌دهد."
+
+#, c-format
+msgid "%s oinks!"
+msgstr "%s خرخر می‌کند!"
+
+#, c-format
+msgid "%s oinks."
+msgstr "%s خرخر می‌کند."
+
+#, c-format
+msgid "%s toots!"
+msgstr "%s بوق می‌زند!"
+
+#, c-format
+msgid "%s hoots!"
+msgstr "%s هوهو می‌کند!"
+
+#, c-format
+msgid "%s hoots."
+msgstr "%s هوهو می‌کند."
+
+#, c-format
+msgid "%s barks!"
+msgstr "%s پارس می‌کند!"
+
+#, c-format
+msgid "%s barks."
+msgstr "%s پارس می‌کند."
+
+#, c-format
+msgid "%s yips!"
+msgstr "%s واق‌واق می‌کند!"
+
+#, c-format
+msgid "%s yips."
+msgstr "%s واق‌واق می‌کند."
+
+#, c-format
+msgid "%s meows!"
+msgstr "%s میو می‌کند!"
+
+#, c-format
+msgid "%s meows."
+msgstr "%s میو می‌کند."
+
+#, c-format
+msgid "%s purrs!"
+msgstr "%s خرخر می‌کند!"
+
+#, c-format
+msgid "%s purrs."
+msgstr "%s خرخر می‌کند."
+
+#, c-format
+msgid "%s mews!"
+msgstr "%s میومیو می‌کند!"
+
+#, c-format
+msgid "%s mews."
+msgstr "%s میومیو می‌کند."
+
+#, c-format
+msgid "%s moans!"
+msgstr "%s ناله می‌کند!"
+
+#, c-format
+msgid "%s moans."
+msgstr "%s ناله می‌کند."
+
+#, c-format
+msgid "%s howls!"
+msgstr "%s زوزه می‌کشد!"
+
+#, c-format
+msgid "%s howls."
+msgstr "%s زوزه می‌کشد."
+
+#, c-format
+msgid "%s gasps."
+msgstr "%s نفس‌نفس می‌زند."
+
+#, c-format
+msgid "%s opens."
+msgstr "%s باز می‌شود."
+
+#, c-format
+msgid "%s skips."
+msgstr "%s می‌جهد."
+
+#, c-format
+msgid "That's %s!"
+msgstr "این %s است!"
+
+#, c-format
+msgid "Pick %s%s"
+msgstr "%s%s را انتخاب کن"
+
+#, c-format
+msgid "%ld %s each"
+msgstr "هر کدام %ld %s"
+
+#, c-format
+msgid "sell %lu-%lu"
+msgstr "فروش %lu-%lu"
+
+#, c-format
+msgid "sell %lu"
+msgstr "فروش %lu"
+
+msgid "Whang!"
+msgstr "دانگ!"
+
+msgid "Whap!"
+msgstr "شترق!"
+
+msgid "Flapp!"
+msgstr "شلپ!"
+
+msgid "Clink!"
+msgstr "دینگ!"
+
+msgid "Clonk!"
+msgstr "تق!"
+
+msgid "Uh-oh."
+msgstr "اوه‌اوه."
+
+msgid "Oh my!"
+msgstr "وای خدای من!"
+
+#, c-format
+msgid "Your %s twitches then starts to tingle."
+msgstr "%1$s تو تکان می‌خورد و سپس شروع به مورمور شدن می‌کند."
+
+#, c-format
+msgid "Your %s twitches."
+msgstr "%1$s تو تکان می‌خورد."
+
+#, c-format
+msgid "%s %s reluctantly over %s."
+msgstr "%1$s با بی‌میلی %2$s روی %3$s قدم می‌گذارد."
+
+#, c-format
+msgid "%s %s reluctantly onto %s."
+msgstr "%1$s با بی‌میلی روی %3$s %2$s."
+
+#, c-format
+msgid "Use '%s' to change fast-move mode to 8 units at a time."
+msgstr "از '%s' برای تغییر حالت حرکت سریع به ۸ واحد در هر بار استفاده کن."
+
+#, c-format
+msgid "Use '%s' to change fast-move mode to skipping same glyphs."
+msgstr "از '%s' برای تغییر حالت حرکت سریع به پرش از روی نمادهای مشابه استفاده کن."
+
+#, c-format
+msgid "Type a '%s' when you are at the right place."
+msgstr "وقتی به جای درست رسیدی، یک '%s' تایپ کن."
+
+#, c-format
+msgid "  '%s' describe current spot, prompt if 'more info', move to another spot;"
+msgstr "  '%s' نقطه فعلی را توصیف می‌کند، در صورت نیاز به «اطلاعات بیشتر» می‌پرسد، به نقطه دیگری حرکت کن؛"
+
+#, c-format
+msgid "Unknown direction: '%s' (aborted)."
+msgstr "جهت ناشناخته: «%s» (لغو شد)."
+
+#, c-format
+msgid "Use '%s', '%s', '%s', '%s' to fast-move the cursor, skipping same glyphs."
+msgstr "از «%s»، «%s»، «%s»، «%s» برای حرکت سریع مکان‌نما و رد کردن نمادهای یکسان استفاده کن."
+
+#, c-format
+msgid "Use '%s', '%s', '%s', '%s' to fast-move the cursor, 8 units at a time."
+msgstr "از «%s»، «%s»، «%s»، «%s» برای حرکت سریع مکان‌نما، هر بار ۸ خانه استفاده کن."
+
+msgid "You are caught in a bear trap."
+msgstr "پایت در یک تلهٔ خرس گیر افتاده است."
+
+msgid "You are stuck to the web."
+msgstr "به تار عنکبوت چسبیده‌ای."
+
+msgid "You are stuck in the lava."
+msgstr "در گدازه گیر افتاده‌ای."
+
+#, c-format
+msgid "%s into that poison gas cloud?"
+msgstr "می‌خواهی به درون آن ابر گاز سمی %s؟"
+
+#, c-format
+msgid "%s into that vapor cloud?"
+msgstr "می‌خواهی به درون آن ابر بخار %s؟"
+
+#, c-format
+msgid "%s casts a spell!"
+msgstr "%s افسونی می‌خواند!"
+
+#, c-format
+msgid "%s casts a spell at a spot near you!"
+msgstr "%s افسونی به سوی نقطه‌ای در نزدیکی تو می‌خواند!"
+
+#, c-format
+msgid "%s casts a spell at your displaced image!"
+msgstr "%s افسونی به سوی تصویر جابه‌جاشده‌ات می‌خواند!"
+
+#, c-format
+msgid "%s casts a spell at you!"
+msgstr "%s افسونی به سوی تو می‌خواند!"
+
+#, c-format
+msgid "%s appear."
+msgstr "%s ظاهر می‌شوند."
+
+msgid "You appear to be yourself again."
+msgstr "به نظر می‌رسد دوباره خودت شده‌ای."
+
+#, c-format
+msgid "%s was hidden under the water!"
+msgstr "%s زیر آب پنهان شده بود!"
+
+#, c-format
+msgid "%s boils away."
+msgstr "%s می‌جوشد و بخار می‌شود."
+
+#, c-format
+msgid "%s melts away."
+msgstr "%s آب می‌شود."
+
+#, c-format
+msgid "%s burns to a crisp."
+msgstr "%s کاملاً برشته و سوخته می‌شود."
+
+#, c-format
+msgid "%s seems to flicker."
+msgstr "%s به نظر می‌رسد سوسو می‌زند."
+
+#, c-format
+msgid "%s becomes invisible."
+msgstr "%s نامرئی می‌شود."
+
+#, c-format
+msgid "%s appear!"
+msgstr "%1$s ظاهر می‌شوند!"
+
+#, c-format
+msgid "%s %s over the fire trap!"
+msgstr "%1$s از روی تله آتش %2$s!"
+
+#, c-format
+msgid "%s %s over a fire trap!"
+msgstr "%1$s از روی یک تله آتش %2$s!"
+
+#, c-format
+msgid "%s %s onto the fire trap!"
+msgstr "%1$s روی تله آتش %2$s!"
+
+#, c-format
+msgid "%s %s onto a fire trap!"
+msgstr "%1$s روی یک تله آتش %2$s!"
+
+#, c-format
+msgid "%s produces a familiar, lilting melody."
+msgstr "%1$s یک ملودی آشنا و ریتمیک تولید می‌کند."
+
+#, c-format
+msgid "%s produces a lilting melody."
+msgstr "%1$s نوای دلنشینی می‌نوازد."
+
+#, c-format
+msgid "%s twangs a familiar tune."
+msgstr "%1$s آهنگی آشنا می‌نوازد."
+
+#, c-format
+msgid "%s twangs."
+msgstr "%1$s سیم می‌زند."
+
+msgid "Far out, man!  You can see right through yourself."
+msgstr "عجب چیزی! تو می‌توانی از درون خودت را ببینی."
+
+msgid "Far out, man!  You can't see yourself."
+msgstr "عجب چیزی! تو نمی‌توانی خودت را ببینی."
+
+msgid "Gee!  All of a sudden, you can see right through yourself."
+msgstr "وای! ناگهان، تو می‌توانی از درون خودت را ببینی."
+
+msgid "Gee!  All of a sudden, you can't see yourself."
+msgstr "وای! ناگهان، تو نمی‌توانی خودت را ببینی."
+
+#, c-format
+msgid "%s evaporate."
+msgstr "%s تبخیر می‌شوند."
+
+#, c-format
+msgid "Your right ring softly glows %s."
+msgstr "انگشتر دست راستت به آرامی به رنگ %s می‌درخشد."
+
+#, c-format
+msgid "Your left ring softly glows %s."
+msgstr "انگشتر دست چپت به آرامی به رنگ %s می‌درخشد."
+
+#, c-format
+msgid "%s on a purple background"
+msgstr "%s روی پس‌زمینه بنفش"
+
+#, c-format
+msgid "%s on a yellow background"
+msgstr "%s روی پس‌زمینهٔ زرد"
+
+#, c-format
+msgid "%s on a red background"
+msgstr "%s روی پس‌زمینهٔ قرمز"
+
+#, c-format
+msgid "%s on a blue background"
+msgstr "%s روی پس‌زمینهٔ آبی"
+
+#, c-format
+msgid "%s on an orange background"
+msgstr "%s روی پس‌زمینهٔ نارنجی"
+
+#, c-format
+msgid "%s on a black background"
+msgstr "%s روی پس‌زمینهٔ سیاه"
+
+#, c-format
+msgid "%s on a green background"
+msgstr "%s روی پس‌زمینهٔ سبز"
+
+#, c-format
+msgid "%s on an abstract background"
+msgstr "%s روی پس‌زمینهٔ انتزاعی"
+
+#, c-format
+msgid "%s on a geometric background"
+msgstr "%s روی پس‌زمینهٔ هندسی"
+
+#, c-format
+msgid "%s on a patterned background"
+msgstr "%s روی پس‌زمینهٔ الگودار"
+
+#, c-format
+msgid "%s on a naturalistic background"
+msgstr "%s روی پس‌زمینهٔ طبیعت‌گرایانه"
+
+#, c-format
+msgid "You did %ld %s worth of damage!  Pay?"
+msgstr "به ارزش %1$ld %2$s خسارت زدی!  می‌پردازی؟"
+
+#, c-format
+msgid "There is a container and %s here.  Disarm %s?"
+msgstr "یک صندوق و %1$s اینجا هستند. آیا می‌خواهی %2$s را خنثی کنی؟"
+
+#, c-format
+msgid "There are containers and %s here.  Disarm %s?"
+msgstr "چندین صندوق و %1$s اینجا هستند. آیا می‌خواهی %2$s را خنثی کنی؟"
+
+msgid "(Skill flagged by \"*\" may be enhanced when you're more experienced.)"
+msgstr "(مهارت نشانه‌گذاری‌شده با «*» ممکن است وقتی باتجربه‌تر شدی بهبود یابد.)"
+
+msgid "(Skills flagged by \"*\" may be enhanced when you're more experienced.)"
+msgstr "(مهارت‌های نشانه‌گذاری‌شده با «*» ممکن است وقتی باتجربه‌تر شدی بهبود یابند.)"
+
+msgid "(Skill flagged by \"*\" may be enhanced if skill slots become available.)"
+msgstr "(مهارت نشانه‌گذاری‌شده با «*» ممکن است اگر جایگاه مهارت در دسترست قرار گیرد بهبود یابد.)"
+
+msgid "(Skills flagged by \"*\" may be enhanced if skill slots become available.)"
+msgstr "(مهارت‌های نشانه‌گذاری‌شده با «*» ممکن است اگر جایگاه‌های مهارت در دسترست قرار گیرند بهبود یابند.)"
+
+msgid "(Skill flagged by \"#\" cannot be enhanced any further.)"
+msgstr "(مهارت نشانه‌گذاری‌شده با «#» دیگر قابل بهبود نیست.)"
+
+msgid "(Skills flagged by \"#\" cannot be enhanced any further.)"
+msgstr "(مهارت‌های نشانه‌گذاری‌شده با «#» دیگر قابل بهبود نیستند.)"
+
+#, c-format
+msgid "Your %s twitch."
+msgstr "%s تو دچار انقباض می‌شوند."
+
+#, c-format
+msgid "%s suddenly comes alive!"
+msgstr "%s ناگهان زنده می‌شود!"
+
+#, c-format
+msgid "%s suddenly reanimates!"
+msgstr "%s ناگهان دوباره جان می‌گیرد!"
+
+#, c-format
+msgid "Some objects meld, and %s arises from the pile!"
+msgstr "برخی از اشیاء با هم ترکیب می‌شوند و %s از میان توده سر برمی‌آورد!"
+
+#, c-format
+msgid "Some paper objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء کاغذی با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "Some glassy objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء شیشه‌ای با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "Some gold objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء طلایی با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "Some bony objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء استخوانی با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "Some cloth objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء پارچه‌ای با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "Some leather objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء چرمی با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "Some wood objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء چوبی با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "Some organic objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء ارگانیک با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "Some lithic objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء سنگی با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "Some metal objects meld, and %s arises from the pile!"
+msgstr "برخی اشیاء فلزی با هم ترکیب می‌شوند و %s از میان توده برمی‌خیزد!"
+
+#, c-format
+msgid "%s %s in the distance."
+msgstr "%1$s در دوردست %2$s."
+
+#, c-format
+msgid "Those %s are %s!"
+msgstr "آن %1$sها %2$s هستند!"
