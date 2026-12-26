@@ -14360,7 +14360,7 @@ msgstr "فضای نگاشت فهرست تمام شد."
 #: src/options.c:9268
 #, c-format
 msgid "Autopickup: %s."
-msgstr "Autopickup: %s."
+msgstr "برداشتن خودکار: %s."
 
 #: src/pager.c:848
 msgid "Cannot open 'data' file!"
