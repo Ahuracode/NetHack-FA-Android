@@ -1150,6 +1150,59 @@ nhl10n_gettext(const char *msgid)
     return e ? e->str : msgid;
 }
 
+/* the translation of msgid if it fits in siz bytes, else msgid */
+const char *
+nhl10n_gettext_fit(const char *msgid, size_t siz)
+{
+    const char *tr = nhl10n_gettext(msgid);
+
+    return (tr == msgid || strlen(tr) < siz) ? tr : msgid;
+}
+
+/* snprintf() with the format looked up in the catalog (NHL_SNPRINTF);
+   a translation that does not fit buf is dropped for the English, so a
+   buffer never holds half a sentence.  Adapted from i18n_snprintf_fit()
+   of NetHack PR #1922 (g4b0) */
+int
+nhl10n_snprintf_fit(char *buf, size_t siz, const char *fmt, ...)
+{
+    va_list ap;
+    const char *tr = nhl10n_fmt(fmt);
+    int n = -1;
+
+    if (!buf || !siz)
+        return -1;
+    if (tr != fmt) {
+        char tbuf[1024];
+
+        va_start(ap, fmt);
+        n = nhl10n_vformat_tr(tbuf, sizeof tbuf, fmt, tr, ap);
+        va_end(ap);
+        if (n >= 0 && (size_t) n + 1 < sizeof tbuf && (size_t) n < siz) {
+            (void) memcpy(buf, tbuf, (size_t) n + 1);
+            return n;
+        }
+    }
+    va_start(ap, fmt);
+    n = vsnprintf(buf, siz, fmt, ap);
+    va_end(ap);
+    return n;
+}
+
+/* exact entry, else a whole-sentence format that the composed English
+   text s matches (as nhl10n_gettext() does); NULL, and no miss-log line,
+   when neither translates it.  For lines built outside pline(), such as
+   the ^X attribute lines (approach adapted from NetHack PR #1922) */
+const char *
+nhl10n_lookup_fm(const char *s)
+{
+    const struct nhl_entry *e = s ? find(s) : 0;
+
+    if (e)
+        return e->str;
+    return s ? fm_lookup(s) : (const char *) 0;
+}
+
 /* like nhl10n_gettext() but NULL, and no miss-log line, when the
    catalog has no translation (for callers with further fallbacks) */
 const char *

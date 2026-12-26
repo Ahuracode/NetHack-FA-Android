@@ -167,6 +167,8 @@ enlght_out(const char *buf)
             t = nhl10n_lookup(rest);
             if (!t)
                 t = nhl10n_numtr(rest, tbuf, sizeof tbuf);
+            if (!t) /* whole-sentence format ("You are stuck to %s.") */
+                t = nhl10n_lookup_fm(rest);
             if (t) {
                 Snprintf(lbuf, sizeof lbuf, "%.*s%s", (int) (rest - buf),
                          buf, t);
@@ -291,6 +293,8 @@ enlght_line(
                 }
             }
         }
+        if (!t) /* whole-sentence format, adapted from NetHack PR #1922 */
+            t = nhl10n_lookup_fm(buf + 1);
         if (t) {
             Snprintf(buf, sizeof buf, " %s", t);
             (void) nhl10n_utf8_trim_partial(buf);

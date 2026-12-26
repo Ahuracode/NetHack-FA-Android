@@ -5875,4 +5875,88 @@ safe_qbuf(
     return qbuf;
 }
 
+
+#ifdef NH_L10N
+static const char yfmt[] = "your %s", wfmt[] = "%s's %s";
+#endif
+
+/* "your lamp", "the lamp", "Izchak's lamp": name for obj with its owner,
+   as shk_your() gives it; one phrase for the catalog to look up whole.
+   Adapted from NetHack PR #1922 (g4b0) */
+char *
+owned_name(struct obj *obj, const char *name)
+{
+    char *outbuf = nextobuf();
+
+    (void) shk_your(outbuf, obj);
+#ifdef NH_L10N
+    /* NetHack-FA: the phrase in the language, when the catalog has the
+       owner's format ("your %s", "%s's %s"); Persian has no article */
+    if (nhl10n_fmt(yfmt) != yfmt) {
+        char own[BUFSZ];
+        const char *nm = NHL_(name);
+        size_t n;
+
+        Strcpy(own, outbuf);
+        n = strlen(own);
+        if (!strcmpi(own, "your "))
+            NHL_SNPRINTF(outbuf, BUFSZ, yfmt, nm);
+        else if (!strcmpi(own, "the "))
+            Snprintf(outbuf, BUFSZ, "%s", nm);
+        else if (n > 3 && !strcmp(own + n - 3, "'s ")) {
+            own[n - 3] = '\0';
+            NHL_SNPRINTF(outbuf, BUFSZ, wfmt, own, nm);
+        } else if (n > 2 && !strcmp(own + n - 2, "' ")) {
+            own[n - 2] = '\0';
+            NHL_SNPRINTF(outbuf, BUFSZ, wfmt, own, nm);
+        } else {
+            Snprintf(outbuf, BUFSZ, "%s%s", own, nm);
+        }
+        return outbuf;
+    }
+#endif
+    return strncat(outbuf, name, BUFSZ - 1 - Strlen(outbuf));
+}
+
+/* "the pony's saddle": name with the owner's name; adapted from NetHack
+   PR #1922 (g4b0) */
+char *
+whose_name(const char *owner, const char *name)
+{
+    char *outbuf = nextobuf();
+
+#ifdef NH_L10N
+    /* NetHack-FA: "%s's %s" from the catalog ("<saddle> <pony>") */
+    if (nhl10n_fmt(wfmt) != wfmt) {
+        NHL_SNPRINTF(outbuf, BUFSZ, wfmt, owner, NHL_(name));
+        return outbuf;
+    }
+#endif
+    Snprintf(outbuf, BUFSZ, "%s %s", s_suffix(owner), name);
+    return outbuf;
+}
+
+/* up to four phrases in one: "A", "A and B", "A, B, and C"...; each joining
+   format is a catalog entry of its own.  Adapted from i18n_list() of NetHack
+   PR #1922 (g4b0) */
+void
+i18n_list(char *buf, size_t siz, const char *const *part, int num)
+{
+    switch (num) {
+    case 4:
+        NHL_SNPRINTF(buf, siz, "%s, %s, %s, and %s",
+                     part[0], part[1], part[2], part[3]);
+        break;
+    case 3:
+        NHL_SNPRINTF(buf, siz, "%s, %s, and %s", part[0], part[1], part[2]);
+        break;
+    case 2:
+        NHL_SNPRINTF(buf, siz, "%s and %s", part[0], part[1]);
+        break;
+    default:
+        copynchars(buf, (num == 1) ? part[0] : "", (int) siz - 1);
+        break;
+    }
+}
+
 /*objnam.c*/

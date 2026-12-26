@@ -42,6 +42,9 @@ extern const char *nhl10n_fmt(const char *fmt);
 extern int nhl10n_fmt_bare(const char *fmt);
 extern void nhl10n_misslog(const char *kind, const char *s);
 extern const char *nhl10n_lookup(const char *msgid);
+extern const char *nhl10n_lookup_fm(const char *s);
+extern const char *nhl10n_gettext_fit(const char *msgid, size_t siz);
+extern int nhl10n_snprintf_fit(char *buf, size_t siz, const char *fmt, ...);
 extern const char *nhl10n_numtr(const char *s, char *out, size_t outsz);
 #ifndef NHL10N_STANDALONE
 extern void nhl10n_display_file(const char *fname, boolean complain);
@@ -82,12 +85,17 @@ extern char *nhl10n_isolate(char *buf, size_t bufsz, const char *s,
 #define NHL_(s) nhl10n_gettext(s)
 #define NHL_P(ctx, s) nhl10n_pgettext((ctx), (s))
 #define NHL_FMT(s) nhl10n_fmt(s)
+/* snprintf() of a whole translated format (falls back to the English) */
+#define NHL_SNPRINTF nhl10n_snprintf_fit
+#define NHL_FIT(s, siz) nhl10n_gettext_fit((s), (siz))
 
 #else /* !NH_L10N */
 
 #define NHL_(s) (s)
 #define NHL_P(ctx, s) (s)
 #define NHL_FMT(s) (s)
+#define NHL_SNPRINTF Snprintf
+#define NHL_FIT(s, siz) (s)
 
 #endif /* NH_L10N */
 

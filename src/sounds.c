@@ -397,6 +397,21 @@ growl_sound(struct monst *mtmp)
     return ret;
 }
 
+DISABLE_WARNING_FORMAT_NONLITERAL
+
+/* "Fido growls!"; the verb is made part of the format, so that what gets
+   looked up for a translation is the whole sentence */
+void
+verb_msg(const char *who, const char *verb, char punct)
+{
+    char fmt[QBUFSZ];
+
+    Sprintf(fmt, "%%s %s%c", vtense((char *) 0, verb), punct);
+    pline(fmt, who);
+}
+
+RESTORE_WARNING_FORMAT_NONLITERAL
+
 /* the sounds of a seriously abused pet, including player attacking it */
 void
 growl(struct monst *mtmp)
@@ -413,8 +428,7 @@ growl(struct monst *mtmp)
         growl_verb = growl_sound(mtmp);
     if (growl_verb) {
         if (canseemon(mtmp) || !Deaf) {
-            pline("%s %s!", Monnam(mtmp),
-                  NHL_(vtense((char *) 0, growl_verb)));
+            verb_msg(Monnam(mtmp), growl_verb, '!');
             iflags.last_msg = PLNMSG_GROWL;
             if (svc.context.run)
                 nomul(0);
@@ -465,8 +479,7 @@ yelp(struct monst *mtmp)
         }
     if (yelp_verb) {
         Soundeffect(se, 70);  /* Soundeffect() handles Deaf or not Deaf */
-        pline("%s %s!", Monnam(mtmp),
-              NHL_(vtense((char *) 0, yelp_verb)));
+        verb_msg(Monnam(mtmp), yelp_verb, '!');
         if (svc.context.run)
             nomul(0);
         wake_nearto(mtmp->mx, mtmp->my, mtmp->data->mlevel * 12);
@@ -506,7 +519,7 @@ whimper(struct monst *mtmp)
         if (!Hallucination) {
             Soundeffect(se, 50);
         }
-        pline("%s %s.", Monnam(mtmp), vtense((char *) 0, whimper_verb));
+        verb_msg(Monnam(mtmp), whimper_verb, '.');
         if (svc.context.run)
             nomul(0);
         wake_nearto(mtmp->mx, mtmp->my, mtmp->data->mlevel * 6);
@@ -681,7 +694,7 @@ int /* check calls to this */
 domonnoise(struct monst *mtmp)
 {
     char verbuf[BUFSZ];
-    const char *pline_msg = 0, /* Monnam(mtmp) will be prepended */
+    const char *pline_msg = 0, /* a format, for Monnam(mtmp) */
         *verbl_msg = 0,                 /* verbalize() */
         *verbl_msg_mcan = 0;            /* verbalize() if cancelled */
     struct permonst *ptr = mtmp->data;
@@ -738,8 +751,9 @@ domonnoise(struct monst *mtmp)
         } else {
             /* approximation of GEICO's advertising slogan (it actually
                concludes with "save you 15% or more on car insurance.") */
-            Sprintf(verbuf, "15 minutes could save you 15 %s.",
-                    currency(15L)); /* "zorkmids" */
+            NHL_SNPRINTF(verbuf, sizeof verbuf,
+                              "15 minutes could save you 15 %s.",
+                              currency(15L)); /* "zorkmids" */
             verbl_msg = verbuf;
         }
         break;
@@ -760,25 +774,32 @@ domonnoise(struct monst *mtmp)
 
         if (mtmp->mtame) {
             if (kindred) {
-                Sprintf(verbuf,isnight ? "Good evening to you Master%s" : "Good day to you Master%s",
-                        isnight ? "!" : ".  Why do we not rest?");
-                verbl_msg = verbuf;
+                verbl_msg = isnight
+                            ? "Good evening to you Master!"
+                            : "Good day to you Master.  Why do we not rest?";
+            } else if (nightchild) {
+                verbl_msg = midnight()
+                            ? "Child of the night, I can stand this craving"
+                              " no longer!"
+                            : isnight
+                              ? "Child of the night, I beg you, help me"
+                                " satisfy this growing craving!"
+                              : "Child of the night, I find myself growing"
+                                " a little weary.";
             } else {
-                Sprintf(verbuf,nightchild ? "Child of the night, %s" : "%s",
-                        midnight()
-                         ? "I can stand this craving no longer!"
-                         : isnight
-                          ? "I beg you, help me satisfy this growing craving!"
-                          : "I find myself growing a little weary.");
-                verbl_msg = verbuf;
+                verbl_msg = midnight()
+                            ? "I can stand this craving no longer!"
+                            : isnight
+                              ? "I beg you, help me satisfy this growing"
+                                " craving!"
+                              : "I find myself growing a little weary.";
             }
         } else if (mtmp->mpeaceful) {
             if (kindred && isnight) {
-                Sprintf(verbuf,flags.female ? "Good feeding sister!" : "Good feeding brother!");
-                verbl_msg = verbuf;
+                verbl_msg = flags.female ? "Good feeding sister!"
+                                         : "Good feeding brother!";
             } else if (nightchild && isnight) {
-                Sprintf(verbuf, "How nice to hear you, child of the night!");
-                verbl_msg = verbuf;
+                verbl_msg = "How nice to hear you, child of the night!";
             } else
                 verbl_msg = "I only drink... potions.";
         } else {
@@ -796,22 +817,24 @@ domonnoise(struct monst *mtmp)
             } else if (gy.youmonst.data == &mons[PM_SILVER_DRAGON]
                        || gy.youmonst.data == &mons[PM_BABY_SILVER_DRAGON]) {
                 /* Silver dragons are silver in color, not made of silver */
-                Sprintf(verbuf,
-                        "%s!  Your silver sheen"" does not frighten me!",
-                        (gy.youmonst.data == &mons[PM_SILVER_DRAGON])
-                            ? "Fool"
-                            : "Young Fool");
-                verbl_msg = verbuf;
+                verbl_msg = (gy.youmonst.data == &mons[PM_SILVER_DRAGON])
+                            ? "Fool!  Your silver sheen does not frighten me!"
+                            : "Young Fool!  Your silver sheen does not"
+                              " frighten me!";
             } else {
                 vampindex = rn2(SIZE(vampmsg));
                 if (vampindex == 0) {
-                    Sprintf(verbuf, vampmsg[vampindex], body_part(BLOOD));
+                    NHL_SNPRINTF(verbuf, sizeof verbuf,
+                                      vampmsg[vampindex], body_part(BLOOD));
                     verbl_msg = verbuf;
                 } else if (vampindex == 1) {
-                    Sprintf(verbuf, vampmsg[vampindex],
-                            Upolyd ? an(pmname(&mons[u.umonnum],
-                                               flags.female ? FEMALE : MALE))
-                                   : an(racenoun));
+                    NHL_SNPRINTF(verbuf, sizeof verbuf,
+                                      vampmsg[vampindex],
+                                      Upolyd
+                                      ? an(pmname(&mons[u.umonnum],
+                                                        flags.female
+                                                        ? FEMALE : MALE))
+                                      : an(racenoun));
                     verbl_msg = verbuf;
                 } else
                     verbl_msg = vampmsg[vampindex];
@@ -830,25 +853,25 @@ domonnoise(struct monst *mtmp)
             wake_nearto(mtmp->mx, mtmp->my, 11 * 11);
         } else {
             pline_msg =
-                "whispers inaudibly.  All you can make out is \"moon\".";
+                "%s whispers inaudibly.  All you can make out is \"moon\".";
         }
         break;
     case MS_BARK:
         if (flags.moonphase == FULL_MOON && night()) {
-            pline_msg = "howls.";
+            pline_msg = "%s howls.";
         } else if (mtmp->mpeaceful) {
             if (mtmp->mtame
                 && (mtmp->mconf || mtmp->mflee || mtmp->mtrapped
                     || svm.moves > EDOG(mtmp)->hungrytime || mtmp->mtame < 5))
-                pline_msg = "whines.";
+                pline_msg = "%s whines.";
             else if (mtmp->mtame && EDOG(mtmp)->hungrytime > svm.moves + 1000)
-                pline_msg = "yips.";
+                pline_msg = "%s yips.";
             else {
                 if (ptr != &mons[PM_DINGO]) /* dingos do not actually bark */
-                    pline_msg = "barks.";
+                    pline_msg = "%s barks.";
             }
         } else {
-            pline_msg = "growls.";
+            pline_msg = "%s growls.";
         }
         break;
     case MS_MEW:
@@ -856,16 +879,16 @@ domonnoise(struct monst *mtmp)
             if (mtmp->mconf || mtmp->mflee || mtmp->mtrapped
                 || mtmp->mtame < 5) {
                 Soundeffect(se_feline_yowl, 80);
-                pline_msg = "yowls.";
+                pline_msg = "%s yowls.";
             } else if (svm.moves > EDOG(mtmp)->hungrytime) {
                 Soundeffect(se_feline_meow, 80);
-                pline_msg = "meows.";
+                pline_msg = "%s meows.";
             } else if (EDOG(mtmp)->hungrytime > svm.moves + 1000) {
                 Soundeffect(se_feline_purr, 40);
-                pline_msg = "purrs.";
+                pline_msg = "%s purrs.";
             } else {
                 Soundeffect(se_feline_mew, 60);
-                pline_msg = "mews.";
+                pline_msg = "%s mews.";
             }
             break;
         }
@@ -873,96 +896,96 @@ domonnoise(struct monst *mtmp)
         /*FALLTHRU*/
     case MS_GROWL:
         Soundeffect((mtmp->mpeaceful ? se_snarl : se_growl), 80);
-        pline_msg = mtmp->mpeaceful ? "snarls." : "growls!";
+        pline_msg = mtmp->mpeaceful ? "%s snarls." : "%s growls!";
         break;
     case MS_ROAR:
         Soundeffect((mtmp->mpeaceful ? se_snarl : se_roar), 80);
-        pline_msg = mtmp->mpeaceful ? "snarls." : "roars!";
+        pline_msg = mtmp->mpeaceful ? "%s snarls." : "%s roars!";
         break;
     case MS_SQEEK:
         Soundeffect(se_squeak, 80);
-        pline_msg = "squeaks.";
+        pline_msg = "%s squeaks.";
         break;
     case MS_SQAWK:
         if (ptr == &mons[PM_RAVEN] && !mtmp->mpeaceful) {
             verbl_msg = "Nevermore!";
         } else {
             Soundeffect(se_squawk, 80);
-            pline_msg = "squawks.";
+            pline_msg = "%s squawks.";
         }
         break;
     case MS_HISS:
         if (!mtmp->mpeaceful) {
             Soundeffect(se_hiss, 80);
-            pline_msg = "hisses!";
+            pline_msg = "%s hisses!";
         } else {
             return ECMD_OK; /* no sound */
         }
         break;
     case MS_BUZZ:
         Soundeffect((mtmp->mpeaceful ? se_buzz : se_angry_drone), 80);
-        pline_msg = mtmp->mpeaceful ? "drones." : "buzzes angrily.";
+        pline_msg = mtmp->mpeaceful ? "%s drones." : "%s buzzes angrily.";
         break;
     case MS_GRUNT:
         Soundeffect(se_grunt, 60);
-        pline_msg = "grunts.";
+        pline_msg = "%s grunts.";
         break;
     case MS_NEIGH:
         if (mtmp->mtame < 5) {
             Soundeffect(se_equine_neigh, 60);
-            pline_msg = "neighs.";
+            pline_msg = "%s neighs.";
         } else if (svm.moves > EDOG(mtmp)->hungrytime) {
             Soundeffect(se_equine_whinny, 60);
-            pline_msg = "whinnies.";
+            pline_msg = "%s whinnies.";
         } else {
             Soundeffect(se_equine_whicker, 60);
-            pline_msg = "whickers.";
+            pline_msg = "%s whickers.";
         }
         break;
     case MS_MOO:
         Soundeffect(se_bovine_moo, 80);
-        pline_msg = "moos.";
+        pline_msg = "%s moos.";
         break;
     case MS_BELLOW:
         Soundeffect((ptr->mlet == S_QUADRUPED) ? se_bovine_bellow
                                                : se_croc_bellow,
                     80);
-        pline_msg = "bellows!";
+        pline_msg = "%s bellows!";
         break;
     case MS_CHIRP:
         Soundeffect(se_chirp, 60);
-        pline_msg = "chirps.";
+        pline_msg = "%s chirps.";
         break;
     case MS_WAIL:
         Soundeffect(se_sad_wailing, 60);
-        pline_msg = "wails mournfully.";
+        pline_msg = "%s wails mournfully.";
         break;
     case MS_GROAN:
         if (!rn2(3)) {
             Soundeffect(se_groan, 60);
-            pline_msg = "groans.";
+            pline_msg = "%s groans.";
         }
         break;
     case MS_GURGLE:
         Soundeffect(se_gurgle, 60);
-        pline_msg = "gurgles.";
+        pline_msg = "%s gurgles.";
         break;
     case MS_BURBLE:
         Soundeffect(se_jabberwock_burble, 60);
-        pline_msg = "burbles.";
+        pline_msg = "%s burbles.";
         break;
     case MS_TRUMPET:
         Soundeffect(se_elephant_trumpet, 60);
-        pline_msg = "trumpets!";
+        pline_msg = "%s trumpets!";
         wake_nearto(mtmp->mx, mtmp->my, 11 * 11);
         break;
     case MS_SHRIEK:
         Soundeffect(se_shriek, 60);
-        pline_msg = "shrieks.";
+        pline_msg = "%s shrieks.";
         aggravate();
         break;
     case MS_IMITATE:
-        pline_msg = "imitates you.";
+        pline_msg = "%s imitates you.";
         break;
     case MS_BONES:
         Soundeffect(se_bone_rattle, 60);
@@ -974,25 +997,25 @@ domonnoise(struct monst *mtmp)
         break;
     case MS_LAUGH: {
         static const char *const laugh_msg[4] = {
-            "giggles.", "chuckles.", "snickers.", "laughs.",
+            "%s giggles.", "%s chuckles.", "%s snickers.", "%s laughs.",
         };
         Soundeffect(se_laughter, 60);
         pline_msg = laugh_msg[rn2(4)];
         break;
     }
     case MS_MUMBLE:
-        pline_msg = "mumbles incomprehensibly.";
+        pline_msg = "%s mumbles incomprehensibly.";
         break;
     case MS_ORC: /* this used to be an alias for grunt, now it is distinct */
         Soundeffect(se_orc_grunt, 60);
-        pline_msg = "grunts.";
+        pline_msg = "%s grunts.";
         break;
     case MS_DJINNI:
         if (mtmp->mtame) {
             verbl_msg = "Sorry, I'm all out of wishes.";
         } else if (mtmp->mpeaceful) {
             if (ptr == &mons[PM_WATER_DEMON])
-                pline_msg = "gurgles.";
+                pline_msg = "%s gurgles.";
             else
                 verbl_msg = "I'm free!";
         } else {
@@ -1010,10 +1033,10 @@ domonnoise(struct monst *mtmp)
                       mhis(mtmp));
                 break;
             case 1:
-                pline_msg = "complains about a diet of mutton.";
+                pline_msg = "%s complains about a diet of mutton.";
                 break;
             default:
-                pline_msg = "shouts \"Fee Fie Foe Foo!\" and guffaws.";
+                pline_msg = "%s shouts \"Fee Fie Foe Foo!\" and guffaws.";
                 wake_nearto(mtmp->mx, mtmp->my, 7 * 7);
                 break;
             }
@@ -1026,14 +1049,14 @@ domonnoise(struct monst *mtmp)
             if (In_endgame(&u.uz) && is_mplayer(ptr))
                 mplayer_talk(mtmp);
             else
-                pline_msg = "threatens you.";
+                pline_msg = "%s threatens you.";
             break;
         }
         /* Generic peaceful humanoid behavior. */
         if (mtmp->mflee)
-            pline_msg = "wants nothing to do with you.";
+            pline_msg = "%s wants nothing to do with you.";
         else if (mtmp->mhp < mtmp->mhpmax / 4)
-            pline_msg = "moans.";
+            pline_msg = "%s moans.";
         else if (mtmp->mconf || mtmp->mstun)
             verbl_msg = !rn2(3) ? "Huh?" : rn2(2) ? "What?" : "Eh?";
         else if (!mtmp->mcansee)
@@ -1045,19 +1068,19 @@ domonnoise(struct monst *mtmp)
                 t->tseen = 1;
             verbl_msg = "I'm trapped!";
         } else if (mtmp->mhp < mtmp->mhpmax / 2)
-            pline_msg = "asks for a potion of healing.";
+            pline_msg = "%s asks for a potion of healing.";
         else if (mtmp->mtame && !mtmp->isminion
                  && svm.moves > EDOG(mtmp)->hungrytime)
             verbl_msg = "I'm hungry.";
         /* Specific monsters' interests */
         else if (is_elf(ptr))
-            pline_msg = "curses orcs.";
+            pline_msg = "%s curses orcs.";
         else if (is_dwarf(ptr))
-            pline_msg = "talks about mining.";
+            pline_msg = "%s talks about mining.";
         else if (likes_magic(ptr))
-            pline_msg = "talks about spellcraft.";
+            pline_msg = "%s talks about spellcraft.";
         else if (ptr->mlet == S_CENTAUR)
-            pline_msg = "discusses hunting.";
+            pline_msg = "%s discusses hunting.";
         else if (is_gnome(ptr)) {
             if (Hallucination && (gnomeplan = rn2(4)) % 2) {
                 /* skipped for rn2(4) result of 0 or 2;
@@ -1086,18 +1109,19 @@ domonnoise(struct monst *mtmp)
                 pline_msg = (mtmp->mhp < mtmp->mhpmax
                              && (mtmp->mhpmax <= 10
                                  || mtmp->mhp <= mtmp->mhpmax - 10))
-                            ? "complains about unpleasant dungeon conditions."
-                            : "asks you about the One Ring.";
+                            ? "%s complains about unpleasant dungeon"
+                              " conditions."
+                            : "%s asks you about the One Ring.";
                 break;
             case PM_ARCHEOLOGIST:
-                pline_msg =
-                "describes a recent article in \"Spelunker Today\" magazine.";
+                pline_msg = "%s describes a recent article in"
+                            " \"Spelunker Today\" magazine.";
                 break;
             case PM_TOURIST:
                 verbl_msg = "Aloha.";
                 break;
             default:
-                pline_msg = "discusses dungeon exploration.";
+                pline_msg = "%s discusses dungeon exploration.";
                 break;
             }
         break;
@@ -1119,10 +1143,10 @@ domonnoise(struct monst *mtmp)
             verbl_msg = "Hello, sailor.";
             break;
         case 1:
-            pline_msg = "comes on to you.";
+            pline_msg = "%s comes on to you.";
             break;
         default:
-            pline_msg = "cajoles you.";
+            pline_msg = "%s cajoles you.";
         }
     } break;
     case MS_ARREST:
@@ -1154,7 +1178,7 @@ domonnoise(struct monst *mtmp)
         break;
     case MS_SPELL:
         /* deliberately vague, since it's not actually casting any spell */
-        pline_msg = "seems to mutter a cantrip.";
+        pline_msg = "%s seems to mutter a cantrip.";
         break;
     case MS_NURSE:
         verbl_msg_mcan = "I hate this job!";
@@ -1198,11 +1222,17 @@ domonnoise(struct monst *mtmp)
         if (ms_Death && !svc.context.tribute.Deathnotice
             && (book = u_have_novel()) != 0) {
             if ((tribtitle = noveltitle(&book->novelidx)) != 0) {
-                Sprintf(verbuf, "Ah, so you have a copy of /%s/.", tribtitle);
                 /* no Death featured in these two, so exclude them */
-                if (strcmpi(tribtitle, "Snuff")
-                    && strcmpi(tribtitle, "The Wee Free Men"))
-                    Strcat(verbuf, "  I may have been misquoted there.");
+                boolean nodeath = (!strcmpi(tribtitle, "Snuff")
+                                   || !strcmpi(tribtitle,
+                                               "The Wee Free Men"));
+
+                NHL_SNPRINTF(verbuf, sizeof verbuf,
+                                  nodeath
+                                  ? "Ah, so you have a copy of /%s/."
+                                  : "Ah, so you have a copy of /%s/."
+                                    "  I may have been misquoted there.",
+                                  tribtitle);
                 verbl_msg = verbuf;
             }
             svc.context.tribute.Deathnotice = 1;
@@ -1211,7 +1241,7 @@ domonnoise(struct monst *mtmp)
         /* end of tribute addition */
 
         } else if (ms_Death && !rn2(10)) {
-            pline_msg = "is busy reading a copy of Sandman #8.";
+            pline_msg = "%s is busy reading a copy of Sandman #8.";
         } else
             verbl_msg = "Who do you think you are, War?";
         break;
@@ -1219,7 +1249,7 @@ domonnoise(struct monst *mtmp)
     } /* switch */
 
     if (pline_msg) {
-        pline("%s %s", Monnam(mtmp), NHL_(pline_msg));
+        pline(pline_msg, Monnam(mtmp));
     } else if (mtmp->mcan && verbl_msg_mcan) {
         SetVoice(mtmp, 0, 80, 0);
         verbalize1(verbl_msg_mcan);

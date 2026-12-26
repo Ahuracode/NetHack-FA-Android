@@ -709,8 +709,7 @@ extern char *Amonnam(struct monst *) NONNULLARG1;
 extern char *a_monnam(struct monst *) NONNULLARG1;
 extern char *distant_monnam(struct monst *, int, char *) NONNULLARG1;
 extern char *mon_nam_too(struct monst *, struct monst *) NONNULLPTRS;
-extern char *monverbself(struct monst *, char *,
-                         const char *, const char *) NONNULLARG123;
+extern char *mon_self(struct monst *, char *, boolean *) NONNULLPTRS;
 extern char *minimal_monnam(struct monst *, boolean);
 extern char *bogusmon(char *, char *) NONNULLARG1;
 extern char *rndmonnam(char *);
@@ -2066,6 +2065,7 @@ extern int use_misc(struct monst *) NONNULLARG1;
 extern int rnd_misc_item(struct monst *) NONNULLARG1;
 extern boolean searches_for_item(struct monst *, struct obj *) NONNULLARG12;
 extern boolean mon_reflects(struct monst *, const char *) NONNULLARG1;
+extern boolean mon_reflects_gaze(struct monst *, const char *) NONNULLARG1;
 extern boolean ureflects(const char *, const char *) NO_NNARGS;
 extern void mcureblindness(struct monst *, boolean) NONNULLARG1;
 extern boolean munstone(struct monst *, boolean) NONNULLARG1;
@@ -2249,6 +2249,9 @@ extern char *yname(struct obj *) NONNULL NONNULLARG1;
 extern char *Yname2(struct obj *) NONNULL NONNULLARG1;
 extern char *ysimple_name(struct obj *) NONNULL NONNULLARG1;
 extern char *Ysimple_name2(struct obj *) NONNULL NONNULLARG1;
+extern char *owned_name(struct obj *, const char *) NONNULL NONNULLARG12;
+extern char *whose_name(const char *, const char *) NONNULL NONNULLARG12;
+extern void i18n_list(char *, size_t, const char *const *, int);
 extern char *simpleonames(struct obj *) NONNULL NONNULLARG1;
 extern char *ansimpleoname(struct obj *) NONNULL NONNULLARG1;
 extern char *thesimpleoname(struct obj *) NONNULL NONNULLARG1;
@@ -2874,6 +2877,7 @@ extern void selection_iterate(struct selectionvar *, select_iter_func,
                               genericptr_t);
 extern boolean selection_is_irregular(struct selectionvar *);
 extern char *selection_size_description(struct selectionvar *, char *);
+extern char *selection_size_phrase(struct selectionvar *, char *, size_t);
 extern struct selectionvar *selection_from_mkroom(struct mkroom *) NO_NNARGS;
 extern void selection_force_newsyms(struct selectionvar *) NONNULLARG1;
 
@@ -2894,6 +2898,7 @@ extern void bclose(int);
    function, where arg1 is tested for NULL, preventing NONNULLARG1 */
 extern void setpaid(struct monst *) NO_NNARGS;
 extern void record_price_quote(int, unsigned long, boolean);
+extern char *price_quote_words(int, char *, size_t) NONNULL NONNULLARG2;
 extern void append_price_quote(char *, char **, int) NONNULLARG12;
 extern long money2mon(struct monst *, long) NONNULLARG1;
 extern void money2u(struct monst *, long) NONNULLARG1;
@@ -2998,6 +3003,7 @@ extern int attrcurse(void);
 
 extern void dosounds(void);
 extern const char *growl_sound(struct monst *) NONNULLARG1;
+extern void verb_msg(const char *, const char *, char) NONNULLARG12;
 extern void growl(struct monst *) NONNULLARG1;
 extern void yelp(struct monst *) NONNULLARG1;
 extern void whimper(struct monst *) NONNULLARG1;

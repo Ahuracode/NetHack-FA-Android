@@ -5,6 +5,7 @@
 #include "hack.h"
 #include "selvar.h"
 #include "sp_lev.h"
+#include "nhl10n.h"
 
 staticfn boolean sel_flood_havepoint(coordxy, coordxy, coordxy *, coordxy *,
                                     int);
@@ -774,6 +775,26 @@ selection_size_description(struct selectionvar *sel, char *buf)
             : (dx == dy) ? "square"
               : "rectangular",
             dx, dy);
+    return buf;
+}
+
+/* the same with an article, for a sentence: "a square 3 by 3";
+   a translation has a phrase of its own for each shape */
+char *
+selection_size_phrase(struct selectionvar *sel, char *buf, size_t siz)
+{
+    NhRect rect = cg.zeroNhRect;
+    int dx, dy;
+
+    selection_getbounds(sel, &rect);
+    dx = rect.hx - rect.lx + 1;
+    dy = rect.hy - rect.ly + 1;
+    (void) NHL_SNPRINTF(buf, siz,
+                         selection_is_irregular(sel)
+                             ? "an irregularly shaped %d by %d"
+                             : (dx == dy) ? "a square %d by %d"
+                                          : "a rectangular %d by %d",
+                         dx, dy);
     return buf;
 }
 
